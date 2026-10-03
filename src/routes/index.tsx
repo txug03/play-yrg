@@ -1,24 +1,65 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/game/Logo";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: i18n.t("meta.homeTitle") },
+      { name: "description", content: i18n.t("meta.appDescription") },
+      { property: "og:title", content: i18n.t("meta.homeTitle") },
+      { property: "og:description", content: i18n.t("meta.appDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Landing,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Landing() {
+  const { t } = useTranslation();
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative flex min-h-screen flex-col bg-gradient-hero">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between p-5">
+        <Logo />
+        <Button asChild variant="ghost">
+          <Link to={signedIn ? "/today" : "/auth"}>{signedIn ? t("landing.continue") : t("auth.signIn")}</Link>
+        </Button>
+      </header>
+      <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
+        <p className="mb-4 rounded-full border border-border bg-surface px-4 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
+          {t("app.vs")}
+        </p>
+        <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-7xl">
+          <span className="text-gradient">{t("app.slogan")}</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">{t("landing.subtitle")}</p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <Button asChild variant="neon" size="lg">
+            <Link to={signedIn ? "/today" : "/auth"}>{signedIn ? t("landing.continue") : t("landing.start")}</Link>
+          </Button>
+        </div>
+        <ul className="mt-14 grid w-full gap-3 sm:grid-cols-3">
+          {(["xp", "level", "streak"] as const).map((k) => (
+            <li key={k} className="rounded-2xl border border-border bg-card/70 p-5 text-left">
+              <p className="text-2xl" aria-hidden>
+                {k === "xp" ? "⚡" : k === "level" ? "🛡️" : "🔥"}
+              </p>
+              <p className="mt-2 font-display font-semibold">{t(`landing.features.${k}.title`)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t(`landing.features.${k}.text`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }
