@@ -56,6 +56,7 @@ function TodayPage() {
       return res;
     } catch {
       toast.error(t("errors.generic"));
+      return undefined;
     }
   }
 

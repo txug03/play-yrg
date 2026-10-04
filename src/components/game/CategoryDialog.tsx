@@ -22,7 +22,7 @@ export function CategoryDialog({
   const save = useSaveCategory();
   const [nome, setNome] = useState(category?.nome ?? "");
   const [emoji, setEmoji] = useState(category?.emoji ?? "⭐");
-  const [cor, setCor] = useState(category?.cor ?? CATEGORY_COLORS[0]);
+  const [cor, setCor] = useState<string>(category?.cor ?? CATEGORY_COLORS[0]!);
 
   async function submit(e: FormEvent) {
     e.preventDefault();

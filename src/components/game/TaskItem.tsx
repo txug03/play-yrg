@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   task: Task;
-  category?: Category;
+  category?: Category | undefined;
   done: boolean;
   onToggle: () => Promise<ToggleResult | undefined>;
   onEdit: () => void;

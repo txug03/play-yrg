@@ -128,7 +128,7 @@ export function useToggleTask() {
 export function useSaveTask() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...values }: TaskInput & { id?: string }) => {
+    mutationFn: async ({ id, ...values }: TaskInput & { id?: string | undefined }) => {
       const { error } = id
         ? await supabase.from("tasks").update(values).eq("id", id)
         : await supabase.from("tasks").insert(values as never);
@@ -166,7 +166,7 @@ export function useDeleteTask() {
 export function useSaveCategory() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async ({ id, ...v }: { id?: string; nome: string; emoji: string; cor: string }) => {
+    mutationFn: async ({ id, ...v }: { id?: string | undefined; nome: string; emoji: string; cor: string }) => {
       const { error } = id
         ? await supabase.from("categories").update(v).eq("id", id)
         : await supabase.from("categories").insert(v as never);
