@@ -1,0 +1,122 @@
+{
+  "app": { "name": "Your Real Game", "slogan": "Play your real game", "vs": "you vs you" },
+  "meta": {
+    "appTitle": "Your Real Game — Play your real game",
+    "appDescription": "Turn your daily tasks into an RPG. Earn XP, level up and keep your streak alive.",
+    "homeTitle": "Your Real Game — the RPG of your real life",
+    "authTitle": "Sign in — Your Real Game",
+    "authDescription": "Sign in or create your account and start playing your real game.",
+    "todayTitle": "Today — Your Real Game",
+    "profileTitle": "Profile — Your Real Game",
+    "settingsTitle": "Settings — Your Real Game",
+    "onboardingTitle": "Get started — Your Real Game"
+  },
+  "languages": { "pt": "Português", "en": "English" },
+  "common": { "save": "Save", "delete": "Delete", "clear": "Clear", "back": "Back", "next": "Next", "retry": "Try again", "goHome": "Go home" },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page doesn't exist or has been moved.",
+    "pageTitle": "This page didn't load",
+    "pageText": "Something went wrong on our end. Try refreshing or head back home."
+  },
+  "landing": {
+    "subtitle": "For forgetful people who want to train discipline, focus and resilience. Every task done is XP. Every day completed feeds your streak.",
+    "start": "Start playing",
+    "continue": "Continue",
+    "features": {
+      "xp": { "title": "Earn XP", "text": "Every completed mission gives XP based on difficulty." },
+      "level": { "title": "Level up", "text": "From Apprentice to Legend, at your own pace." },
+      "streak": { "title": "Keep the streak", "text": "Consecutive days multiply your XP." }
+    }
+  },
+  "auth": {
+    "signIn": "Sign in", "signUp": "Create account",
+    "signInTitle": "Welcome back", "signUpTitle": "Create your character",
+    "email": "Email", "password": "Password",
+    "noAccount": "No account yet?", "haveAccount": "Already have an account?",
+    "invalid": "Wrong email or password.", "error": "Couldn't continue. Please check your details.",
+    "checkEmailTitle": "Confirm your email",
+    "checkEmailText": "We sent a link to {{email}}. Open it to activate your account.",
+    "backToSignIn": "Back to sign in"
+  },
+  "nav": { "main": "Main navigation", "today": "Today", "profile": "Profile", "settings": "Settings" },
+  "titles": { "apprentice": "Apprentice", "warrior": "Warrior", "master": "Master", "legend": "Legend" },
+  "level": { "label": "Level", "short": "Lv. {{level}}", "card": "Your level", "xpBar": "XP progress", "toNext": "{{xp}} XP to go" },
+  "levelUp": { "kicker": "Level up!", "title": "You levelled up", "text": "You vs you — and you're winning.", "cta": "Keep playing" },
+  "streak": {
+    "current": "Streak", "record": "Record", "lost": "Streak lost",
+    "multiplier": "XP x{{mult}}",
+    "brokenTitle": "You fell.",
+    "brokenText": "The best get back up faster. Today is day 1 of a new streak.",
+    "brokenCta": "Get back up"
+  },
+  "today": {
+    "title": "Today", "missions": "Today's missions",
+    "progress": "{{done}}/{{total}} done", "progressLabel": "Daily progress",
+    "perfectHint": "Complete everything for a +{{xp}} XP perfect day. Streak minimum: {{min}}%.",
+    "perfectDone": "Perfect day! Bonus earned. 🏆",
+    "perfectDay": "Perfect day! +{{xp}} XP",
+    "xpGain": "+{{xp}} XP",
+    "check": "Mark \"{{title}}\" as done", "uncheck": "Uncheck \"{{title}}\"",
+    "emptyTitle": "Your adventure starts here",
+    "emptyText": "Create your first mission and start earning XP.",
+    "restTitle": "Free day",
+    "restText": "No missions for today. Rest or add one."
+  },
+  "tasks": {
+    "new": "New task", "create": "Create task", "edit": "Edit task",
+    "newTitle": "New mission", "editTitle": "Edit mission",
+    "dialogHint": "Shape the mission your way.",
+    "created": "Mission created!", "updated": "Mission updated", "deleted": "Mission deleted",
+    "confirmDelete": "Delete this mission and its history?",
+    "pause": "Pause task", "resume": "Resume task"
+  },
+  "taskForm": {
+    "title": "Title", "titlePlaceholder": "e.g. Drink 2L of water",
+    "description": "Description (optional)", "descriptionPlaceholder": "Details, motivation…",
+    "category": "Category", "noCategory": "No category",
+    "difficulty": "Difficulty", "repeat": "Repeat",
+    "everyday": "Every day", "weekdays": "Weekdays", "weekend": "Weekend",
+    "pickDay": "Pick at least one day.",
+    "reminder": "Reminder time (optional)"
+  },
+  "difficulty": { "facil": "Easy", "media": "Medium", "dificil": "Hard", "epica": "Epic" },
+  "categories": {
+    "new": "New category", "edit": "Edit category",
+    "name": "Name", "emoji": "Emoji", "color": "Color", "custom": "Custom color",
+    "confirmDelete": "Delete this category? Its tasks will have no category.",
+    "defaults": { "health": "Health", "mind": "Mind", "work": "Work", "home": "Home", "finance": "Finance", "social": "Social" }
+  },
+  "suggestions": {
+    "water": "Drink 2L of water", "workout": "Work out for 30 minutes",
+    "read": "Read 10 pages", "meditate": "Meditate for 5 minutes",
+    "deepwork": "1 hour of deep focus", "plan": "Plan the day",
+    "bed": "Make the bed", "clean": "Tidy up for 15 minutes",
+    "expenses": "Log expenses", "nospend": "No unnecessary spending",
+    "call": "Call someone I care about", "message": "Send a kind message"
+  },
+  "profile": { "name": "Name", "avatar": "Avatar", "totalXp": "Total XP", "completed": "Tasks completed" },
+  "settings": {
+    "hero": "Your character", "language": "Language",
+    "streakMin": "Streak minimum",
+    "streakMinHint": "Share of the day's tasks you must complete for the day to count.",
+    "tasks": "Tasks", "noTasks": "You have no tasks yet.",
+    "categories": "Categories", "signOut": "Sign out", "saved": "Saved"
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}", "progress": "Onboarding progress",
+    "welcomeText": "Here the only opponent is you. Turn your tasks into missions, earn XP and train your discipline.",
+    "chooseLanguage": "Choose your language",
+    "start": "Start",
+    "heroTitle": "Who are you in this game?",
+    "namePlaceholder": "Your hero name",
+    "areasTitle": "Which areas of your life do you want to improve?",
+    "areasText": "Pick as many as you like. You can edit or add more later.",
+    "tasksTitle": "Create your first 3 missions",
+    "tasksCount": "{{n}} of {{total}} created",
+    "suggestions": "Suggestions (optional)",
+    "finish": "Go to Today",
+    "skip": "Do this later"
+  }
+}

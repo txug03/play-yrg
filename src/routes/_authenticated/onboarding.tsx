@@ -98,7 +98,7 @@ function Onboarding() {
     }
   }
 
-  function useSuggestion(area: DefaultCategoryKey, key: string, dificuldade: TaskInput["dificuldade"]) {
+  function applySuggestion(area: DefaultCategoryKey, key: string, dificuldade: TaskInput["dificuldade"]) {
     const catName = t(`categories.defaults.${area}`);
     const cat = categories.find((c) => c.nome === catName);
     setDraft((d) => ({
@@ -201,7 +201,7 @@ function Onboarding() {
                   {suggestionAreas.flatMap((area) =>
                     SUGGESTIONS[area].map((s) => (
                       <Button key={s.key} type="button" size="sm" variant="chip"
-                        onClick={() => useSuggestion(area, s.key, s.dificuldade)}>
+                        onClick={() => applySuggestion(area, s.key, s.dificuldade)}>
                         {t(`suggestions.${s.key}`)}
                       </Button>
                     )),

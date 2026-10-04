@@ -1,0 +1,122 @@
+{
+  "app": { "name": "Your Real Game", "slogan": "Joga o teu jogo real", "vs": "you vs you" },
+  "meta": {
+    "appTitle": "Your Real Game — Joga o teu jogo real",
+    "appDescription": "Transforma as tuas tarefas diárias num RPG. Ganha XP, sobe de nível e mantém a tua streak.",
+    "homeTitle": "Your Real Game — o RPG da tua vida real",
+    "authTitle": "Entrar — Your Real Game",
+    "authDescription": "Entra ou cria a tua conta e começa a jogar o teu jogo real.",
+    "todayTitle": "Hoje — Your Real Game",
+    "profileTitle": "Perfil — Your Real Game",
+    "settingsTitle": "Definições — Your Real Game",
+    "onboardingTitle": "Começar — Your Real Game"
+  },
+  "languages": { "pt": "Português", "en": "English" },
+  "common": { "save": "Guardar", "delete": "Apagar", "clear": "Limpar", "back": "Voltar", "next": "Seguinte", "retry": "Tentar de novo", "goHome": "Ir para o início" },
+  "errors": {
+    "generic": "Algo correu mal. Tenta outra vez.",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundText": "Esta página não existe ou foi movida.",
+    "pageTitle": "Esta página não carregou",
+    "pageText": "Algo correu mal do nosso lado. Tenta atualizar ou volta ao início."
+  },
+  "landing": {
+    "subtitle": "Para quem se esquece e quer treinar disciplina, foco e resiliência. Cada tarefa feita é XP. Cada dia cumprido alimenta a tua streak.",
+    "start": "Começar a jogar",
+    "continue": "Continuar",
+    "features": {
+      "xp": { "title": "Ganha XP", "text": "Cada missão concluída dá XP conforme a dificuldade." },
+      "level": { "title": "Sobe de nível", "text": "De Aprendiz a Lenda, ao teu ritmo." },
+      "streak": { "title": "Mantém a streak", "text": "Dias seguidos multiplicam o teu XP." }
+    }
+  },
+  "auth": {
+    "signIn": "Entrar", "signUp": "Criar conta",
+    "signInTitle": "Bem-vindo de volta", "signUpTitle": "Cria a tua personagem",
+    "email": "Email", "password": "Palavra-passe",
+    "noAccount": "Ainda não tens conta?", "haveAccount": "Já tens conta?",
+    "invalid": "Email ou palavra-passe incorretos.", "error": "Não foi possível continuar. Verifica os dados.",
+    "checkEmailTitle": "Confirma o teu email",
+    "checkEmailText": "Enviámos um link para {{email}}. Abre-o para ativar a conta.",
+    "backToSignIn": "Voltar a entrar"
+  },
+  "nav": { "main": "Navegação principal", "today": "Hoje", "profile": "Perfil", "settings": "Definições" },
+  "titles": { "apprentice": "Aprendiz", "warrior": "Guerreiro", "master": "Mestre", "legend": "Lenda" },
+  "level": { "label": "Nível", "short": "Nv. {{level}}", "card": "O teu nível", "xpBar": "Progresso de XP", "toNext": "faltam {{xp}} XP" },
+  "levelUp": { "kicker": "Level up!", "title": "Subiste de nível", "text": "Tu contra tu — e estás a ganhar.", "cta": "Continuar a jogar" },
+  "streak": {
+    "current": "Streak", "record": "Recorde", "lost": "Streak perdida",
+    "multiplier": "XP x{{mult}}",
+    "brokenTitle": "Caíste.",
+    "brokenText": "Os melhores levantam-se mais depressa. Hoje é o dia 1 de uma nova streak.",
+    "brokenCta": "Levantar-me"
+  },
+  "today": {
+    "title": "Hoje", "missions": "Missões de hoje",
+    "progress": "{{done}}/{{total}} feitas", "progressLabel": "Progresso do dia",
+    "perfectHint": "Completa tudo para +{{xp}} XP de dia perfeito. Mínimo para a streak: {{min}}%.",
+    "perfectDone": "Dia perfeito! Bónus conquistado. 🏆",
+    "perfectDay": "Dia perfeito! +{{xp}} XP",
+    "xpGain": "+{{xp}} XP",
+    "check": "Marcar \"{{title}}\" como feita", "uncheck": "Desmarcar \"{{title}}\"",
+    "emptyTitle": "A tua aventura começa aqui",
+    "emptyText": "Cria a tua primeira missão e começa a ganhar XP.",
+    "restTitle": "Dia livre",
+    "restText": "Não tens missões para hoje. Descansa ou adiciona uma."
+  },
+  "tasks": {
+    "new": "Nova tarefa", "create": "Criar tarefa", "edit": "Editar tarefa",
+    "newTitle": "Nova missão", "editTitle": "Editar missão",
+    "dialogHint": "Personaliza a missão à tua medida.",
+    "created": "Missão criada!", "updated": "Missão atualizada", "deleted": "Missão apagada",
+    "confirmDelete": "Apagar esta missão e o seu histórico?",
+    "pause": "Pausar tarefa", "resume": "Retomar tarefa"
+  },
+  "taskForm": {
+    "title": "Título", "titlePlaceholder": "Ex.: Beber 2L de água",
+    "description": "Descrição (opcional)", "descriptionPlaceholder": "Detalhes, motivação…",
+    "category": "Categoria", "noCategory": "Sem categoria",
+    "difficulty": "Dificuldade", "repeat": "Repetir",
+    "everyday": "Todos os dias", "weekdays": "Dias úteis", "weekend": "Fim de semana",
+    "pickDay": "Escolhe pelo menos um dia.",
+    "reminder": "Hora do lembrete (opcional)"
+  },
+  "difficulty": { "facil": "Fácil", "media": "Média", "dificil": "Difícil", "epica": "Épica" },
+  "categories": {
+    "new": "Nova categoria", "edit": "Editar categoria",
+    "name": "Nome", "emoji": "Emoji", "color": "Cor", "custom": "Cor personalizada",
+    "confirmDelete": "Apagar esta categoria? As tarefas ficam sem categoria.",
+    "defaults": { "health": "Saúde", "mind": "Mente", "work": "Trabalho", "home": "Casa", "finance": "Finanças", "social": "Social" }
+  },
+  "suggestions": {
+    "water": "Beber 2L de água", "workout": "Treinar 30 minutos",
+    "read": "Ler 10 páginas", "meditate": "Meditar 5 minutos",
+    "deepwork": "1 hora de foco total", "plan": "Planear o dia",
+    "bed": "Fazer a cama", "clean": "Arrumar 15 minutos",
+    "expenses": "Registar despesas", "nospend": "Dia sem gastos supérfluos",
+    "call": "Ligar a alguém de quem gosto", "message": "Enviar uma mensagem simpática"
+  },
+  "profile": { "name": "Nome", "avatar": "Avatar", "totalXp": "XP total", "completed": "Tarefas concluídas" },
+  "settings": {
+    "hero": "A tua personagem", "language": "Idioma",
+    "streakMin": "Mínimo para a streak",
+    "streakMinHint": "Percentagem das tarefas do dia que tens de completar para o dia contar.",
+    "tasks": "Tarefas", "noTasks": "Ainda não tens tarefas.",
+    "categories": "Categorias", "signOut": "Terminar sessão", "saved": "Guardado"
+  },
+  "onboarding": {
+    "step": "Passo {{n}} de {{total}}", "progress": "Progresso do onboarding",
+    "welcomeText": "Aqui o único adversário és tu. Transforma as tuas tarefas em missões, ganha XP e treina a tua disciplina.",
+    "chooseLanguage": "Escolhe o idioma",
+    "start": "Começar",
+    "heroTitle": "Quem és tu neste jogo?",
+    "namePlaceholder": "O teu nome de herói",
+    "areasTitle": "Quais são as áreas da tua vida que queres melhorar?",
+    "areasText": "Escolhe as que quiseres. Podes editar ou criar outras depois.",
+    "tasksTitle": "Cria as tuas 3 primeiras missões",
+    "tasksCount": "{{n}} de {{total}} criadas",
+    "suggestions": "Sugestões (opcional)",
+    "finish": "Ir para o Hoje",
+    "skip": "Fazer isto mais tarde"
+  }
+}

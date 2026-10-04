@@ -136,8 +136,8 @@ function SettingsPage() {
       <Section title={t("settings.streakMin")}>
         <p className="mb-4 text-sm text-muted-foreground">{t("settings.streakMinHint")}</p>
         <div className="flex items-center gap-4">
-          <Slider min={50} max={100} step={5} value={[minimo]} onValueChange={([v]) => setMinimo(v)}
-            onValueCommit={([v]) => run(update.mutateAsync({ minimo_streak: v }), t("settings.saved"))}
+          <Slider min={50} max={100} step={5} value={[minimo]} onValueChange={([v]) => setMinimo(v ?? 70)}
+            onValueCommit={([v]) => run(update.mutateAsync({ minimo_streak: v ?? 70 }), t("settings.saved"))}
             aria-label={t("settings.streakMin")} className="flex-1" />
           <span className="w-16 text-right font-display text-2xl font-bold text-accent">{minimo}%</span>
         </div>
