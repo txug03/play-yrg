@@ -62,6 +62,115 @@ export type Database = {
         }
         Relationships: []
       }
+      goal_milestones: {
+        Row: {
+          concluido: boolean
+          concluido_em: string | null
+          criado_em: string
+          goal_id: string
+          id: string
+          ordem: number
+          titulo: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          concluido?: boolean
+          concluido_em?: string | null
+          criado_em?: string
+          goal_id: string
+          id?: string
+          ordem?: number
+          titulo: string
+          user_id?: string
+          xp?: number
+        }
+        Update: {
+          concluido?: boolean
+          concluido_em?: string | null
+          criado_em?: string
+          goal_id?: string
+          id?: string
+          ordem?: number
+          titulo?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goal_milestones_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goals: {
+        Row: {
+          category_id: string | null
+          concluido_em: string | null
+          criado_em: string
+          descricao: string | null
+          estado: Database["public"]["Enums"]["goal_estado"]
+          id: string
+          modo_progresso: Database["public"]["Enums"]["goal_modo"]
+          prazo: string | null
+          tamanho: Database["public"]["Enums"]["goal_tamanho"]
+          titulo: string
+          unidade: string | null
+          user_id: string
+          valor_alvo: number | null
+          valor_atual: number
+          xp_conclusao: number
+          xp_total: number
+        }
+        Insert: {
+          category_id?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          descricao?: string | null
+          estado?: Database["public"]["Enums"]["goal_estado"]
+          id?: string
+          modo_progresso?: Database["public"]["Enums"]["goal_modo"]
+          prazo?: string | null
+          tamanho?: Database["public"]["Enums"]["goal_tamanho"]
+          titulo: string
+          unidade?: string | null
+          user_id?: string
+          valor_alvo?: number | null
+          valor_atual?: number
+          xp_conclusao?: number
+          xp_total?: number
+        }
+        Update: {
+          category_id?: string | null
+          concluido_em?: string | null
+          criado_em?: string
+          descricao?: string | null
+          estado?: Database["public"]["Enums"]["goal_estado"]
+          id?: string
+          modo_progresso?: Database["public"]["Enums"]["goal_modo"]
+          prazo?: string | null
+          tamanho?: Database["public"]["Enums"]["goal_tamanho"]
+          titulo?: string
+          unidade?: string | null
+          user_id?: string
+          valor_alvo?: number | null
+          valor_atual?: number
+          xp_conclusao?: number
+          xp_total?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goals_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar: string
@@ -75,6 +184,7 @@ export type Database = {
           onboarded: boolean
           streak_atual: number
           streak_recorde: number
+          ultima_semana_vista: string | null
           ultimo_dia_avaliado: string | null
           ultimo_dia_completo: string | null
           xp_total: number
@@ -91,6 +201,7 @@ export type Database = {
           onboarded?: boolean
           streak_atual?: number
           streak_recorde?: number
+          ultima_semana_vista?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
           xp_total?: number
@@ -107,6 +218,7 @@ export type Database = {
           onboarded?: boolean
           streak_atual?: number
           streak_recorde?: number
+          ultima_semana_vista?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
           xp_total?: number
@@ -115,6 +227,7 @@ export type Database = {
       }
       task_completions: {
         Row: {
+          bonus_xp: number
           criado_em: string
           data: string
           id: string
@@ -123,6 +236,7 @@ export type Database = {
           xp_ganho: number
         }
         Insert: {
+          bonus_xp?: number
           criado_em?: string
           data: string
           id?: string
@@ -131,6 +245,7 @@ export type Database = {
           xp_ganho: number
         }
         Update: {
+          bonus_xp?: number
           criado_em?: string
           data?: string
           id?: string
@@ -155,9 +270,14 @@ export type Database = {
           criado_em: string
           descricao: string | null
           dias_da_semana: number[]
+          dias_do_mes: number[]
           dificuldade: Database["public"]["Enums"]["dificuldade"]
+          goal_id: string | null
           hora_lembrete: string | null
           id: string
+          meta_vezes: number
+          modo_recorrencia: Database["public"]["Enums"]["modo_recorrencia"]
+          tipo_periodo: Database["public"]["Enums"]["tipo_periodo"]
           titulo: string
           user_id: string
           xp: number
@@ -168,9 +288,14 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dias_da_semana?: number[]
+          dias_do_mes?: number[]
           dificuldade?: Database["public"]["Enums"]["dificuldade"]
+          goal_id?: string | null
           hora_lembrete?: string | null
           id?: string
+          meta_vezes?: number
+          modo_recorrencia?: Database["public"]["Enums"]["modo_recorrencia"]
+          tipo_periodo?: Database["public"]["Enums"]["tipo_periodo"]
           titulo: string
           user_id?: string
           xp?: number
@@ -181,9 +306,14 @@ export type Database = {
           criado_em?: string
           descricao?: string | null
           dias_da_semana?: number[]
+          dias_do_mes?: number[]
           dificuldade?: Database["public"]["Enums"]["dificuldade"]
+          goal_id?: string | null
           hora_lembrete?: string | null
           id?: string
+          meta_vezes?: number
+          modo_recorrencia?: Database["public"]["Enums"]["modo_recorrencia"]
+          tipo_periodo?: Database["public"]["Enums"]["tipo_periodo"]
           titulo?: string
           user_id?: string
           xp?: number
@@ -196,6 +326,13 @@ export type Database = {
             referencedRelation: "categories"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tasks_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "goals"
+            referencedColumns: ["id"]
+          },
         ]
       }
     }
@@ -203,14 +340,39 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_xp: { Args: { _delta: number; _uid: string }; Returns: Json }
+      goal_check_completion: { Args: { _goal: string }; Returns: number }
+      goal_recalc_milestones: { Args: { _goal: string }; Returns: undefined }
+      goal_xp_for: {
+        Args: { _t: Database["public"]["Enums"]["goal_tamanho"] }
+        Returns: number
+      }
+      is_month_day: { Args: { _d: string; _days: number[] }; Returns: boolean }
       level_from_xp: { Args: { _xp: number }; Returns: number }
       local_today: { Args: { _tz: string }; Returns: string }
+      period_days: {
+        Args: { _from: string; _to: string }
+        Returns: {
+          cumprido: boolean
+          dia: string
+          done: number
+          due: number
+          xp: number
+        }[]
+      }
+      set_goal_archived: {
+        Args: { _archived: boolean; _goal: string }
+        Returns: undefined
+      }
+      set_goal_value: { Args: { _goal: string; _valor: number }; Returns: Json }
       sync_streak: { Args: never; Returns: Json }
       tasks_due_count: {
         Args: { _d: string; _tz: string; _uid: string }
         Returns: number
       }
+      toggle_milestone: { Args: { _id: string }; Returns: Json }
       toggle_task: { Args: { _task_id: string }; Returns: Json }
+      week_start: { Args: { _d: string }; Returns: string }
       xp_for: {
         Args: { _d: Database["public"]["Enums"]["dificuldade"] }
         Returns: number
@@ -218,6 +380,11 @@ export type Database = {
     }
     Enums: {
       dificuldade: "facil" | "media" | "dificil" | "epica"
+      goal_estado: "ativo" | "concluido" | "arquivado"
+      goal_modo: "marcos" | "numerico"
+      goal_tamanho: "pequeno" | "medio" | "grande" | "epico"
+      modo_recorrencia: "dias_fixos" | "x_por_periodo" | "dia_do_mes"
+      tipo_periodo: "diaria" | "semanal" | "mensal"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -346,6 +513,11 @@ export const Constants = {
   public: {
     Enums: {
       dificuldade: ["facil", "media", "dificil", "epica"],
+      goal_estado: ["ativo", "concluido", "arquivado"],
+      goal_modo: ["marcos", "numerico"],
+      goal_tamanho: ["pequeno", "medio", "grande", "epico"],
+      modo_recorrencia: ["dias_fixos", "x_por_periodo", "dia_do_mes"],
+      tipo_periodo: ["diaria", "semanal", "mensal"],
     },
   },
 } as const
