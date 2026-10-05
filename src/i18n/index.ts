@@ -14,6 +14,8 @@ if (!i18n.isInitialized) {
     lng: DEFAULT_LANG,
     fallbackLng: DEFAULT_LANG,
     interpolation: { escapeValue: false },
+    initAsync: false,
+    react: { useSuspense: false },
   });
 }
 
