@@ -86,3 +86,105 @@ export const SUGGESTIONS: Record<DefaultCategoryKey, { key: string; dificuldade:
     { key: "message", dificuldade: "facil" },
   ],
 };
+
+// ---------- Phase 2: periods, recurrences, goals (display mirrors only) ----------
+export type PeriodType = "diaria" | "semanal" | "mensal";
+export type RecurrenceMode = "dias_fixos" | "x_por_periodo" | "dia_do_mes";
+export type GoalSize = "pequeno" | "medio" | "grande" | "epico";
+export const PERIOD_TYPES: PeriodType[] = ["diaria", "semanal", "mensal"];
+export const GOAL_SIZES: GoalSize[] = ["pequeno", "medio", "grande", "epico"];
+export const GOAL_XP: Record<GoalSize, number> = { pequeno: 100, medio: 250, grande: 500, epico: 1000 };
+export const PERIOD_BONUS_MULT = { semanal: 2, mensal: 4 } as const;
+export const MONTH_DAY_MULT = 3;
+
+const toDate = (iso: string) => new Date(`${iso}T12:00:00Z`);
+const toIso = (d: Date) => d.toISOString().slice(0, 10);
+export const addDays = (iso: string, n: number) => {
+  const d = toDate(iso);
+  d.setUTCDate(d.getUTCDate() + n);
+  return toIso(d);
+};
+export const weekStart = (iso: string) => addDays(iso, -((dowOf(iso) + 6) % 7));
+export const monthStart = (iso: string) => `${iso.slice(0, 7)}-01`;
+export const monthEnd = (iso: string) => {
+  const d = toDate(monthStart(iso));
+  d.setUTCMonth(d.getUTCMonth() + 1, 0);
+  return toIso(d);
+};
+export const addMonths = (iso: string, n: number) => {
+  const d = toDate(monthStart(iso));
+  d.setUTCMonth(d.getUTCMonth() + n);
+  return toIso(d);
+};
+export const dayOfMonth = (iso: string) => Number(iso.slice(8, 10));
+export const isMonthDay = (iso: string, days: number[]) =>
+  days.includes(dayOfMonth(iso)) || (days.includes(0) && iso === monthEnd(iso));
+
+export function datesBetween(from: string, to: string) {
+  const out: string[] = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) out.push(d);
+  return out;
+}
+
+type PeriodTask = {
+  id: string;
+  tipo_periodo: PeriodType;
+  modo_recorrencia: RecurrenceMode;
+  meta_vezes: number;
+  dias_do_mes: number[];
+  dias_da_semana: number[];
+  ativa: boolean;
+};
+type Completion = { task_id: string; data: string };
+
+export type PeriodStatus = {
+  done: number;
+  total: number;
+  reached: boolean;
+  doneToday: boolean;
+  canCheck: boolean;
+  dueNow: boolean;
+  missed: number;
+};
+
+/** Progress of a weekly/monthly task in the period that contains `ref` (today = `today`). */
+export function periodStatus(task: PeriodTask, completions: Completion[], ref: string, today: string): PeriodStatus {
+  const mine = completions.filter((c) => c.task_id === task.id);
+  const doneToday = mine.some((c) => c.data === today);
+  if (task.tipo_periodo === "mensal" && task.modo_recorrencia === "dia_do_mes") {
+    const targets = datesBetween(monthStart(ref), monthEnd(ref)).filter((d) => isMonthDay(d, task.dias_do_mes));
+    let done = 0;
+    let missed = 0;
+    for (const d of targets) {
+      const hit = mine.some((c) => c.data === d || c.data === addDays(d, 1));
+      if (hit) done++;
+      else if (addDays(d, 1) < today) missed++;
+    }
+    const yest = addDays(today, -1);
+    const dueNow =
+      isMonthDay(today, task.dias_do_mes) ||
+      (isMonthDay(yest, task.dias_do_mes) && !mine.some((c) => c.data === yest));
+    return { done, total: targets.length, reached: done >= targets.length && targets.length > 0, doneToday, canCheck: doneToday || dueNow, dueNow, missed };
+  }
+  const from = task.tipo_periodo === "semanal" ? weekStart(ref) : monthStart(ref);
+  const to = task.tipo_periodo === "semanal" ? addDays(from, 6) : monthEnd(ref);
+  const done = mine.filter((c) => c.data >= from && c.data <= to).length;
+  const reached = done >= task.meta_vezes;
+  const dueNow = task.dias_da_semana.includes(dowOf(today));
+  return { done, total: task.meta_vezes, reached, doneToday, canCheck: doneToday || (!reached && dueNow), dueNow, missed: 0 };
+}
+
+export type GoalLike = { modo_progresso: "marcos" | "numerico"; valor_alvo: number | null; valor_atual: number; estado: string };
+export function goalProgress(goal: GoalLike, milestones: { concluido: boolean }[]) {
+  if (goal.estado === "concluido") return 100;
+  if (goal.modo_progresso === "numerico") {
+    if (!goal.valor_alvo) return 0;
+    return Math.min(100, (Number(goal.valor_atual) / Number(goal.valor_alvo)) * 100);
+  }
+  if (milestones.length === 0) return 0;
+  return (milestones.filter((m) => m.concluido).length / milestones.length) * 100;
+}
+
+export function daysUntil(today: string, date: string) {
+  return Math.round((toDate(date).getTime() - toDate(today).getTime()) / 86400000);
+}
