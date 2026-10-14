@@ -16,6 +16,7 @@ import {
   useToggleTask,
   type Category,
   type Task,
+  type ToggleResult,
 } from "@/hooks/use-game";
 import { usePeriodTasks, type PeriodTaskView } from "@/hooks/use-period-tasks";
 import { useCelebrate, usePeriodBonusToast } from "@/components/game/Celebrations";
@@ -155,7 +156,7 @@ function TodayPage() {
 
 function PeriodSection({ title, items, all, emptyText, catById, onToggle, onEdit, period }: {
   title: string; items: PeriodTaskView[]; all: number; emptyText: string; catById: Map<string, Category>;
-  onToggle: (id: string) => ReturnType<typeof Promise.resolve<undefined>> | Promise<unknown>;
+  onToggle: (id: string) => Promise<ToggleResult | undefined>;
   onEdit: (t: Task) => void; period: "week" | "month";
 }) {
   const { t } = useTranslation();
@@ -176,7 +177,7 @@ function PeriodSection({ title, items, all, emptyText, catById, onToggle, onEdit
               done={status.doneToday}
               locked={!status.canCheck}
               xp={task.modo_recorrencia === "dia_do_mes" ? task.xp * MONTH_DAY_MULT : task.xp}
-              onToggle={() => onToggle(task.id) as never}
+              onToggle={() => onToggle(task.id)}
               onEdit={() => onEdit(task)}
               extra={
                 <span className="font-semibold text-foreground">
