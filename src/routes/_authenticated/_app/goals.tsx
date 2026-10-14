@@ -34,7 +34,7 @@ import { useTaskDialog } from "@/components/game/TaskDialog";
 import { useCelebrate, fireConfetti } from "@/components/game/Celebrations";
 import { cn } from "@/lib/utils";
 
-type Search = { tab?: "week" | "month" | "goals"; goal?: string };
+type Search = { tab?: "week" | "month" | "goals" | undefined; goal?: string | undefined };
 
 export const Route = createFileRoute("/_authenticated/_app/goals")({
   validateSearch: (s: Record<string, unknown>): Search => ({
