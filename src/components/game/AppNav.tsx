@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Plus, Settings, Sun, User } from "lucide-react";
+import { Plus, Settings, Sun, Target, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
 const ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
+  { to: "/goals", icon: Target, key: "nav.goals" },
   { to: "/profile", icon: User, key: "nav.profile" },
   { to: "/settings", icon: Settings, key: "nav.settings" },
 ] as const;
@@ -43,7 +44,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.main")}
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       {ITEMS.map(({ to, icon: Icon, key }) => (
         <Link

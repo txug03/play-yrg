@@ -24,6 +24,7 @@ import { AvatarPicker } from "@/components/game/AvatarPicker";
 import { LanguageSelect } from "@/components/game/LanguageSelect";
 import { CategoryDialog } from "@/components/game/CategoryDialog";
 import { useTaskDialog } from "@/components/game/TaskDialog";
+import { useRecurrenceText } from "@/hooks/use-recurrence";
 import { weekdayNames } from "@/lib/game";
 
 export const Route = createFileRoute("/_authenticated/_app/settings")({
@@ -61,6 +62,7 @@ function SettingsPage() {
   const setActive = useSetTaskActive();
   const delCat = useDeleteCategory();
   const { openNew, openEdit } = useTaskDialog();
+  const recurrence = useRecurrenceText();
   const [nome, setNome] = useState("");
   const [avatar, setAvatar] = useState("");
   const [minimo, setMinimo] = useState(70);
@@ -149,8 +151,15 @@ function SettingsPage() {
         {tasks.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("settings.noTasks")}</p>
         ) : (
+          <div className="space-y-5">
+          {(["diaria", "semanal", "mensal"] as const).map((tp) => {
+            const group = tasks.filter((x) => x.tipo_periodo === tp);
+            if (group.length === 0) return null;
+            return (
+          <div key={tp}>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-accent">{t(`settings.groups.${tp}`)}</h3>
           <ul className="divide-y divide-border">
-            {tasks.map((task) => {
+            {group.map((task) => {
               const cat = task.category_id ? catById.get(task.category_id) : undefined;
               return (
                 <li key={task.id} className="flex items-center gap-3 py-3">
@@ -160,7 +169,7 @@ function SettingsPage() {
                       {task.titulo}
                     </p>
                     <p className="truncate text-xs text-muted-foreground">
-                      {cat ? `${cat.emoji} ${cat.nome} · ` : ""}{t(`difficulty.${task.dificuldade}`)} · {daysLabel(task.dias_da_semana)}
+                      {cat ? `${cat.emoji} ${cat.nome} · ` : ""}{t(`difficulty.${task.dificuldade}`)} · {recurrence(task)}
                     </p>
                   </div>
                   <Switch checked={task.ativa} aria-label={task.ativa ? t("tasks.pause") : t("tasks.resume")}
@@ -172,6 +181,10 @@ function SettingsPage() {
               );
             })}
           </ul>
+          </div>
+            );
+          })}
+          </div>
         )}
       </Section>
 
