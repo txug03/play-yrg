@@ -1,17 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import i18n from "@/i18n";
 import { Button } from "@/components/ui/button";
-import { useCategories, useCompletionsOn, useProfile, useTasks, useToggleTask } from "@/hooks/use-game";
+import {
+  useCategories,
+  useCompletionsOn,
+  useGoals,
+  useMilestones,
+  useProfile,
+  useTasks,
+  useToggleTask,
+  type Category,
+  type Task,
+} from "@/hooks/use-game";
+import { usePeriodTasks, type PeriodTaskView } from "@/hooks/use-period-tasks";
+import { useCelebrate, usePeriodBonusToast } from "@/components/game/Celebrations";
+import { NewMenu } from "@/components/game/NewMenu";
+import { useGoalInfo } from "@/components/game/GoalBits";
 import { useFormat } from "@/hooks/use-format";
-import { dowOf, localToday, PERFECT_DAY_BONUS } from "@/lib/game";
+import { dowOf, localToday, MONTH_DAY_MULT, PERFECT_DAY_BONUS } from "@/lib/game";
 import { LevelCard } from "@/components/game/LevelCard";
 import { TaskItem } from "@/components/game/TaskItem";
 import { ProgressBar } from "@/components/game/XpBar";
-import { LevelUpOverlay } from "@/components/game/LevelUpOverlay";
 import { useTaskDialog } from "@/components/game/TaskDialog";
 
 export const Route = createFileRoute("/_authenticated/_app/today")({
@@ -37,12 +51,14 @@ function TodayPage() {
   const { data: completions = [] } = useCompletionsOn(today);
   const toggle = useToggleTask();
   const { openNew, openEdit } = useTaskDialog();
-  const [levelUp, setLevelUp] = useState<number | null>(null);
+  const celebrate = useCelebrate();
+  const periodToast = usePeriodBonusToast();
+  const { weekly, monthly } = usePeriodTasks(today);
 
   const todays = useMemo(() => {
     if (!today) return [];
     const dow = dowOf(today);
-    return tasks.filter((x) => x.ativa && x.dias_da_semana.includes(dow));
+    return tasks.filter((x) => x.ativa && x.tipo_periodo === "diaria" && x.dias_da_semana.includes(dow));
   }, [tasks, today]);
   const doneIds = new Set(completions.map((c) => c.task_id));
   const doneCount = todays.filter((x) => doneIds.has(x.id)).length;
@@ -52,7 +68,8 @@ function TodayPage() {
     try {
       const res = await toggle.mutateAsync(id);
       if (res.bonus > 0) toast.success(t("today.perfectDay", { xp: PERFECT_DAY_BONUS }));
-      if (res.leveled_up) setLevelUp(res.nivel);
+      if (res.period_bonus > 0) periodToast(res.period_bonus);
+      celebrate(res);
       return res;
     } catch {
       toast.error(t("errors.generic"));
@@ -69,15 +86,14 @@ function TodayPage() {
           <p className="text-sm capitalize text-muted-foreground">{longDate(tz)}</p>
           <h1 className="text-3xl font-bold sm:text-4xl">{t("today.title")}</h1>
         </div>
-        <Button variant="neon" onClick={openNew} className="hidden md:inline-flex">
-          <Plus /> {t("tasks.new")}
-        </Button>
+        <NewMenu className="hidden md:inline-flex" />
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <aside className="lg:order-2">
-          <div className="lg:sticky lg:top-8">
+          <div className="space-y-4 lg:sticky lg:top-8">
             <LevelCard profile={profile} />
+            <FocusGoal today={today} />
           </div>
         </aside>
 
@@ -124,20 +140,91 @@ function TodayPage() {
               ))}
             </ul>
           )}
+
+          <PeriodSection title={t("today.thisWeek")} items={weekly.filter((x) => !x.status.reached || x.status.doneToday)}
+            all={weekly.length} emptyText={t("today.allWeekDone")} catById={catById} onToggle={onToggle} onEdit={openEdit} period="week" />
+          <PeriodSection title={t("today.thisMonth")} items={monthly.filter((x) => (x.task.modo_recorrencia === "dia_do_mes" ? x.status.dueNow || x.status.doneToday : !x.status.reached || x.status.doneToday))}
+            all={monthly.length} emptyText={t("today.allMonthDone")} catById={catById} onToggle={onToggle} onEdit={openEdit} period="month" />
         </section>
       </div>
 
-      <Button
-        variant="neon"
-        size="icon"
-        onClick={openNew}
-        aria-label={t("tasks.new")}
-        className="fixed bottom-20 right-5 z-30 h-16 w-16 rounded-full md:hidden"
-      >
-        <Plus className="!size-7" />
-      </Button>
-
-      {levelUp !== null && <LevelUpOverlay level={levelUp} onClose={() => setLevelUp(null)} />}
+      <NewMenu fab className="fixed bottom-20 right-5 z-30 h-16 w-16 rounded-full md:hidden" />
     </>
+  );
+}
+
+function PeriodSection({ title, items, all, emptyText, catById, onToggle, onEdit, period }: {
+  title: string; items: PeriodTaskView[]; all: number; emptyText: string; catById: Map<string, Category>;
+  onToggle: (id: string) => ReturnType<typeof Promise.resolve<undefined>> | Promise<unknown>;
+  onEdit: (t: Task) => void; period: "week" | "month";
+}) {
+  const { t } = useTranslation();
+  const { num } = useFormat();
+  if (all === 0) return null;
+  return (
+    <div className="space-y-3 pt-2">
+      <h2 className="font-display text-lg font-semibold">{title}</h2>
+      {items.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{emptyText}</p>
+      ) : (
+        <ul className="space-y-3">
+          {items.map(({ task, status }) => (
+            <TaskItem
+              key={task.id}
+              task={task}
+              category={task.category_id ? catById.get(task.category_id) : undefined}
+              done={status.doneToday}
+              locked={!status.canCheck}
+              xp={task.modo_recorrencia === "dia_do_mes" ? task.xp * MONTH_DAY_MULT : task.xp}
+              onToggle={() => onToggle(task.id) as never}
+              onEdit={() => onEdit(task)}
+              extra={
+                <span className="font-semibold text-foreground">
+                  {t(period === "week" ? "today.weekProgress" : "today.monthProgress", { done: num(status.done), total: num(status.total) })}
+                </span>
+              }
+            />
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function FocusGoal({ today }: { today: string | undefined }) {
+  const { t } = useTranslation();
+  const { num } = useFormat();
+  const { data: goals = [] } = useGoals();
+  const { data: milestones = [] } = useMilestones();
+  const active = goals
+    .filter((g) => g.estado === "ativo")
+    .sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999"))[0];
+  if (!active) {
+    return (
+      <Link to="/goals" className="block rounded-2xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground hover:border-accent">
+        🎯 {t("today.noFocus")}
+      </Link>
+    );
+  }
+  return <FocusGoalCard goal={active} milestones={milestones} today={today} num={num} />;
+}
+
+function FocusGoalCard({ goal, milestones, today, num }: { goal: NonNullable<ReturnType<typeof useGoals>["data"]>[number]; milestones: NonNullable<ReturnType<typeof useMilestones>["data"]>; today: string | undefined; num: (n: number) => string }) {
+  const { t } = useTranslation();
+  const { progress, left, warn } = useGoalInfo(goal, milestones, today);
+  return (
+    <Link to="/goals" search={{ tab: "goals", goal: goal.id }} className={"block rounded-2xl border bg-card p-4 transition-colors hover:border-accent " + (warn ? "border-destructive/60" : "border-border")}>
+      <p className="text-xs uppercase tracking-widest text-accent">🎯 {t("today.focusGoal")}</p>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <p className="truncate font-semibold">{goal.titulo}</p>
+        <span className="font-display font-bold text-accent">{num(Math.round(progress))}%</span>
+      </div>
+      <ProgressBar value={progress} label={t("goals.progress")} className="mt-2 h-2" />
+      {left !== null && (
+        <p className={"mt-2 text-xs " + (warn ? "font-semibold text-destructive" : "text-muted-foreground")}>
+          ⏳ {left < 0 ? t("goals.overdue") : t("goals.daysLeft", { count: left })}
+        </p>
+      )}
+    </Link>
   );
 }
