@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Pencil } from "lucide-react";
 import type { Category, Task, ToggleResult } from "@/hooks/use-game";
@@ -10,15 +10,20 @@ type Props = {
   done: boolean;
   onToggle: () => Promise<ToggleResult | undefined>;
   onEdit: () => void;
+  /** Extra info line (e.g. "2/3 this week"). */
+  extra?: ReactNode;
+  /** Can't be checked right now (period reached / not due). */
+  locked?: boolean;
+  xp?: number;
 };
 
-export function TaskItem({ task, category, done, onToggle, onEdit }: Props) {
+export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked, xp }: Props) {
   const { t } = useTranslation();
   const [pending, setPending] = useState(false);
   const [float, setFloat] = useState<{ id: number; xp: number } | null>(null);
 
   async function handle() {
-    if (pending) return;
+    if (pending || locked) return;
     setPending(true);
     try {
       const res = await onToggle();
@@ -43,13 +48,14 @@ export function TaskItem({ task, category, done, onToggle, onEdit }: Props) {
       <button
         type="button"
         onClick={handle}
-        disabled={pending}
+        disabled={pending || locked}
         aria-pressed={done}
         aria-label={done ? t("today.uncheck", { title: task.titulo }) : t("today.check", { title: task.titulo })}
         className={cn(
           "relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-input transition-all hover:border-accent sm:h-14 sm:w-14",
           done && "border-transparent bg-gradient-xp shadow-glow animate-pop",
           pending && "opacity-60",
+          locked && !done && "cursor-not-allowed opacity-40",
         )}
       >
         {done && <Check className="!size-7 text-primary-foreground" strokeWidth={3} />}
@@ -72,7 +78,8 @@ export function TaskItem({ task, category, done, onToggle, onEdit }: Props) {
               {category.emoji} {category.nome}
             </span>
           )}
-          <span className="font-display font-semibold text-accent">+{task.xp} XP</span>
+          <span className="font-display font-semibold text-accent">+{xp ?? task.xp} XP</span>
+          {extra}
           {task.hora_lembrete && <span>⏰ {task.hora_lembrete.slice(0, 5)}</span>}
         </div>
       </div>
