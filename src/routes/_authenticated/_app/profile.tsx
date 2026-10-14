@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
-import { useCompletionCount, useProfile } from "@/hooks/use-game";
+import { useBonusTotal, useCompletionCount, useGoalsCompletedCount, useProfile } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
 import { levelProgress, titleKey } from "@/lib/game";
 import { XpBar } from "@/components/game/XpBar";
@@ -23,6 +23,8 @@ function ProfilePage() {
   const { num } = useFormat();
   const { data: profile } = useProfile();
   const { data: total = 0 } = useCompletionCount();
+  const { data: bonus = 0 } = useBonusTotal();
+  const goalsDone = useGoalsCompletedCount();
   if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
   const { level, current, needed } = levelProgress(profile.xp_total);
 
@@ -31,6 +33,8 @@ function ProfilePage() {
     { k: "streak.current", v: num(profile.streak_atual), icon: "🔥" },
     { k: "streak.record", v: num(profile.streak_recorde), icon: "🏆" },
     { k: "profile.completed", v: num(total), icon: "✅" },
+    { k: "profile.goalsDone", v: num(goalsDone), icon: "🎯" },
+    { k: "profile.periodBonus", v: `${num(bonus)} XP`, icon: "🎁" },
   ];
 
   return (
@@ -49,7 +53,7 @@ function ProfilePage() {
           <XpBar current={current} needed={needed} />
         </div>
       </section>
-      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.k} className="rounded-2xl border border-border bg-card p-4">
             <p className="text-2xl" aria-hidden>{s.icon}</p>
