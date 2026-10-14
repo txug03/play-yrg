@@ -7,6 +7,8 @@ import { applyLanguage, isLang } from "@/i18n";
 import { BottomNav, SideNav } from "@/components/game/AppNav";
 import { TaskDialogProvider, useTaskDialog } from "@/components/game/TaskDialog";
 import { StreakBrokenDialog } from "@/components/game/StreakBrokenDialog";
+import { CelebrationProvider } from "@/components/game/Celebrations";
+import { WeeklySummary } from "@/components/game/WeeklySummary";
 
 export const Route = createFileRoute("/_authenticated/_app")({
   component: AppLayout,
@@ -14,9 +16,11 @@ export const Route = createFileRoute("/_authenticated/_app")({
 
 function AppLayout() {
   return (
-    <TaskDialogProvider>
-      <Shell />
-    </TaskDialogProvider>
+    <CelebrationProvider>
+      <TaskDialogProvider>
+        <Shell />
+      </TaskDialogProvider>
+    </CelebrationProvider>
   );
 }
 
@@ -73,6 +77,7 @@ function Shell() {
         record={profile?.streak_recorde ?? 0}
         onClose={() => setBroken(null)}
       />
+      {profile && !broken && <WeeklySummary profile={profile} />}
     </div>
   );
 }
