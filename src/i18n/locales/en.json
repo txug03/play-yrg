@@ -1,5 +1,9 @@
 {
-  "app": { "name": "Your Real Game", "slogan": "Play your real game", "vs": "you vs you" },
+  "app": {
+    "name": "Your Real Game",
+    "slogan": "Play your real game",
+    "vs": "you vs you"
+  },
   "meta": {
     "appTitle": "Your Real Game — Play your real game",
     "appDescription": "Turn your daily tasks into an RPG. Earn XP, level up and keep your streak alive.",
@@ -9,10 +13,23 @@
     "todayTitle": "Today — Your Real Game",
     "profileTitle": "Profile — Your Real Game",
     "settingsTitle": "Settings — Your Real Game",
-    "onboardingTitle": "Get started — Your Real Game"
+    "onboardingTitle": "Get started — Your Real Game",
+    "goalsTitle": "Goals — Your Real Game",
+    "goalsDescription": "Weekly and monthly progress and your goals with milestones."
   },
-  "languages": { "pt": "Português", "en": "English" },
-  "common": { "save": "Save", "delete": "Delete", "clear": "Clear", "back": "Back", "next": "Next", "retry": "Try again", "goHome": "Go home" },
+  "languages": {
+    "pt": "Português",
+    "en": "English"
+  },
+  "common": {
+    "save": "Save",
+    "delete": "Delete",
+    "clear": "Clear",
+    "back": "Back",
+    "next": "Next",
+    "retry": "Try again",
+    "goHome": "Go home"
+  },
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "notFoundTitle": "Page not found",
@@ -25,87 +42,206 @@
     "start": "Start playing",
     "continue": "Continue",
     "features": {
-      "xp": { "title": "Earn XP", "text": "Every completed mission gives XP based on difficulty." },
-      "level": { "title": "Level up", "text": "From Apprentice to Legend, at your own pace." },
-      "streak": { "title": "Keep the streak", "text": "Consecutive days multiply your XP." }
+      "xp": {
+        "title": "Earn XP",
+        "text": "Every completed mission gives XP based on difficulty."
+      },
+      "level": {
+        "title": "Level up",
+        "text": "From Apprentice to Legend, at your own pace."
+      },
+      "streak": {
+        "title": "Keep the streak",
+        "text": "Consecutive days multiply your XP."
+      }
     }
   },
   "auth": {
-    "signIn": "Sign in", "signUp": "Create account",
-    "signInTitle": "Welcome back", "signUpTitle": "Create your character",
-    "email": "Email", "password": "Password",
-    "noAccount": "No account yet?", "haveAccount": "Already have an account?",
-    "invalid": "Wrong email or password.", "error": "Couldn't continue. Please check your details.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signInTitle": "Welcome back",
+    "signUpTitle": "Create your character",
+    "email": "Email",
+    "password": "Password",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "invalid": "Wrong email or password.",
+    "error": "Couldn't continue. Please check your details.",
     "checkEmailTitle": "Confirm your email",
     "checkEmailText": "We sent a link to {{email}}. Open it to activate your account.",
     "backToSignIn": "Back to sign in"
   },
-  "nav": { "main": "Main navigation", "today": "Today", "profile": "Profile", "settings": "Settings" },
-  "titles": { "apprentice": "Apprentice", "warrior": "Warrior", "master": "Master", "legend": "Legend" },
-  "level": { "label": "Level", "short": "Lv. {{level}}", "card": "Your level", "xpBar": "XP progress", "toNext": "{{xp}} XP to go" },
-  "levelUp": { "kicker": "Level up!", "title": "You levelled up", "text": "You vs you — and you're winning.", "cta": "Keep playing" },
+  "nav": {
+    "main": "Main navigation",
+    "today": "Today",
+    "profile": "Profile",
+    "settings": "Settings",
+    "goals": "Goals"
+  },
+  "titles": {
+    "apprentice": "Apprentice",
+    "warrior": "Warrior",
+    "master": "Master",
+    "legend": "Legend"
+  },
+  "level": {
+    "label": "Level",
+    "short": "Lv. {{level}}",
+    "card": "Your level",
+    "xpBar": "XP progress",
+    "toNext": "{{xp}} XP to go"
+  },
+  "levelUp": {
+    "kicker": "Level up!",
+    "title": "You levelled up",
+    "text": "You vs you — and you're winning.",
+    "cta": "Keep playing"
+  },
   "streak": {
-    "current": "Streak", "record": "Record", "lost": "Streak lost",
+    "current": "Streak",
+    "record": "Record",
+    "lost": "Streak lost",
     "multiplier": "XP x{{mult}}",
     "brokenTitle": "You fell.",
     "brokenText": "The best get back up faster. Today is day 1 of a new streak.",
     "brokenCta": "Get back up"
   },
   "today": {
-    "title": "Today", "missions": "Today's missions",
-    "progress": "{{done}}/{{total}} done", "progressLabel": "Daily progress",
+    "title": "Today",
+    "missions": "Today's missions",
+    "progress": "{{done}}/{{total}} done",
+    "progressLabel": "Daily progress",
     "perfectHint": "Complete everything for a +{{xp}} XP perfect day. Streak minimum: {{min}}%.",
     "perfectDone": "Perfect day! Bonus earned. 🏆",
     "perfectDay": "Perfect day! +{{xp}} XP",
     "xpGain": "+{{xp}} XP",
-    "check": "Mark \"{{title}}\" as done", "uncheck": "Uncheck \"{{title}}\"",
+    "check": "Mark \"{{title}}\" as done",
+    "uncheck": "Uncheck \"{{title}}\"",
     "emptyTitle": "Your adventure starts here",
     "emptyText": "Create your first mission and start earning XP.",
     "restTitle": "Free day",
-    "restText": "No missions for today. Rest or add one."
+    "restText": "No missions for today. Rest or add one.",
+    "thisWeek": "This week",
+    "thisMonth": "This month",
+    "weekProgress": "{{done}}/{{total}} this week",
+    "monthProgress": "{{done}}/{{total}} this month",
+    "allWeekDone": "All weekly tasks done. 🎉",
+    "allMonthDone": "Nothing pending this month right now.",
+    "focusGoal": "Goal in focus",
+    "noFocus": "No active goal. Create one to give your missions a purpose."
   },
   "tasks": {
-    "new": "New task", "create": "Create task", "edit": "Edit task",
-    "newTitle": "New mission", "editTitle": "Edit mission",
+    "new": "New task",
+    "create": "Create task",
+    "edit": "Edit task",
+    "newTitle": "New mission",
+    "editTitle": "Edit mission",
     "dialogHint": "Shape the mission your way.",
-    "created": "Mission created!", "updated": "Mission updated", "deleted": "Mission deleted",
+    "created": "Mission created!",
+    "updated": "Mission updated",
+    "deleted": "Mission deleted",
     "confirmDelete": "Delete this mission and its history?",
-    "pause": "Pause task", "resume": "Resume task"
+    "pause": "Pause task",
+    "resume": "Resume task",
+    "newMenu": "Create",
+    "periodReached": "Period target reached! +{{xp}} XP bonus 🎉",
+    "missedCount_one": "{{count}} missed",
+    "missedCount_other": "{{count}} missed"
   },
   "taskForm": {
-    "title": "Title", "titlePlaceholder": "e.g. Drink 2L of water",
-    "description": "Description (optional)", "descriptionPlaceholder": "Details, motivation…",
-    "category": "Category", "noCategory": "No category",
-    "difficulty": "Difficulty", "repeat": "Repeat",
-    "everyday": "Every day", "weekdays": "Weekdays", "weekend": "Weekend",
+    "title": "Title",
+    "titlePlaceholder": "e.g. Drink 2L of water",
+    "description": "Description (optional)",
+    "descriptionPlaceholder": "Details, motivation…",
+    "category": "Category",
+    "noCategory": "No category",
+    "difficulty": "Difficulty",
+    "repeat": "Repeat",
+    "everyday": "Every day",
+    "weekdays": "Weekdays",
+    "weekend": "Weekend",
     "pickDay": "Pick at least one day.",
-    "reminder": "Reminder time (optional)"
+    "reminder": "Reminder time (optional)",
+    "type": "Type",
+    "types": {
+      "diaria": "Daily",
+      "semanal": "Weekly",
+      "mensal": "Monthly"
+    },
+    "timesPerWeek": "Times per week",
+    "restrictDays": "Only on specific days",
+    "timesPerMonth": "Times per month",
+    "monthModes": {
+      "x_por_periodo": "X times a month",
+      "dia_do_mes": "Fixed days of the month"
+    },
+    "goal": "Linked goal (optional)",
+    "noGoal": "None"
   },
-  "difficulty": { "facil": "Easy", "media": "Medium", "dificil": "Hard", "epica": "Epic" },
+  "difficulty": {
+    "facil": "Easy",
+    "media": "Medium",
+    "dificil": "Hard",
+    "epica": "Epic"
+  },
   "categories": {
-    "new": "New category", "edit": "Edit category",
-    "name": "Name", "emoji": "Emoji", "color": "Color", "custom": "Custom color",
+    "new": "New category",
+    "edit": "Edit category",
+    "name": "Name",
+    "emoji": "Emoji",
+    "color": "Color",
+    "custom": "Custom color",
     "confirmDelete": "Delete this category? Its tasks will have no category.",
-    "defaults": { "health": "Health", "mind": "Mind", "work": "Work", "home": "Home", "finance": "Finance", "social": "Social" }
+    "defaults": {
+      "health": "Health",
+      "mind": "Mind",
+      "work": "Work",
+      "home": "Home",
+      "finance": "Finance",
+      "social": "Social"
+    }
   },
   "suggestions": {
-    "water": "Drink 2L of water", "workout": "Work out for 30 minutes",
-    "read": "Read 10 pages", "meditate": "Meditate for 5 minutes",
-    "deepwork": "1 hour of deep focus", "plan": "Plan the day",
-    "bed": "Make the bed", "clean": "Tidy up for 15 minutes",
-    "expenses": "Log expenses", "nospend": "No unnecessary spending",
-    "call": "Call someone I care about", "message": "Send a kind message"
+    "water": "Drink 2L of water",
+    "workout": "Work out for 30 minutes",
+    "read": "Read 10 pages",
+    "meditate": "Meditate for 5 minutes",
+    "deepwork": "1 hour of deep focus",
+    "plan": "Plan the day",
+    "bed": "Make the bed",
+    "clean": "Tidy up for 15 minutes",
+    "expenses": "Log expenses",
+    "nospend": "No unnecessary spending",
+    "call": "Call someone I care about",
+    "message": "Send a kind message"
   },
-  "profile": { "name": "Name", "avatar": "Avatar", "totalXp": "Total XP", "completed": "Tasks completed" },
+  "profile": {
+    "name": "Name",
+    "avatar": "Avatar",
+    "totalXp": "Total XP",
+    "completed": "Tasks completed",
+    "goalsDone": "Goals completed",
+    "periodBonus": "Weekly/monthly bonuses"
+  },
   "settings": {
-    "hero": "Your character", "language": "Language",
+    "hero": "Your character",
+    "language": "Language",
     "streakMin": "Streak minimum",
     "streakMinHint": "Share of the day's tasks you must complete for the day to count.",
-    "tasks": "Tasks", "noTasks": "You have no tasks yet.",
-    "categories": "Categories", "signOut": "Sign out", "saved": "Saved"
+    "tasks": "Tasks",
+    "noTasks": "You have no tasks yet.",
+    "categories": "Categories",
+    "signOut": "Sign out",
+    "saved": "Saved",
+    "groups": {
+      "diaria": "Daily",
+      "semanal": "Weekly",
+      "mensal": "Monthly"
+    }
   },
   "onboarding": {
-    "step": "Step {{n}} of {{total}}", "progress": "Onboarding progress",
+    "step": "Step {{n}} of {{total}}",
+    "progress": "Onboarding progress",
     "welcomeText": "Here the only opponent is you. Turn your tasks into missions, earn XP and train your discipline.",
     "chooseLanguage": "Choose your language",
     "start": "Start",
@@ -118,5 +254,148 @@
     "suggestions": "Suggestions (optional)",
     "finish": "Go to Today",
     "skip": "Do this later"
+  },
+  "recurrence": {
+    "everyday": "Every day",
+    "weekdays": "Weekdays",
+    "weekend": "Weekends",
+    "days": "On {{days}}",
+    "timesWeek_one": "{{count}} time a week",
+    "timesWeek_other": "{{count}} times a week",
+    "timesWeekOn_one": "{{count}} time a week, on {{days}}",
+    "timesWeekOn_other": "{{count}} times a week, on {{days}}",
+    "timesMonth_one": "{{count}} time a month",
+    "timesMonth_other": "{{count}} times a month",
+    "monthDays": "Every month on day {{days}}",
+    "lastDay": "last day"
+  },
+  "goals": {
+    "title": "Goals",
+    "new": "New goal",
+    "progress": "Goal progress",
+    "tabs": {
+      "week": "Week",
+      "month": "Month",
+      "goals": "Goals"
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "status": {
+      "met": "Met",
+      "missed": "Missed",
+      "free": "Free day",
+      "future": "Upcoming",
+      "today": "Today"
+    },
+    "week": {
+      "ring": "tasks done",
+      "xp": "XP this week",
+      "daysMet": "Days met",
+      "weeklyTasks": "Weekly tasks",
+      "noWeekly": "No weekly tasks yet.",
+      "dailySummary": "Daily missions",
+      "dailyLine": "{{done}} of {{due}} daily missions done"
+    },
+    "month": {
+      "xp": "XP this month",
+      "bestStreak": "Best streak",
+      "completed": "Tasks done",
+      "monthlyTasks": "Monthly tasks",
+      "noMonthly": "No monthly tasks yet.",
+      "legend": {
+        "none": "No data",
+        "low": "Low",
+        "mid": "Medium",
+        "high": "High",
+        "perfect": "Perfect"
+      }
+    },
+    "filters": {
+      "ativo": "Active",
+      "concluido": "Completed",
+      "arquivado": "Archived"
+    },
+    "empty": {
+      "ativo": "No active goals. Create your first one!",
+      "concluido": "No completed goals yet.",
+      "arquivado": "No archived goals."
+    },
+    "milestonesCount": "{{done}}/{{total}} milestones",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "overdue": "Deadline passed",
+    "noDeadline": "No deadline",
+    "warning": "Less than 7 days left and under 70%",
+    "selectHint": "Pick a goal to see its details.",
+    "sizes": {
+      "pequeno": "Small",
+      "medio": "Medium",
+      "grande": "Large",
+      "epico": "Epic"
+    },
+    "modes": {
+      "marcos": "Milestones",
+      "numerico": "Numeric"
+    },
+    "detail": {
+      "value": "Current value",
+      "update": "Update",
+      "valueSaved": "Value updated",
+      "milestones": "Milestones",
+      "noMilestones": "No milestones.",
+      "linkedTasks": "Linked tasks",
+      "noLinked": "No linked tasks.",
+      "timesDone_one": "{{count}}× done",
+      "timesDone_other": "{{count}}× done",
+      "edit": "Edit",
+      "archive": "Archive",
+      "unarchive": "Unarchive",
+      "completedOn": "Completed on {{date}}"
+    },
+    "form": {
+      "newTitle": "New goal",
+      "editTitle": "Edit goal",
+      "hint": "Big goals, small steps.",
+      "title": "Title",
+      "titlePlaceholder": "e.g. Save €1000",
+      "description": "Description (optional)",
+      "size": "Size",
+      "deadline": "Deadline (optional)",
+      "mode": "Progress mode",
+      "target": "Target",
+      "unit": "Unit",
+      "unitPlaceholder": "€, kg, books",
+      "milestones": "Milestones",
+      "milestonePlaceholder": "e.g. Reach €500",
+      "addMilestone": "Add",
+      "removeMilestone": "Remove milestone",
+      "linkTasks": "Link tasks (optional)",
+      "create": "Create goal",
+      "created": "Goal created!",
+      "updated": "Goal updated",
+      "needMilestone": "Add at least one milestone.",
+      "needTarget": "Set a target above 0."
+    },
+    "celebrate": {
+      "kicker": "Goal complete!",
+      "text": "You vs you — and you won this one.",
+      "cta": "Onwards"
+    }
+  },
+  "weekly": {
+    "kicker": "Week complete",
+    "title": "Your week in review",
+    "tasks": "Tasks done",
+    "xp": "XP earned",
+    "days": "Days met",
+    "best": "Best moment",
+    "bestText": "{{day}}: +{{xp}} XP",
+    "noBest": "This week is behind you. The next one is yours.",
+    "cta": "Start the new week",
+    "messages": {
+      "great": "Huge week. Keep this rhythm going.",
+      "good": "Solid progress. Small steps add up.",
+      "restart": "Tough week? Every new week is a fresh start."
+    }
   }
 }
