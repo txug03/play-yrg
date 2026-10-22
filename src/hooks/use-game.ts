@@ -37,6 +37,9 @@ export type ToggleResult = {
   period_bonus: number;
   period_count: number;
   meta: number;
+  coins?: number;
+  bonus_coins?: number;
+  cumprido?: boolean;
 };
 
 export type MilestoneResult = {
@@ -141,6 +144,9 @@ export function useToggleTask() {
       qc.invalidateQueries({ queryKey: ["profile"] });
       qc.invalidateQueries({ queryKey: ["completions"] });
       qc.invalidateQueries({ queryKey: ["period"] });
+      qc.invalidateQueries({ queryKey: ["coins"] });
+      qc.invalidateQueries({ queryKey: ["chest"] });
+      qc.invalidateQueries({ queryKey: ["comeback"] });
     },
   });
 }
@@ -387,4 +393,230 @@ export function useSetGoalArchived() {
 export function useGoalsCompletedCount() {
   const { data: goals = [] } = useGoals();
   return goals.filter((g) => g.concluido_em !== null).length;
+}
+
+// ---------- Phase 3: economy ----------
+export type ShopItem = Tables<"shop_items">;
+export type LifeReward = Tables<"life_rewards">;
+export type ComebackMission = Tables<"comeback_missions">;
+export type Equipped = Partial<Record<"moldura" | "tema" | "efeito" | "som" | "titulo", string>>;
+export const equippedOf = (p: Profile | undefined): Equipped => (p?.equipados ?? {}) as Equipped;
+
+function useEconomyInvalidate() {
+  const qc = useQueryClient();
+  return () => {
+    for (const k of ["profile", "coins", "user_items", "life_rewards", "comeback", "chest", "freezes"]) {
+      qc.invalidateQueries({ queryKey: [k] });
+    }
+  };
+}
+
+export function useShopItems() {
+  return useQuery({
+    queryKey: ["shop_items"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("shop_items").select("*").eq("ativo", true).order("ordem");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useOwnedItems() {
+  return useQuery({
+    queryKey: ["user_items"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("user_items").select("item_id");
+      if (error) throw error;
+      return new Set(data.map((r) => r.item_id));
+    },
+  });
+}
+
+export function useCoinHistory(limit = 30) {
+  return useQuery({
+    queryKey: ["coins", "history", limit],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("coin_transactions")
+        .select("*")
+        .order("criado_em", { ascending: false })
+        .limit(limit);
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useBuyItem() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async (item: string) => {
+      const { error } = await supabase.rpc("buy_item", { _item: item });
+      if (error) throw error;
+    },
+    onSettled: inv,
+  });
+}
+
+export function useEquipItem() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async ({ item, on }: { item: string; on: boolean }) => {
+      const { error } = await supabase.rpc("equip_item", { _item: item, _on: on });
+      if (error) throw error;
+    },
+    onSettled: inv,
+  });
+}
+
+export function useLifeRewards() {
+  return useQuery({
+    queryKey: ["life_rewards"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("life_rewards").select("*").order("nivel_necessario");
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useSaveLifeReward() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async ({ id, ...v }: { id?: string | undefined; titulo: string; descricao: string | null; nivel_necessario: number }) => {
+      const { error } = id
+        ? await supabase.from("life_rewards").update(v).eq("id", id)
+        : await supabase.from("life_rewards").insert(v as never);
+      if (error) throw error;
+    },
+    onSuccess: inv,
+  });
+}
+
+export function useDeleteLifeReward() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("life_rewards").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: inv,
+  });
+}
+
+export function useRedeemLifeReward() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async ({ id, redeemed }: { id: string; redeemed: boolean }) => {
+      const { error } = await supabase.rpc("redeem_life_reward", { _id: id, _redeemed: redeemed });
+      if (error) throw error;
+    },
+    onSuccess: inv,
+  });
+}
+
+export function useUseFreeze() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase.rpc("use_streak_freeze");
+      if (error) throw error;
+      return data as unknown as { streak: number; freezes: number };
+    },
+    onSettled: inv,
+  });
+}
+
+export function useComeback() {
+  return useQuery({
+    queryKey: ["comeback"],
+    queryFn: async () => {
+      const { data: cycle, error } = await supabase
+        .from("comeback_cycles")
+        .select("*")
+        .is("concluido_em", null)
+        .maybeSingle();
+      if (error) throw error;
+      if (!cycle) return null;
+      const { data: missions, error: e2 } = await supabase
+        .from("comeback_missions")
+        .select("*")
+        .eq("cycle_id", cycle.id)
+        .order("ordem");
+      if (e2) throw e2;
+      return { cycle, missions };
+    },
+  });
+}
+
+export function useStartComeback() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc("start_comeback");
+      if (error) throw error;
+    },
+    onSettled: inv,
+  });
+}
+
+export type ComebackResult = { cycle_done: boolean; left: number; xp: number; coins: number; leveled_up?: boolean; nivel?: number };
+export function useCompleteComebackMission() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase.rpc("complete_comeback_mission", { _id: id });
+      if (error) throw error;
+      return data as unknown as ComebackResult;
+    },
+    onSettled: inv,
+  });
+}
+
+export function useRenameComebackMission() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async ({ id, titulo }: { id: string; titulo: string }) => {
+      const { error } = await supabase.from("comeback_missions").update({ titulo }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: inv,
+  });
+}
+
+export function useChest(date: string | undefined) {
+  return useQuery({
+    queryKey: ["chest", date],
+    enabled: !!date,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("daily_chests").select("*").eq("data", date!).maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+export function useTodaySummary(date: string | undefined) {
+  return useQuery({
+    queryKey: ["chest", "summary", date],
+    enabled: !!date,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("daily_summaries").select("cumprido").eq("data", date!).maybeSingle();
+      if (error) throw error;
+      return data?.cumprido ?? false;
+    },
+  });
+}
+
+export function useOpenChest() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase.rpc("open_daily_chest");
+      if (error) throw error;
+      return data as unknown as { already: boolean; moedas: number; xp: number; saldo: number };
+    },
+    onSettled: inv,
+  });
 }
