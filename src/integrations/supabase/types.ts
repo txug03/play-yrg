@@ -41,23 +41,164 @@ export type Database = {
         }
         Relationships: []
       }
+      coin_transactions: {
+        Row: {
+          criado_em: string
+          id: string
+          idem_key: string | null
+          motivo: string
+          quantidade: number
+          ref_id: string | null
+          ref_tipo: string | null
+          saldo_apos: number
+          tipo: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          id?: string
+          idem_key?: string | null
+          motivo: string
+          quantidade: number
+          ref_id?: string | null
+          ref_tipo?: string | null
+          saldo_apos: number
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          id?: string
+          idem_key?: string | null
+          motivo?: string
+          quantidade?: number
+          ref_id?: string | null
+          ref_tipo?: string | null
+          saldo_apos?: number
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      comeback_cycles: {
+        Row: {
+          concluido_em: string | null
+          criado_em: string
+          data_inicio: string
+          id: string
+          recompensado: boolean
+          user_id: string
+        }
+        Insert: {
+          concluido_em?: string | null
+          criado_em?: string
+          data_inicio: string
+          id?: string
+          recompensado?: boolean
+          user_id: string
+        }
+        Update: {
+          concluido_em?: string | null
+          criado_em?: string
+          data_inicio?: string
+          id?: string
+          recompensado?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+      comeback_missions: {
+        Row: {
+          concluida_em: string | null
+          cycle_id: string
+          id: string
+          ordem: number
+          task_id: string | null
+          titulo: string
+          user_id: string
+        }
+        Insert: {
+          concluida_em?: string | null
+          cycle_id: string
+          id?: string
+          ordem?: number
+          task_id?: string | null
+          titulo: string
+          user_id: string
+        }
+        Update: {
+          concluida_em?: string | null
+          cycle_id?: string
+          id?: string
+          ordem?: number
+          task_id?: string | null
+          titulo?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comeback_missions_cycle_id_fkey"
+            columns: ["cycle_id"]
+            isOneToOne: false
+            referencedRelation: "comeback_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comeback_missions_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      daily_chests: {
+        Row: {
+          criado_em: string
+          data: string
+          moedas: number
+          tipo: string
+          user_id: string
+          xp: number
+        }
+        Insert: {
+          criado_em?: string
+          data: string
+          moedas?: number
+          tipo?: string
+          user_id: string
+          xp?: number
+        }
+        Update: {
+          criado_em?: string
+          data?: string
+          moedas?: number
+          tipo?: string
+          user_id?: string
+          xp?: number
+        }
+        Relationships: []
+      }
       daily_summaries: {
         Row: {
           bonus: number
           cumprido: boolean
           data: string
+          moedas_bonus: number
           user_id: string
         }
         Insert: {
           bonus?: number
           cumprido?: boolean
           data: string
+          moedas_bonus?: number
           user_id: string
         }
         Update: {
           bonus?: number
           cumprido?: boolean
           data?: string
+          moedas_bonus?: number
           user_id?: string
         }
         Relationships: []
@@ -171,14 +312,53 @@ export type Database = {
           },
         ]
       }
+      life_rewards: {
+        Row: {
+          criado_em: string
+          desbloqueada_em: string | null
+          descricao: string | null
+          id: string
+          nivel_necessario: number
+          resgatada_em: string | null
+          titulo: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          desbloqueada_em?: string | null
+          descricao?: string | null
+          id?: string
+          nivel_necessario: number
+          resgatada_em?: string | null
+          titulo: string
+          user_id?: string
+        }
+        Update: {
+          criado_em?: string
+          desbloqueada_em?: string | null
+          descricao?: string | null
+          id?: string
+          nivel_necessario?: number
+          resgatada_em?: string | null
+          titulo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar: string
+          congelamentos: number
+          congelamentos_mes: string | null
           criado_em: string
+          equipados: Json
+          freeze_dia: string | null
+          freeze_streak: number
           fuso_horario: string
           id: string
           idioma: string
           minimo_streak: number
+          moedas: number
           nivel: number
           nome: string
           onboarded: boolean
@@ -191,11 +371,17 @@ export type Database = {
         }
         Insert: {
           avatar?: string
+          congelamentos?: number
+          congelamentos_mes?: string | null
           criado_em?: string
+          equipados?: Json
+          freeze_dia?: string | null
+          freeze_streak?: number
           fuso_horario?: string
           id: string
           idioma?: string
           minimo_streak?: number
+          moedas?: number
           nivel?: number
           nome?: string
           onboarded?: boolean
@@ -208,11 +394,17 @@ export type Database = {
         }
         Update: {
           avatar?: string
+          congelamentos?: number
+          congelamentos_mes?: string | null
           criado_em?: string
+          equipados?: Json
+          freeze_dia?: string | null
+          freeze_streak?: number
           fuso_horario?: string
           id?: string
           idioma?: string
           minimo_streak?: number
+          moedas?: number
           nivel?: number
           nome?: string
           onboarded?: boolean
@@ -225,12 +417,64 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_items: {
+        Row: {
+          ativo: boolean
+          categoria: string
+          id: string
+          ordem: number
+          permanente: boolean
+          preco: number
+          preview: string
+        }
+        Insert: {
+          ativo?: boolean
+          categoria: string
+          id: string
+          ordem?: number
+          permanente?: boolean
+          preco: number
+          preview: string
+        }
+        Update: {
+          ativo?: boolean
+          categoria?: string
+          id?: string
+          ordem?: number
+          permanente?: boolean
+          preco?: number
+          preview?: string
+        }
+        Relationships: []
+      }
+      streak_freezes: {
+        Row: {
+          criado_em: string
+          data: string
+          streak_protegida: number
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          data: string
+          streak_protegida: number
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          data?: string
+          streak_protegida?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       task_completions: {
         Row: {
           bonus_xp: number
           criado_em: string
           data: string
           id: string
+          moedas_ganhas: number
           task_id: string
           user_id: string
           xp_ganho: number
@@ -240,6 +484,7 @@ export type Database = {
           criado_em?: string
           data: string
           id?: string
+          moedas_ganhas?: number
           task_id: string
           user_id: string
           xp_ganho: number
@@ -249,6 +494,7 @@ export type Database = {
           criado_em?: string
           data?: string
           id?: string
+          moedas_ganhas?: number
           task_id?: string
           user_id?: string
           xp_ganho?: number
@@ -335,12 +581,57 @@ export type Database = {
           },
         ]
       }
+      user_items: {
+        Row: {
+          criado_em: string
+          item_id: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          item_id: string
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          item_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_items_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "shop_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      add_coins: {
+        Args: {
+          _delta: number
+          _key: string
+          _motivo: string
+          _ref_id: string
+          _ref_tipo: string
+          _tipo: string
+          _uid: string
+        }
+        Returns: number
+      }
       apply_xp: { Args: { _delta: number; _uid: string }; Returns: Json }
+      buy_item: { Args: { _item: string }; Returns: Json }
+      coins_for: {
+        Args: { _d: Database["public"]["Enums"]["dificuldade"] }
+        Returns: number
+      }
+      complete_comeback_mission: { Args: { _id: string }; Returns: Json }
+      equip_item: { Args: { _item: string; _on: boolean }; Returns: Json }
       goal_check_completion: { Args: { _goal: string }; Returns: number }
       goal_recalc_milestones: { Args: { _goal: string }; Returns: undefined }
       goal_xp_for: {
@@ -350,6 +641,7 @@ export type Database = {
       is_month_day: { Args: { _d: string; _days: number[] }; Returns: boolean }
       level_from_xp: { Args: { _xp: number }; Returns: number }
       local_today: { Args: { _tz: string }; Returns: string }
+      open_daily_chest: { Args: never; Returns: Json }
       period_days: {
         Args: { _from: string; _to: string }
         Returns: {
@@ -360,11 +652,16 @@ export type Database = {
           xp: number
         }[]
       }
+      redeem_life_reward: {
+        Args: { _id: string; _redeemed?: boolean }
+        Returns: undefined
+      }
       set_goal_archived: {
         Args: { _archived: boolean; _goal: string }
         Returns: undefined
       }
       set_goal_value: { Args: { _goal: string; _valor: number }; Returns: Json }
+      start_comeback: { Args: never; Returns: string }
       sync_streak: { Args: never; Returns: Json }
       tasks_due_count: {
         Args: { _d: string; _tz: string; _uid: string }
@@ -372,6 +669,7 @@ export type Database = {
       }
       toggle_milestone: { Args: { _id: string }; Returns: Json }
       toggle_task: { Args: { _task_id: string }; Returns: Json }
+      use_streak_freeze: { Args: never; Returns: Json }
       week_start: { Args: { _d: string }; Returns: string }
       xp_for: {
         Args: { _d: Database["public"]["Enums"]["dificuldade"] }
