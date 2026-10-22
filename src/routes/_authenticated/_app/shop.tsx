@@ -45,7 +45,7 @@ type Search = { tab?: "shop" | "rewards" | undefined };
 
 export const Route = createFileRoute("/_authenticated/_app/shop")({
   validateSearch: (s: Record<string, unknown>): Search => ({
-    tab: s.tab === "rewards" ? "rewards" : s.tab === "shop" ? "shop" : undefined,
+    tab: s["tab"] === "rewards" ? "rewards" : s["tab"] === "shop" ? "shop" : undefined,
   }),
   head: () => ({
     meta: [

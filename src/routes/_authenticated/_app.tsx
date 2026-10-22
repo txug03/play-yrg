@@ -41,10 +41,10 @@ function Shell() {
   const theme = equippedOf(profile).tema?.replace("theme_", "");
   useEffect(() => {
     const root = document.documentElement;
-    if (theme) root.dataset.theme = theme;
-    else delete root.dataset.theme;
+    if (theme) root.dataset["theme"] = theme;
+    else delete root.dataset["theme"];
     return () => {
-      delete root.dataset.theme;
+      delete root.dataset["theme"];
     };
   }, [theme]);
 
