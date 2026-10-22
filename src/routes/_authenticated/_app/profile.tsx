@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useBonusTotal, useCompletionCount, useGoalsCompletedCount, useProfile } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
-import { levelProgress, titleKey } from "@/lib/game";
+import { levelProgress } from "@/lib/game";
+import { AvatarFrame, CoinHistory, useDisplayTitle } from "@/components/game/Economy";
 import { XpBar } from "@/components/game/XpBar";
 
 export const Route = createFileRoute("/_authenticated/_app/profile")({
@@ -25,11 +26,14 @@ function ProfilePage() {
   const { data: total = 0 } = useCompletionCount();
   const { data: bonus = 0 } = useBonusTotal();
   const goalsDone = useGoalsCompletedCount();
+  const level = profile ? levelProgress(profile.xp_total).level : 1;
+  const title = useDisplayTitle(profile, level);
   if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
-  const { level, current, needed } = levelProgress(profile.xp_total);
+  const { current, needed } = levelProgress(profile.xp_total);
 
   const stats = [
     { k: "profile.totalXp", v: num(profile.xp_total), icon: "⚡" },
+    { k: "profile.coins", v: num(profile.moedas), icon: "🪙" },
     { k: "streak.current", v: num(profile.streak_atual), icon: "🔥" },
     { k: "streak.record", v: num(profile.streak_recorde), icon: "🏆" },
     { k: "profile.completed", v: num(total), icon: "✅" },
@@ -41,11 +45,9 @@ function ProfilePage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <h1 className="text-3xl font-bold sm:text-4xl">{t("nav.profile")}</h1>
       <section className="rounded-3xl border border-border bg-card p-6 text-center bg-gradient-hero">
-        <div className="mx-auto grid h-24 w-24 place-items-center rounded-3xl bg-surface-raised text-6xl shadow-glow animate-glow">
-          {profile.avatar}
-        </div>
+        <AvatarFrame profile={profile} className="mx-auto h-24 w-24 rounded-3xl text-6xl animate-glow" />
         <h2 className="mt-4 text-2xl font-bold">{profile.nome}</h2>
-        <p className="text-accent">{t(titleKey(level))}</p>
+        <p className="text-accent">{title}</p>
         <p className="mt-4 font-display text-6xl font-bold text-gradient">
           {t("level.short", { level: num(level) })}
         </p>
@@ -61,6 +63,10 @@ function ProfilePage() {
             <p className="text-xs text-muted-foreground">{t(s.k)}</p>
           </div>
         ))}
+      </section>
+      <section className="space-y-3">
+        <h2 className="font-display text-lg font-semibold">{t("coins.history")}</h2>
+        <CoinHistory />
       </section>
     </div>
   );

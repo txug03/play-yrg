@@ -25,6 +25,7 @@ import { useGoalInfo } from "@/components/game/GoalBits";
 import { useFormat } from "@/hooks/use-format";
 import { dowOf, localToday, MONTH_DAY_MULT, PERFECT_DAY_BONUS } from "@/lib/game";
 import { LevelCard } from "@/components/game/LevelCard";
+import { ComebackCard, DailyChest, FreezeCard, economyError } from "@/components/game/Economy";
 import { TaskItem } from "@/components/game/TaskItem";
 import { ProgressBar } from "@/components/game/XpBar";
 import { useTaskDialog } from "@/components/game/TaskDialog";
@@ -72,8 +73,8 @@ function TodayPage() {
       if (res.period_bonus > 0) periodToast(res.period_bonus);
       celebrate(res);
       return res;
-    } catch {
-      toast.error(t("errors.generic"));
+    } catch (e) {
+      toast.error(economyError(t, e));
       return undefined;
     }
   }
@@ -94,6 +95,9 @@ function TodayPage() {
         <aside className="lg:order-2">
           <div className="space-y-4 lg:sticky lg:top-8">
             <LevelCard profile={profile} />
+            <ComebackCard profile={profile} />
+            <DailyChest profile={profile} due={todays.length} done={doneCount} />
+            <FreezeCard profile={profile} />
             <FocusGoal today={today} />
           </div>
         </aside>

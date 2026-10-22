@@ -188,3 +188,25 @@ export function goalProgress(goal: GoalLike, milestones: { concluido: boolean }[
 export function daysUntil(today: string, date: string) {
   return Math.round((toDate(date).getTime() - toDate(today).getTime()) / 86400000);
 }
+
+// ---------- Phase 3: economy (display mirrors only) ----------
+export const DIFFICULTY_COINS: Record<Difficulty, number> = { facil: 2, media: 4, dificil: 7, epica: 12 };
+export const PERFECT_DAY_COINS = 10;
+export const COMEBACK_REWARD = { xp: 30, coins: 10 } as const;
+export const MAX_FREEZES = 2;
+/** Daily chest coin odds (server decides; shown to the user for transparency). */
+export const CHEST_ODDS = [
+  { coins: 5, pct: 50 },
+  { coins: 10, pct: 30 },
+  { coins: 20, pct: 15 },
+  { coins: 50, pct: 5 },
+] as const;
+export const SHOP_CATEGORIES = ["avatar", "moldura", "tema", "efeito", "som", "titulo"] as const;
+export type ShopCategory = (typeof SHOP_CATEGORIES)[number];
+export const FRAME_CLASS: Record<string, string> = {
+  neon: "ring-4 ring-primary shadow-glow",
+  gold: "ring-4 ring-gold",
+  fire: "ring-4 ring-flame",
+};
+/** First day of the next month (when a freeze is added back). */
+export const nextMonthStart = (iso: string) => addMonths(iso, 1);

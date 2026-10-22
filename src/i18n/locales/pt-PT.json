@@ -15,7 +15,8 @@
     "settingsTitle": "Definições — Your Real Game",
     "onboardingTitle": "Começar — Your Real Game",
     "goalsTitle": "Objetivos — Your Real Game",
-    "goalsDescription": "Progresso semanal e mensal e os teus objetivos com marcos."
+    "goalsDescription": "Progresso semanal e mensal e os teus objetivos com marcos.",
+    "shopTitle": "Loja · Your Real Game"
   },
   "languages": {
     "pt": "Português",
@@ -28,14 +29,16 @@
     "back": "Voltar",
     "next": "Seguinte",
     "retry": "Tentar de novo",
-    "goHome": "Ir para o início"
+    "goHome": "Ir para o início",
+    "cancel": "Cancelar"
   },
   "errors": {
     "generic": "Algo correu mal. Tenta outra vez.",
     "notFoundTitle": "Página não encontrada",
     "notFoundText": "Esta página não existe ou foi movida.",
     "pageTitle": "Esta página não carregou",
-    "pageText": "Algo correu mal do nosso lado. Tenta atualizar ou volta ao início."
+    "pageText": "Algo correu mal do nosso lado. Tenta atualizar ou volta ao início.",
+    "coinsSpent": "Já gastaste as moedas desta missão, por isso não a podes desmarcar."
   },
   "landing": {
     "subtitle": "Para quem se esquece e quer treinar disciplina, foco e resiliência. Cada tarefa feita é XP. Cada dia cumprido alimenta a tua streak.",
@@ -76,7 +79,8 @@
     "today": "Hoje",
     "profile": "Perfil",
     "settings": "Definições",
-    "goals": "Objetivos"
+    "goals": "Objetivos",
+    "shop": "Loja"
   },
   "titles": {
     "apprentice": "Aprendiz",
@@ -221,7 +225,9 @@
     "totalXp": "XP total",
     "completed": "Tarefas concluídas",
     "goalsDone": "Objetivos concluídos",
-    "periodBonus": "Bónus semanais/mensais"
+    "periodBonus": "Bónus semanais/mensais",
+    "coins": "Moedas",
+    "recentCoins": "Movimentos recentes"
   },
   "settings": {
     "hero": "A tua personagem",
@@ -397,5 +403,194 @@
       "good": "Bom progresso. Pequenos passos somam.",
       "restart": "Semana difícil? Cada semana nova é um recomeço."
     }
+  },
+  "coins": {
+    "label": "Moedas",
+    "short": "{{n}} 🪙",
+    "gain": "+{{n}} 🪙",
+    "history": "Histórico de moedas",
+    "historyEmpty": "Ainda não há movimentos. Conclui missões para ganhar moedas.",
+    "tx": {
+      "tarefa": "Missão concluída",
+      "tarefa_anulada": "Missão desmarcada",
+      "dia_perfeito": "Dia perfeito",
+      "compra": "Compra na loja",
+      "regresso": "Modo Regresso",
+      "bau": "Baú diário"
+    }
+  },
+  "shop": {
+    "title": "Loja",
+    "subtitle": "Troca moedas por cosméticos. Ganhas moedas ao concluir missões.",
+    "tabShop": "Loja",
+    "tabRewards": "Recompensas reais",
+    "categories": {
+      "avatar": "Avatares",
+      "moldura": "Molduras",
+      "tema": "Temas",
+      "efeito": "Efeitos",
+      "som": "Sons",
+      "titulo": "Títulos"
+    },
+    "available": "Disponível",
+    "owned": "Comprado",
+    "equipped": "Equipado",
+    "buy": "Comprar",
+    "equip": "Equipar",
+    "unequip": "Retirar",
+    "use": "Usar",
+    "confirmTitle": "Confirmar compra",
+    "confirmText": "Comprar «{{name}}» por {{price}} moedas? Ficas com {{after}} moedas.",
+    "confirm": "Comprar",
+    "bought": "Compraste «{{name}}»!",
+    "missing": "Faltam {{n}}",
+    "errInsufficient": "Não tens moedas suficientes.",
+    "errOwned": "Já tens este artigo.",
+    "equippedToast": "Equipado!",
+    "unequippedToast": "Retirado.",
+    "preview": "Pré-visualização",
+    "items": {
+      "avatar_unicorn": {
+        "name": "Unicórnio",
+        "desc": "Magia pura no teu perfil."
+      },
+      "avatar_alien": {
+        "name": "Alienígena",
+        "desc": "Vindo de outro planeta da disciplina."
+      },
+      "avatar_dragon": {
+        "name": "Dragão",
+        "desc": "Guardião lendário das streaks."
+      },
+      "avatar_crown": {
+        "name": "Coroa",
+        "desc": "Para quem reina sobre a rotina."
+      },
+      "frame_neon": {
+        "name": "Moldura Neon",
+        "desc": "Um brilho roxo à volta do avatar."
+      },
+      "frame_gold": {
+        "name": "Moldura Dourada",
+        "desc": "Ouro para os consistentes."
+      },
+      "frame_fire": {
+        "name": "Moldura de Fogo",
+        "desc": "Arde como a tua streak."
+      },
+      "theme_emerald": {
+        "name": "Tema Esmeralda",
+        "desc": "Verde neon por toda a app."
+      },
+      "theme_sunset": {
+        "name": "Tema Pôr do Sol",
+        "desc": "Coral e âmbar quentes."
+      },
+      "theme_ice": {
+        "name": "Tema Gelo",
+        "desc": "Azul glaciar e calmo."
+      },
+      "effect_stars": {
+        "name": "Chuva de Estrelas",
+        "desc": "Estrelas ao concluir missões."
+      },
+      "effect_hearts": {
+        "name": "Corações",
+        "desc": "Corações ao concluir missões."
+      },
+      "effect_fire": {
+        "name": "Chamas",
+        "desc": "Chamas ao concluir missões."
+      },
+      "sound_chime": {
+        "name": "Som Sino",
+        "desc": "Um sino suave ao marcar."
+      },
+      "sound_arcade": {
+        "name": "Som Arcade",
+        "desc": "Bip retro ao marcar."
+      },
+      "title_unstoppable": {
+        "name": "Imparável",
+        "desc": "Título especial no teu perfil."
+      },
+      "title_phoenix": {
+        "name": "Fénix",
+        "desc": "Para quem se levanta sempre."
+      },
+      "title_real_legend": {
+        "name": "Lenda Real",
+        "desc": "O título mais raro."
+      }
+    }
+  },
+  "lifeRewards": {
+    "title": "Recompensas da vida real",
+    "subtitle": "Define prémios reais para quando chegares a um nível.",
+    "new": "Nova recompensa",
+    "edit": "Editar recompensa",
+    "name": "Recompensa",
+    "namePh": "Ex.: jantar fora",
+    "description": "Descrição (opcional)",
+    "level": "Nível necessário",
+    "levelReq": "Nível {{level}}",
+    "save": "Guardar",
+    "delete": "Apagar",
+    "deleteConfirm": "Apagar esta recompensa?",
+    "upcoming": "Próximas",
+    "unlocked": "Desbloqueadas",
+    "redeemed": "Resgatadas",
+    "redeem": "Marcar como resgatada",
+    "unredeem": "Desfazer",
+    "emptyTitle": "Ainda sem recompensas",
+    "emptyText": "Que prémio real mereces ao chegar ao nível 5?",
+    "levelsLeft_one": "Falta {{count}} nível",
+    "levelsLeft_other": "Faltam {{count}} níveis",
+    "unlockedBadge": "Desbloqueada! 🎉",
+    "redeemedToast": "Aproveita! Mereceste.",
+    "saved": "Recompensa guardada."
+  },
+  "freeze": {
+    "title": "Congelamentos",
+    "available": "{{n}} de {{max}}",
+    "refill": "+1 em {{date}}",
+    "use": "Usar congelamento",
+    "confirmTitle": "Proteger a streak?",
+    "confirmText": "Vais gastar 1 congelamento para proteger o dia de ontem e recuperar a tua streak de {{n}} dias. Não dá XP nem marca tarefas.",
+    "confirm": "Usar congelamento",
+    "none": "Não tens congelamentos disponíveis. Ganhas 1 novo no início de cada mês (máximo 2).",
+    "used": "Streak protegida! 🔥 {{streak}} dias",
+    "canProtect": "Ontem não cumpriste o dia. Podes proteger a tua streak de {{n}} dias.",
+    "info": "Um congelamento protege um único dia falhado (só o de ontem). Recebes 1 por mês, até 2.",
+    "error": "Já não é possível proteger esse dia."
+  },
+  "comeback": {
+    "title": "Modo Regresso",
+    "intro": "Está na hora de regressar. Começa com uma pequena vitória.",
+    "start": "Iniciar Modo Regresso",
+    "progress": "{{done}}/{{total}} missões",
+    "missionDone": "Missão concluída. Estás novamente em movimento.",
+    "done": "Regresso concluído! Ganhaste {{xp}} XP e {{coins}} moedas.",
+    "linkedHint": "Conclui esta tarefa hoje e confirma aqui.",
+    "complete": "Concluir",
+    "confirmDone": "Confirmar",
+    "taskNotDone": "Conclui primeiro essa tarefa na lista de hoje.",
+    "rename": "Mudar nome",
+    "reward": "Recompensa: {{xp}} XP + {{coins}} 🪙",
+    "default1": "Bebe um copo de água",
+    "default2": "Arruma uma coisa pequena",
+    "default3": "Faz 5 minutos de algo que te faça bem"
+  },
+  "chest": {
+    "title": "Baú diário",
+    "locked": "Cumpre o dia para abrir o baú.",
+    "progress": "{{done}}/{{need}} missões de hoje",
+    "open": "Abrir baú",
+    "opening": "A abrir…",
+    "won": "Ganhaste {{n}} moedas!",
+    "balance": "Saldo: {{n}} 🪙",
+    "opened": "Já abriste o baú de hoje: {{n}} moedas.",
+    "noTasks": "Sem missões diárias hoje, o baú volta amanhã.",
+    "odds": "Hipóteses: 5 (50%), 10 (30%), 20 (15%), 50 (5%) moedas."
   }
 }

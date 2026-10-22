@@ -17,6 +17,7 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppGoalsRouteImport } from './routes/_authenticated/_app/goals'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
+import { Route as AuthenticatedAppShopRouteImport } from './routes/_authenticated/_app/shop'
 import { Route as AuthenticatedAppTodayRouteImport } from './routes/_authenticated/_app/today'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +59,11 @@ const AuthenticatedAppSettingsRoute =
     path: '/settings',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppShopRoute = AuthenticatedAppShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppTodayRoute = AuthenticatedAppTodayRouteImport.update({
   id: '/today',
   path: '/today',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/goals': typeof AuthenticatedAppGoalsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/shop': typeof AuthenticatedAppShopRoute
   '/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRoutesByTo {
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/goals': typeof AuthenticatedAppGoalsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
+  '/shop': typeof AuthenticatedAppShopRoute
   '/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRoutesById {
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/_authenticated/_app/goals': typeof AuthenticatedAppGoalsRoute
   '/_authenticated/_app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
+  '/_authenticated/_app/shop': typeof AuthenticatedAppShopRoute
   '/_authenticated/_app/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRouteTypes {
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/goals'
     | '/profile'
     | '/settings'
+    | '/shop'
     | '/today'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
     | '/goals'
     | '/profile'
     | '/settings'
+    | '/shop'
     | '/today'
   id:
     | '__root__'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_app/goals'
     | '/_authenticated/_app/profile'
     | '/_authenticated/_app/settings'
+    | '/_authenticated/_app/shop'
     | '/_authenticated/_app/today'
   fileRoutesById: FileRoutesById
 }
@@ -190,6 +202,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppSettingsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/_app/shop': {
+      id: '/_authenticated/_app/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof AuthenticatedAppShopRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/today': {
       id: '/_authenticated/_app/today'
       path: '/today'
@@ -204,6 +223,7 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppGoalsRoute: typeof AuthenticatedAppGoalsRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
+  AuthenticatedAppShopRoute: typeof AuthenticatedAppShopRoute
   AuthenticatedAppTodayRoute: typeof AuthenticatedAppTodayRoute
 }
 
@@ -211,6 +231,7 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppGoalsRoute: AuthenticatedAppGoalsRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
+  AuthenticatedAppShopRoute: AuthenticatedAppShopRoute,
   AuthenticatedAppTodayRoute: AuthenticatedAppTodayRoute,
 }
 

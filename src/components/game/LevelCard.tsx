@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { Profile } from "@/hooks/use-game";
-import { levelProgress, streakMultiplier, titleKey } from "@/lib/game";
+import { levelProgress, streakMultiplier } from "@/lib/game";
+import { AvatarFrame, CoinBadge, useDisplayTitle } from "./Economy";
 import { useFormat } from "@/hooks/use-format";
 import { XpBar } from "./XpBar";
 
@@ -9,6 +10,7 @@ export function LevelCard({ profile }: { profile: Profile }) {
   const { num } = useFormat();
   const { level, current, needed } = levelProgress(profile.xp_total);
   const mult = streakMultiplier(profile.streak_atual);
+  const title = useDisplayTitle(profile, level);
 
   return (
     <section
@@ -16,12 +18,11 @@ export function LevelCard({ profile }: { profile: Profile }) {
       className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 bg-gradient-hero"
     >
       <div className="flex items-center gap-4">
-        <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-surface-raised text-4xl shadow-glow animate-glow">
-          {profile.avatar}
-        </div>
+        <AvatarFrame profile={profile} className="h-16 w-16 rounded-2xl text-4xl animate-glow" />
         <div className="min-w-0">
           <p className="truncate text-lg font-semibold">{profile.nome}</p>
-          <p className="text-sm text-accent">{t(titleKey(level))}</p>
+          <p className="text-sm text-accent">{title}</p>
+          <CoinBadge amount={profile.moedas} className="mt-1 px-2 py-0.5 text-sm" />
         </div>
         <div className="ml-auto text-right">
           <p className="text-xs uppercase tracking-widest text-muted-foreground">{t("level.label")}</p>

@@ -2,7 +2,7 @@ import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useProfile } from "@/hooks/use-game";
+import { equippedOf, useProfile } from "@/hooks/use-game";
 import { applyLanguage, isLang } from "@/i18n";
 import { BottomNav, SideNav } from "@/components/game/AppNav";
 import { TaskDialogProvider, useTaskDialog } from "@/components/game/TaskDialog";
@@ -37,6 +37,16 @@ function Shell() {
     if (!profile.onboarded) navigate({ to: "/onboarding", replace: true });
     if (isLang(profile.idioma)) applyLanguage(profile.idioma);
   }, [profile, navigate]);
+
+  const theme = equippedOf(profile).tema?.replace("theme_", "");
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme) root.dataset["theme"] = theme;
+    else delete root.dataset["theme"];
+    return () => {
+      delete root.dataset["theme"];
+    };
+  }, [theme]);
 
   useEffect(() => {
     if (synced.current) return;
