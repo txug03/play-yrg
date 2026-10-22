@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Check, Pencil } from "lucide-react";
 import type { Category, Task, ToggleResult } from "@/hooks/use-game";
 import { cn } from "@/lib/utils";
+import { equippedOf, useProfile } from "@/hooks/use-game";
+import { EFFECT_EMOJI, playCheckSound } from "./Economy";
 
 type Props = {
   task: Task;
@@ -20,14 +22,19 @@ type Props = {
 export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked, xp }: Props) {
   const { t } = useTranslation();
   const [pending, setPending] = useState(false);
-  const [float, setFloat] = useState<{ id: number; xp: number } | null>(null);
+  const [float, setFloat] = useState<{ id: number; xp: number; coins: number } | null>(null);
+  const { data: profile } = useProfile();
+  const eq = equippedOf(profile);
 
   async function handle() {
     if (pending || locked) return;
     setPending(true);
     try {
       const res = await onToggle();
-      if (res?.completed) setFloat({ id: Date.now(), xp: res.xp_gained });
+      if (res?.completed) {
+        setFloat({ id: Date.now(), xp: res.xp_gained, coins: (res.coins ?? 0) + (res.bonus_coins ?? 0) });
+        playCheckSound(eq.som);
+      }
     } finally {
       setPending(false);
     }
@@ -65,7 +72,9 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
             onAnimationEnd={() => setFloat(null)}
             className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-lg font-bold text-cyan animate-float-up"
           >
+            {eq.efeito && <span aria-hidden>{EFFECT_EMOJI[eq.efeito]} </span>}
             {t("today.xpGain", { xp: float.xp })}
+            {float.coins > 0 && <span className="ml-1 text-gold">{t("coins.gain", { n: float.coins })}</span>}
           </span>
         )}
       </button>
