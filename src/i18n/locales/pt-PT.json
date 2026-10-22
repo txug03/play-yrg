@@ -15,7 +15,8 @@
     "settingsTitle": "Definições — Your Real Game",
     "onboardingTitle": "Começar — Your Real Game",
     "goalsTitle": "Objetivos — Your Real Game",
-    "goalsDescription": "Progresso semanal e mensal e os teus objetivos com marcos."
+    "goalsDescription": "Progresso semanal e mensal e os teus objetivos com marcos.",
+    "shopTitle": "Loja · Your Real Game"
   },
   "languages": {
     "pt": "Português",
@@ -28,7 +29,8 @@
     "back": "Voltar",
     "next": "Seguinte",
     "retry": "Tentar de novo",
-    "goHome": "Ir para o início"
+    "goHome": "Ir para o início",
+    "cancel": "Cancelar"
   },
   "errors": {
     "generic": "Algo correu mal. Tenta outra vez.",

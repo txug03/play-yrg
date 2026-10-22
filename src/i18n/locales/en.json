@@ -15,7 +15,8 @@
     "settingsTitle": "Settings — Your Real Game",
     "onboardingTitle": "Get started — Your Real Game",
     "goalsTitle": "Goals — Your Real Game",
-    "goalsDescription": "Weekly and monthly progress and your goals with milestones."
+    "goalsDescription": "Weekly and monthly progress and your goals with milestones.",
+    "shopTitle": "Shop · Your Real Game"
   },
   "languages": {
     "pt": "Português",
@@ -28,7 +29,8 @@
     "back": "Back",
     "next": "Next",
     "retry": "Try again",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "cancel": "Cancel"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
