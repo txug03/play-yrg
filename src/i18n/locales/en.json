@@ -35,7 +35,8 @@
     "notFoundTitle": "Page not found",
     "notFoundText": "This page doesn't exist or has been moved.",
     "pageTitle": "This page didn't load",
-    "pageText": "Something went wrong on our end. Try refreshing or head back home."
+    "pageText": "Something went wrong on our end. Try refreshing or head back home.",
+    "coinsSpent": "You've already spent this mission's coins, so it can't be unchecked."
   },
   "landing": {
     "subtitle": "For forgetful people who want to train discipline, focus and resilience. Every task done is XP. Every day completed feeds your streak.",
@@ -76,7 +77,8 @@
     "today": "Today",
     "profile": "Profile",
     "settings": "Settings",
-    "goals": "Goals"
+    "goals": "Goals",
+    "shop": "Shop"
   },
   "titles": {
     "apprentice": "Apprentice",
@@ -221,7 +223,9 @@
     "totalXp": "Total XP",
     "completed": "Tasks completed",
     "goalsDone": "Goals completed",
-    "periodBonus": "Weekly/monthly bonuses"
+    "periodBonus": "Weekly/monthly bonuses",
+    "coins": "Coins",
+    "recentCoins": "Recent activity"
   },
   "settings": {
     "hero": "Your character",
@@ -397,5 +401,194 @@
       "good": "Solid progress. Small steps add up.",
       "restart": "Tough week? Every new week is a fresh start."
     }
+  },
+  "coins": {
+    "label": "Coins",
+    "short": "{{n}} 🪙",
+    "gain": "+{{n}} 🪙",
+    "history": "Coin history",
+    "historyEmpty": "No activity yet. Complete missions to earn coins.",
+    "tx": {
+      "tarefa": "Mission completed",
+      "tarefa_anulada": "Mission unchecked",
+      "dia_perfeito": "Perfect day",
+      "compra": "Shop purchase",
+      "regresso": "Comeback mode",
+      "bau": "Daily chest"
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "subtitle": "Trade coins for cosmetics. You earn coins by completing missions.",
+    "tabShop": "Shop",
+    "tabRewards": "Real rewards",
+    "categories": {
+      "avatar": "Avatars",
+      "moldura": "Frames",
+      "tema": "Themes",
+      "efeito": "Effects",
+      "som": "Sounds",
+      "titulo": "Titles"
+    },
+    "available": "Available",
+    "owned": "Owned",
+    "equipped": "Equipped",
+    "buy": "Buy",
+    "equip": "Equip",
+    "unequip": "Remove",
+    "use": "Use",
+    "confirmTitle": "Confirm purchase",
+    "confirmText": "Buy “{{name}}” for {{price}} coins? You'll have {{after}} coins left.",
+    "confirm": "Buy",
+    "bought": "You bought “{{name}}”!",
+    "missing": "{{n}} short",
+    "errInsufficient": "You don't have enough coins.",
+    "errOwned": "You already own this item.",
+    "equippedToast": "Equipped!",
+    "unequippedToast": "Removed.",
+    "preview": "Preview",
+    "items": {
+      "avatar_unicorn": {
+        "name": "Unicorn",
+        "desc": "Pure magic on your profile."
+      },
+      "avatar_alien": {
+        "name": "Alien",
+        "desc": "From the planet of discipline."
+      },
+      "avatar_dragon": {
+        "name": "Dragon",
+        "desc": "Legendary keeper of streaks."
+      },
+      "avatar_crown": {
+        "name": "Crown",
+        "desc": "For those who rule their routine."
+      },
+      "frame_neon": {
+        "name": "Neon frame",
+        "desc": "A purple glow around your avatar."
+      },
+      "frame_gold": {
+        "name": "Gold frame",
+        "desc": "Gold for the consistent."
+      },
+      "frame_fire": {
+        "name": "Fire frame",
+        "desc": "Burns like your streak."
+      },
+      "theme_emerald": {
+        "name": "Emerald theme",
+        "desc": "Neon green across the app."
+      },
+      "theme_sunset": {
+        "name": "Sunset theme",
+        "desc": "Warm coral and amber."
+      },
+      "theme_ice": {
+        "name": "Ice theme",
+        "desc": "Calm glacier blue."
+      },
+      "effect_stars": {
+        "name": "Star shower",
+        "desc": "Stars when you complete missions."
+      },
+      "effect_hearts": {
+        "name": "Hearts",
+        "desc": "Hearts when you complete missions."
+      },
+      "effect_fire": {
+        "name": "Flames",
+        "desc": "Flames when you complete missions."
+      },
+      "sound_chime": {
+        "name": "Chime sound",
+        "desc": "A soft chime when you check."
+      },
+      "sound_arcade": {
+        "name": "Arcade sound",
+        "desc": "Retro beep when you check."
+      },
+      "title_unstoppable": {
+        "name": "Unstoppable",
+        "desc": "Special title on your profile."
+      },
+      "title_phoenix": {
+        "name": "Phoenix",
+        "desc": "For those who always rise."
+      },
+      "title_real_legend": {
+        "name": "Real Legend",
+        "desc": "The rarest title."
+      }
+    }
+  },
+  "lifeRewards": {
+    "title": "Real-life rewards",
+    "subtitle": "Set real prizes for when you reach a level.",
+    "new": "New reward",
+    "edit": "Edit reward",
+    "name": "Reward",
+    "namePh": "E.g. dinner out",
+    "description": "Description (optional)",
+    "level": "Required level",
+    "levelReq": "Level {{level}}",
+    "save": "Save",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this reward?",
+    "upcoming": "Upcoming",
+    "unlocked": "Unlocked",
+    "redeemed": "Redeemed",
+    "redeem": "Mark as redeemed",
+    "unredeem": "Undo",
+    "emptyTitle": "No rewards yet",
+    "emptyText": "What real prize do you deserve at level 5?",
+    "levelsLeft_one": "{{count}} level to go",
+    "levelsLeft_other": "{{count}} levels to go",
+    "unlockedBadge": "Unlocked! 🎉",
+    "redeemedToast": "Enjoy it! You earned it.",
+    "saved": "Reward saved."
+  },
+  "freeze": {
+    "title": "Streak freezes",
+    "available": "{{n}} of {{max}}",
+    "refill": "+1 on {{date}}",
+    "use": "Use freeze",
+    "confirmTitle": "Protect your streak?",
+    "confirmText": "You'll spend 1 freeze to protect yesterday and recover your {{n}}-day streak. It gives no XP and doesn't check any tasks.",
+    "confirm": "Use freeze",
+    "none": "You have no freezes left. You get 1 new freeze at the start of each month (max 2).",
+    "used": "Streak protected! 🔥 {{streak}} days",
+    "canProtect": "You missed yesterday. You can protect your {{n}}-day streak.",
+    "info": "A freeze protects a single missed day (yesterday only). You get 1 per month, up to 2.",
+    "error": "That day can no longer be protected."
+  },
+  "comeback": {
+    "title": "Comeback mode",
+    "intro": "Time to come back. Start with a small win.",
+    "start": "Start comeback mode",
+    "progress": "{{done}}/{{total}} missions",
+    "missionDone": "Mission complete. You're moving again.",
+    "done": "Comeback complete! You earned {{xp}} XP and {{coins}} coins.",
+    "linkedHint": "Complete this task today, then confirm here.",
+    "complete": "Complete",
+    "confirmDone": "Confirm",
+    "taskNotDone": "Complete that task in today's list first.",
+    "rename": "Rename",
+    "reward": "Reward: {{xp}} XP + {{coins}} 🪙",
+    "default1": "Drink a glass of water",
+    "default2": "Tidy up one small thing",
+    "default3": "Spend 5 minutes on something good for you"
+  },
+  "chest": {
+    "title": "Daily chest",
+    "locked": "Meet today's goal to open the chest.",
+    "progress": "{{done}}/{{need}} of today's missions",
+    "open": "Open chest",
+    "opening": "Opening…",
+    "won": "You won {{n}} coins!",
+    "balance": "Balance: {{n}} 🪙",
+    "opened": "You already opened today's chest: {{n}} coins.",
+    "noTasks": "No daily missions today, the chest is back tomorrow.",
+    "odds": "Odds: 5 (50%), 10 (30%), 20 (15%), 50 (5%) coins."
   }
 }
