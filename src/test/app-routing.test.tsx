@@ -12,7 +12,10 @@ function renderAt(path: string) {
     context: { queryClient },
     history: createMemoryHistory({ initialEntries: [path] }),
   });
-  return render(<RouterProvider router={router} />);
+  // RootShell is a complete document and cannot mount inside a testing div.
+  // The browser checks cover document rendering; this checks route resolution.
+  void router.load();
+  return router;
 }
 
 afterEach(() => {
@@ -24,16 +27,16 @@ afterEach(() => {
 // routes are rewritten as the app is built and this must keep passing.
 describe("App routing", () => {
   it("renders the index route", async () => {
-    renderAt("/");
+    const router = renderAt("/");
 
-    await waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0));
+    await waitFor(() => expect(router.state.matches.some(m => m.routeId === "/")).toBe(true));
   });
 
   it("renders the not-found route", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
-    renderAt("/this-route-does-not-exist");
+    const router = renderAt("/this-route-does-not-exist");
 
-    await waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0));
+    await waitFor(() => expect(router.state.matches.some(m => m.globalNotFound)).toBe(true));
   });
 });
