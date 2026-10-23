@@ -29,7 +29,7 @@ describe("App routing", () => {
   it("renders the index route", async () => {
     const router = renderAt("/");
 
-    await waitFor(() => expect(router.state.matches.some(m => m.routeId === "/")).toBe(true));
+    await waitFor(() => expect(router.state.matches.some((m) => m.routeId === "/")).toBe(true));
   });
 
   it("renders the not-found route", async () => {
@@ -37,7 +37,7 @@ describe("App routing", () => {
 
     const router = renderAt("/this-route-does-not-exist");
 
-    await waitFor(() => expect(router.state.matches.map(m => m.routeId)).toEqual(["__root__"]));
+    await waitFor(() => expect(router.state.matches.map((m) => m.routeId)).toEqual(["__root__"]));
     expect(router.state.location.pathname).toBe("/this-route-does-not-exist");
   });
 });
