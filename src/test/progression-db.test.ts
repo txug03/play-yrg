@@ -1,3 +1,4 @@
+// @vitest-environment node
 // Real PostgreSQL engine, isolated in memory: never touches hosted users or credentials.
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
