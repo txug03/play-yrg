@@ -6,6 +6,7 @@ import { useFormat } from "@/hooks/use-format";
 import { levelProgress } from "@/lib/game";
 import { AvatarFrame, CoinHistory, useDisplayTitle } from "@/components/game/Economy";
 import { XpBar } from "@/components/game/XpBar";
+import { Achievements } from "@/components/progression/Achievements";
 
 export const Route = createFileRoute("/_authenticated/_app/profile")({
   head: () => ({
@@ -68,6 +69,7 @@ function ProfilePage() {
         <h2 className="font-display text-lg font-semibold">{t("coins.history")}</h2>
         <CoinHistory />
       </section>
+      <Achievements />
     </div>
   );
 }
