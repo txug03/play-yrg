@@ -29,6 +29,7 @@ import { ComebackCard, DailyChest, FreezeCard, economyError } from "@/components
 import { TaskItem } from "@/components/game/TaskItem";
 import { ProgressBar } from "@/components/game/XpBar";
 import { useTaskDialog } from "@/components/game/TaskDialog";
+import { BossCard } from "@/components/progression/Boss";
 
 export const Route = createFileRoute("/_authenticated/_app/today")({
   head: () => ({
@@ -37,6 +38,8 @@ export const Route = createFileRoute("/_authenticated/_app/today")({
       { name: "description", content: i18n.t("meta.appDescription") },
       { property: "og:title", content: i18n.t("meta.todayTitle") },
       { property: "og:description", content: i18n.t("meta.appDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TodayPage,
@@ -99,6 +102,7 @@ function TodayPage() {
             <DailyChest profile={profile} due={todays.length} done={doneCount} />
             <FreezeCard profile={profile} />
             <FocusGoal today={today} />
+            <BossCard />
           </div>
         </aside>
 

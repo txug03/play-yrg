@@ -16,7 +16,11 @@
     "onboardingTitle": "Começar — Your Real Game",
     "goalsTitle": "Objetivos — Your Real Game",
     "goalsDescription": "Progresso semanal e mensal e os teus objetivos com marcos.",
-    "shopTitle": "Loja · Your Real Game"
+    "shopTitle": "Loja · Your Real Game",
+    "statsTitle": "Estatísticas · Your Real Game",
+    "statsDescription": "Atividade, progresso por categoria e revisão semanal com os teus dados reais.",
+    "bossTitle": "Boss semanal · Your Real Game",
+    "bossDescription": "Enfrenta o Guardião da Procrastinação com as tuas missões da semana."
   },
   "languages": {
     "pt": "Português",
@@ -80,7 +84,8 @@
     "profile": "Perfil",
     "settings": "Definições",
     "goals": "Objetivos",
-    "shop": "Loja"
+    "shop": "Loja",
+    "statistics": "Estatísticas"
   },
   "titles": {
     "apprentice": "Aprendiz",
@@ -416,7 +421,8 @@
       "dia_perfeito": "Dia perfeito",
       "compra": "Compra na loja",
       "regresso": "Modo Regresso",
-      "bau": "Baú diário"
+      "bau": "Baú diário",
+      "boss": "Boss derrotado"
     }
   },
   "shop": {
@@ -592,5 +598,168 @@
     "opened": "Já abriste o baú de hoje: {{n}} moedas.",
     "noTasks": "Sem missões diárias hoje, o baú volta amanhã.",
     "odds": "Hipóteses: 5 (50%), 10 (30%), 20 (15%), 50 (5%) moedas."
+  },
+  "insights": {
+    "loading": "A carregar…",
+    "error": "Não foi possível carregar os dados. Tenta novamente.",
+    "overview": "Visão geral",
+    "periods": {
+      "7": "7 dias",
+      "30": "30 dias",
+      "90": "90 dias",
+      "all": "Todo o histórico"
+    },
+    "tasks": "Tarefas concluídas",
+    "rate": "Taxa de conclusão",
+    "xp": "XP ganho",
+    "activeDays": "Dias ativos",
+    "activity": "Mapa de atividade",
+    "lastYear": "Últimos 12 meses",
+    "byCategory": "Tarefas por categoria",
+    "distribution": "Distribuição do esforço",
+    "productivity": "Evolução da produtividade",
+    "xpTrend": "Evolução do XP",
+    "empty": "Ainda não há conclusões neste período.",
+    "noData": "Sem dados disponíveis",
+    "completedPlanned": "Concluídas / previstas",
+    "percent": "{{value}}% de conclusão",
+    "xpValue": "{{value}} XP ganho",
+    "dayHint": "{{date}} · {{done}}/{{due}} tarefas · {{xp}} XP",
+    "estimated": "As previsões históricas baseiam-se nas recorrências disponíveis; alterações antigas não ficaram registadas. O XP usa os ganhos registados.",
+    "bands": {
+      "free": "Sem tarefas previstas",
+      "none": "Sem atividade",
+      "veryLow": "1–24%",
+      "low": "25–49%",
+      "moderate": "50–74%",
+      "high": "75–99%",
+      "perfect": "Dia perfeito"
+    }
+  },
+  "boss": {
+    "title": "Boss semanal",
+    "name": "Guardião da Procrastinação",
+    "description": "Cada missão concluída aproxima-te da vitória. Esta semana, o adversário é a procrastinação.",
+    "challenge": "Desafio da semana",
+    "life": "Vida restante",
+    "progressLabel": "Progresso do boss",
+    "progress": "{{done}}/{{total}} tarefas concluídas",
+    "states": {
+      "active": "Ativo",
+      "defeated": "Derrotado",
+      "expired": "Terminado"
+    },
+    "time_one": "Falta {{count}} dia",
+    "time_other": "Faltam {{count}} dias",
+    "reward": "Recompensa: {{xp}} XP + {{coins}} moedas",
+    "victory": "Boss derrotado! Ganhaste 100 XP e 50 moedas.",
+    "play": "Ir para as missões",
+    "history": "Bosses anteriores",
+    "noHistory": "O histórico começa com este desafio."
+  },
+  "review": {
+    "title": "Revisão semanal",
+    "victory": "Qual foi a tua maior vitória esta semana?",
+    "obstacle": "O que te impediu de fazer mais progressos?",
+    "priority": "Qual é a tua prioridade para a próxima semana?",
+    "saved": "Revisão guardada.",
+    "unsaved": "Tens respostas por guardar. Queres mudar de semana sem as guardar?",
+    "streaks": "Streak atual: {{current}} · Recorde: {{record}}",
+    "boss": "Boss semanal: {{status}}",
+    "topCategory": "Categoria em destaque: {{name}}",
+    "comparison": "Em relação à semana anterior",
+    "points": " pontos percentuais",
+    "activeGoals": "Objetivos atualmente em progresso",
+    "history": "Revisões guardadas"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "unlocked": "Conquista desbloqueada: {{name}}",
+    "date": "Desbloqueada a {{date}}",
+    "progress": "Progresso da conquista",
+    "filters": {
+      "all": "Todas",
+      "unlocked": "Desbloqueadas",
+      "locked": "Por desbloquear"
+    },
+    "categories": {
+      "first": "Primeiros passos",
+      "consistency": "Consistência",
+      "productivity": "Produtividade",
+      "progression": "Progressão",
+      "goals": "Objetivos",
+      "economy": "Economia",
+      "challenges": "Desafios"
+    },
+    "items": {
+      "first_win": {
+        "name": "Primeira Vitória",
+        "desc": "Conclui a primeira tarefa."
+      },
+      "starting": {
+        "name": "A Começar",
+        "desc": "Conclui 10 tarefas."
+      },
+      "moving": {
+        "name": "Em Movimento",
+        "desc": "Conclui 50 tarefas."
+      },
+      "habit_machine": {
+        "name": "Máquina de Hábitos",
+        "desc": "Conclui 100 tarefas."
+      },
+      "elite": {
+        "name": "Guerreiro de Elite",
+        "desc": "Conclui 500 tarefas."
+      },
+      "iron_week": {
+        "name": "Semana de Ferro",
+        "desc": "Alcança uma streak de 7 dias."
+      },
+      "master_discipline": {
+        "name": "Disciplina de Mestre",
+        "desc": "Alcança uma streak de 30 dias."
+      },
+      "consistency_legend": {
+        "name": "Lenda da Consistência",
+        "desc": "Alcança uma streak de 100 dias."
+      },
+      "first_level": {
+        "name": "Primeiro Nível",
+        "desc": "Atinge o nível 2."
+      },
+      "rising": {
+        "name": "Em Ascensão",
+        "desc": "Atinge o nível 10."
+      },
+      "goal_done": {
+        "name": "Objetivo Cumprido",
+        "desc": "Conclui o primeiro objetivo."
+      },
+      "collector": {
+        "name": "Colecionador",
+        "desc": "Desbloqueia 10 conquistas."
+      },
+      "boss_hunter": {
+        "name": "Caçador de Bosses",
+        "desc": "Derrota o primeiro boss semanal."
+      },
+      "veteran": {
+        "name": "Veterano",
+        "desc": "Usa a aplicação em 30 dias diferentes."
+      },
+      "first_milestone": {
+        "name": "Primeiro Marco",
+        "desc": "Conclui o primeiro marco."
+      },
+      "coin_earner": {
+        "name": "Bolsa Cheia",
+        "desc": "Ganha 100 moedas."
+      },
+      "shopper": {
+        "name": "Primeira Compra",
+        "desc": "Compra o primeiro artigo na loja."
+      }
+    }
   }
 }

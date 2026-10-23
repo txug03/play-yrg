@@ -14,10 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedAppBossRouteImport } from './routes/_authenticated/_app/boss'
 import { Route as AuthenticatedAppGoalsRouteImport } from './routes/_authenticated/_app/goals'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedAppShopRouteImport } from './routes/_authenticated/_app/shop'
+import { Route as AuthenticatedAppStatisticsRouteImport } from './routes/_authenticated/_app/statistics'
 import { Route as AuthenticatedAppTodayRouteImport } from './routes/_authenticated/_app/today'
 
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +45,11 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAppBossRoute = AuthenticatedAppBossRouteImport.update({
+  id: '/boss',
+  path: '/boss',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppGoalsRoute = AuthenticatedAppGoalsRouteImport.update({
   id: '/goals',
   path: '/goals',
@@ -64,6 +71,12 @@ const AuthenticatedAppShopRoute = AuthenticatedAppShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppStatisticsRoute =
+  AuthenticatedAppStatisticsRouteImport.update({
+    id: '/statistics',
+    path: '/statistics',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppTodayRoute = AuthenticatedAppTodayRouteImport.update({
   id: '/today',
   path: '/today',
@@ -74,20 +87,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/boss': typeof AuthenticatedAppBossRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
+  '/statistics': typeof AuthenticatedAppStatisticsRoute
   '/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/boss': typeof AuthenticatedAppBossRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
+  '/statistics': typeof AuthenticatedAppStatisticsRoute
   '/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRoutesById {
@@ -97,10 +114,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/_app/boss': typeof AuthenticatedAppBossRoute
   '/_authenticated/_app/goals': typeof AuthenticatedAppGoalsRoute
   '/_authenticated/_app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/_app/shop': typeof AuthenticatedAppShopRoute
+  '/_authenticated/_app/statistics': typeof AuthenticatedAppStatisticsRoute
   '/_authenticated/_app/today': typeof AuthenticatedAppTodayRoute
 }
 export interface FileRouteTypes {
@@ -109,20 +128,24 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/onboarding'
+    | '/boss'
     | '/goals'
     | '/profile'
     | '/settings'
     | '/shop'
+    | '/statistics'
     | '/today'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/onboarding'
+    | '/boss'
     | '/goals'
     | '/profile'
     | '/settings'
     | '/shop'
+    | '/statistics'
     | '/today'
   id:
     | '__root__'
@@ -131,10 +154,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/_app'
     | '/_authenticated/onboarding'
+    | '/_authenticated/_app/boss'
     | '/_authenticated/_app/goals'
     | '/_authenticated/_app/profile'
     | '/_authenticated/_app/settings'
     | '/_authenticated/_app/shop'
+    | '/_authenticated/_app/statistics'
     | '/_authenticated/_app/today'
   fileRoutesById: FileRoutesById
 }
@@ -181,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/_app/boss': {
+      id: '/_authenticated/_app/boss'
+      path: '/boss'
+      fullPath: '/boss'
+      preLoaderRoute: typeof AuthenticatedAppBossRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/goals': {
       id: '/_authenticated/_app/goals'
       path: '/goals'
@@ -209,6 +241,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppShopRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/_app/statistics': {
+      id: '/_authenticated/_app/statistics'
+      path: '/statistics'
+      fullPath: '/statistics'
+      preLoaderRoute: typeof AuthenticatedAppStatisticsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/today': {
       id: '/_authenticated/_app/today'
       path: '/today'
@@ -220,18 +259,22 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppBossRoute: typeof AuthenticatedAppBossRoute
   AuthenticatedAppGoalsRoute: typeof AuthenticatedAppGoalsRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppShopRoute: typeof AuthenticatedAppShopRoute
+  AuthenticatedAppStatisticsRoute: typeof AuthenticatedAppStatisticsRoute
   AuthenticatedAppTodayRoute: typeof AuthenticatedAppTodayRoute
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppBossRoute: AuthenticatedAppBossRoute,
   AuthenticatedAppGoalsRoute: AuthenticatedAppGoalsRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppShopRoute: AuthenticatedAppShopRoute,
+  AuthenticatedAppStatisticsRoute: AuthenticatedAppStatisticsRoute,
   AuthenticatedAppTodayRoute: AuthenticatedAppTodayRoute,
 }
 

@@ -34,6 +34,8 @@ export const Route = createFileRoute("/_authenticated/_app/settings")({
       { name: "description", content: i18n.t("meta.appDescription") },
       { property: "og:title", content: i18n.t("meta.settingsTitle") },
       { property: "og:description", content: i18n.t("meta.appDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SettingsPage,

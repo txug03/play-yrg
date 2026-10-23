@@ -47,6 +47,8 @@ export const Route = createFileRoute("/_authenticated/_app/goals")({
       { name: "description", content: i18n.t("meta.goalsDescription") },
       { property: "og:title", content: i18n.t("meta.goalsTitle") },
       { property: "og:description", content: i18n.t("meta.goalsDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: GoalsPage,

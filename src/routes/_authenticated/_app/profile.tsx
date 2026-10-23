@@ -6,6 +6,7 @@ import { useFormat } from "@/hooks/use-format";
 import { levelProgress } from "@/lib/game";
 import { AvatarFrame, CoinHistory, useDisplayTitle } from "@/components/game/Economy";
 import { XpBar } from "@/components/game/XpBar";
+import { Achievements } from "@/components/progression/Achievements";
 
 export const Route = createFileRoute("/_authenticated/_app/profile")({
   head: () => ({
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/_app/profile")({
       { name: "description", content: i18n.t("meta.appDescription") },
       { property: "og:title", content: i18n.t("meta.profileTitle") },
       { property: "og:description", content: i18n.t("meta.appDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProfilePage,
@@ -68,6 +71,7 @@ function ProfilePage() {
         <h2 className="font-display text-lg font-semibold">{t("coins.history")}</h2>
         <CoinHistory />
       </section>
+      <Achievements />
     </div>
   );
 }

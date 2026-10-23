@@ -9,6 +9,7 @@ import { TaskDialogProvider, useTaskDialog } from "@/components/game/TaskDialog"
 import { StreakBrokenDialog } from "@/components/game/StreakBrokenDialog";
 import { CelebrationProvider } from "@/components/game/Celebrations";
 import { WeeklySummary } from "@/components/game/WeeklySummary";
+import { ProgressionSync } from "@/components/progression/ProgressionSync";
 
 export const Route = createFileRoute("/_authenticated/_app")({
   component: AppLayout,
@@ -74,6 +75,7 @@ function Shell() {
 
   return (
     <div className="min-h-screen">
+      <ProgressionSync />
       <SideNav onNewTask={openNew} />
       <main className="pb-28 md:pb-10 md:pl-20 lg:pl-64">
         <div className="mx-auto w-full max-w-5xl px-4 pt-5 sm:px-6 md:pt-8">

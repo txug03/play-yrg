@@ -16,7 +16,11 @@
     "onboardingTitle": "Get started — Your Real Game",
     "goalsTitle": "Goals — Your Real Game",
     "goalsDescription": "Weekly and monthly progress and your goals with milestones.",
-    "shopTitle": "Shop · Your Real Game"
+    "shopTitle": "Shop · Your Real Game",
+    "statsTitle": "Statistics · Your Real Game",
+    "statsDescription": "Real activity, category progress and your weekly reflection.",
+    "bossTitle": "Weekly boss · Your Real Game",
+    "bossDescription": "Face the Guardian of Procrastination through your weekly missions."
   },
   "languages": {
     "pt": "Português",
@@ -80,7 +84,8 @@
     "profile": "Profile",
     "settings": "Settings",
     "goals": "Goals",
-    "shop": "Shop"
+    "shop": "Shop",
+    "statistics": "Statistics"
   },
   "titles": {
     "apprentice": "Apprentice",
@@ -416,7 +421,8 @@
       "dia_perfeito": "Perfect day",
       "compra": "Shop purchase",
       "regresso": "Comeback mode",
-      "bau": "Daily chest"
+      "bau": "Daily chest",
+      "boss": "Boss defeated"
     }
   },
   "shop": {
@@ -592,5 +598,168 @@
     "opened": "You already opened today's chest: {{n}} coins.",
     "noTasks": "No daily missions today, the chest is back tomorrow.",
     "odds": "Odds: 5 (50%), 10 (30%), 20 (15%), 50 (5%) coins."
+  },
+  "insights": {
+    "loading": "Loading…",
+    "error": "Could not load your data. Please try again.",
+    "overview": "Overview",
+    "periods": {
+      "7": "7 days",
+      "30": "30 days",
+      "90": "90 days",
+      "all": "All history"
+    },
+    "tasks": "Completed tasks",
+    "rate": "Completion rate",
+    "xp": "XP earned",
+    "activeDays": "Active days",
+    "activity": "Activity map",
+    "lastYear": "Last 12 months",
+    "byCategory": "Tasks by category",
+    "distribution": "Effort distribution",
+    "productivity": "Productivity over time",
+    "xpTrend": "XP over time",
+    "empty": "No completed tasks in this period yet.",
+    "noData": "No data available",
+    "completedPlanned": "Completed / planned",
+    "percent": "{{value}}% completed",
+    "xpValue": "{{value}} XP earned",
+    "dayHint": "{{date}} · {{done}}/{{due}} tasks · {{xp}} XP",
+    "estimated": "Historical schedules use available recurrences; past edits were not recorded. XP uses recorded earnings.",
+    "bands": {
+      "free": "No planned tasks",
+      "none": "No activity",
+      "veryLow": "1–24%",
+      "low": "25–49%",
+      "moderate": "50–74%",
+      "high": "75–99%",
+      "perfect": "Perfect day"
+    }
+  },
+  "boss": {
+    "title": "Weekly boss",
+    "name": "Guardian of Procrastination",
+    "description": "Every completed mission brings you closer to victory. This week, your opponent is procrastination.",
+    "challenge": "Weekly challenge",
+    "life": "Remaining health",
+    "progressLabel": "Boss progress",
+    "progress": "{{done}}/{{total}} tasks completed",
+    "states": {
+      "active": "Active",
+      "defeated": "Defeated",
+      "expired": "Expired"
+    },
+    "time_one": "{{count}} day left",
+    "time_other": "{{count}} days left",
+    "reward": "Reward: {{xp}} XP + {{coins}} coins",
+    "victory": "Boss defeated! You earned 100 XP and 50 coins.",
+    "play": "Go to missions",
+    "history": "Previous bosses",
+    "noHistory": "Your history starts with this challenge."
+  },
+  "review": {
+    "title": "Weekly review",
+    "victory": "What was your biggest win this week?",
+    "obstacle": "What kept you from making more progress?",
+    "priority": "What is your priority for next week?",
+    "saved": "Review saved.",
+    "unsaved": "You have unsaved answers. Change week without saving?",
+    "streaks": "Current streak: {{current}} · Record: {{record}}",
+    "boss": "Weekly boss: {{status}}",
+    "topCategory": "Leading category: {{name}}",
+    "comparison": "Compared with the previous week",
+    "points": " percentage points",
+    "activeGoals": "Goals currently in progress",
+    "history": "Saved reviews"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Achievement unlocked: {{name}}",
+    "date": "Unlocked on {{date}}",
+    "progress": "Achievement progress",
+    "filters": {
+      "all": "All",
+      "unlocked": "Unlocked",
+      "locked": "Locked"
+    },
+    "categories": {
+      "first": "First steps",
+      "consistency": "Consistency",
+      "productivity": "Productivity",
+      "progression": "Progression",
+      "goals": "Goals",
+      "economy": "Economy",
+      "challenges": "Challenges"
+    },
+    "items": {
+      "first_win": {
+        "name": "First Victory",
+        "desc": "Complete your first task."
+      },
+      "starting": {
+        "name": "Getting Started",
+        "desc": "Complete 10 tasks."
+      },
+      "moving": {
+        "name": "In Motion",
+        "desc": "Complete 50 tasks."
+      },
+      "habit_machine": {
+        "name": "Habit Machine",
+        "desc": "Complete 100 tasks."
+      },
+      "elite": {
+        "name": "Elite Warrior",
+        "desc": "Complete 500 tasks."
+      },
+      "iron_week": {
+        "name": "Iron Week",
+        "desc": "Reach a 7-day streak."
+      },
+      "master_discipline": {
+        "name": "Master Discipline",
+        "desc": "Reach a 30-day streak."
+      },
+      "consistency_legend": {
+        "name": "Consistency Legend",
+        "desc": "Reach a 100-day streak."
+      },
+      "first_level": {
+        "name": "First Level",
+        "desc": "Reach level 2."
+      },
+      "rising": {
+        "name": "On the Rise",
+        "desc": "Reach level 10."
+      },
+      "goal_done": {
+        "name": "Goal Accomplished",
+        "desc": "Complete your first goal."
+      },
+      "collector": {
+        "name": "Collector",
+        "desc": "Unlock 10 achievements."
+      },
+      "boss_hunter": {
+        "name": "Boss Hunter",
+        "desc": "Defeat your first weekly boss."
+      },
+      "veteran": {
+        "name": "Veteran",
+        "desc": "Use the app on 30 different days."
+      },
+      "first_milestone": {
+        "name": "First Milestone",
+        "desc": "Complete your first milestone."
+      },
+      "coin_earner": {
+        "name": "Coin Earner",
+        "desc": "Earn 100 coins."
+      },
+      "shopper": {
+        "name": "First Purchase",
+        "desc": "Buy your first shop item."
+      }
+    }
   }
 }

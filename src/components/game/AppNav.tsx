@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Plus, Settings, ShoppingBag, Sun, Target, User } from "lucide-react";
+import { BarChart3, Plus, Settings, ShoppingBag, Sun, Target, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
@@ -9,6 +9,7 @@ const ITEMS = [
   { to: "/goals", icon: Target, key: "nav.goals" },
   { to: "/shop", icon: ShoppingBag, key: "nav.shop" },
   { to: "/profile", icon: User, key: "nav.profile" },
+  { to: "/statistics", icon: BarChart3, key: "nav.statistics" },
   { to: "/settings", icon: Settings, key: "nav.settings" },
 ] as const;
 
@@ -45,13 +46,13 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.main")}
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       {ITEMS.map(({ to, icon: Icon, key }) => (
         <Link
           key={to}
           to={to}
-          className="flex h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted-foreground"
+          className="flex h-16 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-muted-foreground"
           activeProps={{ className: "!text-accent" }}
         >
           <Icon className="size-6" />

@@ -17,3 +17,5 @@
 - Only tasks with tipo_periodo='diaria' count toward the daily streak; weekly/monthly tasks give XP and bonuses only. Why: product rule for Phase 2.
 - Every coin balance change goes through public.add_coins (atomic, ledger row in coin_transactions, optional idem_key for idempotency); profiles.moedas has no client grant. Why: no duplicated rewards or negative balances.
 - Shop items live in the shop_items table; names/descriptions are i18n keys shop.items.<id>; new items need a row plus translations only. Why: catalogue grows without touching purchase logic.
+- Phase 4 uses owner-scoped aggregate RPCs, immutable achievement unlocks, deferred completion triggers and an atomic weekly boss reward gate; XP activity records profile deltas and schedules are observed snapshots. Why: preserve existing task transactions, prevent duplicate rewards and disclose historical schedule uncertainty.
+- Progression views and hooks are isolated under components/progression and use-progression; the shared shell synchronizes notices and invalidates reports after successful mutations. Why: integrate without replacing Phase 1–3 behavior.
