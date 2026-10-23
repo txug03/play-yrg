@@ -17,6 +17,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: i18n.t("meta.authDescription") },
       { property: "og:title", content: i18n.t("meta.authTitle") },
       { property: "og:description", content: i18n.t("meta.authDescription") },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
