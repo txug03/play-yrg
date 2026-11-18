@@ -43,9 +43,9 @@ function Consent() {
     onError: () => toast.error(t("errors.generic")),
   });
   return (
-    <section className="mx-auto max-w-xl rounded-3xl border border-border bg-card bg-gradient-hero p-6 sm:p-8">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-surface text-accent"><Bot className="size-7" /></span>
-      <h1 className="mt-4 font-display text-3xl font-bold">{t("coach.consentTitle")}</h1>
+    <section className="mx-auto max-w-xl rounded-xl border border-border bg-card p-6 sm:p-8">
+      <span className="grid h-14 w-14 place-items-center rounded-lg bg-surface text-accent"><Bot className="size-7" /></span>
+      <h1 className="mt-4 font-display text-[22px] sm:text-[32px] font-semibold">{t("coach.consentTitle")}</h1>
       <p className="mt-3 text-muted-foreground">{t("coach.consentBody")}</p>
       <ul className="mt-4 space-y-2 text-sm">
         {(["p1", "p2", "p3"] as const).map((k) => <li key={k} className="flex gap-2"><span aria-hidden>✓</span>{t(`coach.consentPoints.${k}`)}</li>)}
@@ -112,7 +112,7 @@ function Chat() {
   }
 
   return (
-    <section className="flex min-h-[60vh] flex-col rounded-3xl border border-border bg-card">
+    <section className="flex min-h-[60vh] flex-col rounded-xl border border-border bg-card">
       <header className="flex items-center gap-3 border-b border-border p-4">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-accent"><Bot className="size-5" /></span>
         <div className="flex-1">
@@ -126,18 +126,18 @@ function Chat() {
       <div className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite">
         {messages.length === 0 && !pending && <p className="text-sm text-muted-foreground">{t("coach.welcome")}</p>}
         {messages.map((m) => (
-          <p key={m.id} className={cn("max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm", m.role === "user" ? "ml-auto bg-primary text-primary-foreground" : "bg-surface")}>
+          <p key={m.id} className={cn("max-w-[85%] whitespace-pre-wrap rounded-lg px-4 py-3 text-sm", m.role === "user" ? "ml-auto bg-primary text-primary-foreground" : "bg-surface")}>
             {m.conteudo}
           </p>
         ))}
         {pending && (
           <>
-            <p className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-2xl bg-primary px-4 py-3 text-sm text-primary-foreground">{pending}</p>
-            <p className="w-24 animate-pulse rounded-2xl bg-surface px-4 py-3 text-sm" aria-label={t("coach.thinking")}>•••</p>
+            <p className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-lg bg-primary px-4 py-3 text-sm text-primary-foreground">{pending}</p>
+            <p className="w-24 animate-pulse rounded-lg bg-surface px-4 py-3 text-sm" aria-label={t("coach.thinking")}>•••</p>
           </>
         )}
         {failed && (
-          <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-3 text-sm">
+          <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm">
             <p>{t(failed.key)}</p>
             {failed.key !== "coach.errors.ai_limit" && (
               <Button size="sm" variant="outline" className="mt-2" onClick={() => send(failed.msg)}><RotateCcw /> {t("common.retry")}</Button>
@@ -179,11 +179,11 @@ function SuggestPanel({ initialGoal, comeback }: { initialGoal: string; comeback
   const limit = status?.limits["suggest"] ?? AI_LIMITS.suggest;
   const left = Math.max(limit - (status?.used["suggest"] ?? 0), 0);
   return (
-    <section className="rounded-3xl border border-border bg-card p-5">
+    <section className="rounded-xl border border-border bg-card p-5">
       <h2 className="flex items-center gap-2 font-display text-lg font-semibold"><Sparkles className="size-5 text-accent" /> {t("coach.suggestTitle")}</h2>
       <p className="text-xs text-muted-foreground">{t("coach.left", { left, total: limit })}</p>
       {comeback && (
-        <div className="mt-3 rounded-2xl border border-primary/40 bg-surface p-3">
+        <div className="mt-3 rounded-lg border border-primary/40 bg-surface p-3">
           <p className="text-sm">{t("coach.comebackHint")}</p>
           <Button size="sm" variant="neon" className="mt-2" disabled={run.isPending || left === 0} onClick={() => run.mutate("comeback")}>{t("coach.comebackCta")}</Button>
         </div>
@@ -202,13 +202,13 @@ function CoachPage() {
   const { t } = useTranslation();
   const { data: profile } = useProfile();
   const { goal, plan } = Route.useSearch();
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   if (!profile.ia_consentimento) return <Consent />;
   const broken = plan === "comeback" || (profile.streak_atual === 0 && profile.streak_recorde > 0);
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">{t("nav.coach")}</h1>
+        <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("nav.coach")}</h1>
         <p className="text-muted-foreground">{t("coach.subtitle")}</p>
       </header>
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">

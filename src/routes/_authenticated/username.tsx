@@ -19,9 +19,9 @@ function UsernamePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
       <Logo />
-      <div className="rounded-3xl border border-border bg-card bg-gradient-hero p-6">
+      <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-5xl" aria-hidden>{profile.avatar}</p>
-        <h1 className="mt-3 font-display text-3xl font-bold">{t("social.username.title")}</h1>
+        <h1 className="mt-3 font-display text-[22px] sm:text-[32px] font-semibold">{t("social.username.title")}</h1>
         <p className="mt-2 text-muted-foreground">{t("social.username.hint")}</p>
         <div className="mt-6">
           <UsernameForm

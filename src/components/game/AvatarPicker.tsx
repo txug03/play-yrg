@@ -15,7 +15,7 @@ export function AvatarPicker({ value, onChange }: { value: string; onChange: (a:
           onClick={() => onChange(a)}
           className={cn(
             "grid aspect-square place-items-center rounded-xl border border-input bg-surface text-2xl transition-all hover:bg-surface-raised",
-            value === a && "border-accent bg-surface-raised shadow-glow-cyan animate-pop",
+            value === a && "border-accent bg-surface-raised  animate-pop",
           )}
         >
           {a}

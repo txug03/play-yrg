@@ -71,12 +71,12 @@ function InvitePage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
       <Logo />
-      <section className="rounded-3xl border border-border bg-card bg-gradient-hero p-6 text-center">
+      <section className="rounded-xl border border-border bg-card p-6 text-center">
         <p className="text-6xl" aria-hidden>{user?.avatar ?? "⚔️"}</p>
-        <h1 className="mt-4 font-display text-2xl font-bold">{t("social.invite.title", { name: username })}</h1>
+        <h1 className="mt-4 font-display text-2xl font-semibold">{t("social.invite.title", { name: username })}</h1>
         <p className="mt-2 text-muted-foreground">{t("social.invite.body")}</p>
         <div className="mt-6">
-          {state === "loading" && <div className="mx-auto h-12 w-40 animate-pulse rounded-2xl bg-surface" />}
+          {state === "loading" && <div className="mx-auto h-12 w-40 animate-pulse rounded-lg bg-surface" />}
           {state === "guest" && <Button variant="neon" size="lg" className="w-full" onClick={join}>{t("social.invite.join")}</Button>}
           {state === "missing" && <p className="text-sm text-muted-foreground">{t("social.invite.missing")}</p>}
           {state === "ready" && user && (user.me ? (

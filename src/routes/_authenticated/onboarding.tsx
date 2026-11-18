@@ -140,7 +140,7 @@ function Onboarding() {
   const suggestionAreas = (areas.length ? areas : DEFAULT_CATEGORIES.map((c) => c.key)).slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-gradient-hero px-4 py-6 sm:py-10">
+    <main className="min-h-screen px-4 py-6 sm:py-10">
       <div className="mx-auto w-full max-w-xl">
         <div className="mb-6 flex items-center justify-between">
           <Logo />
@@ -148,12 +148,12 @@ function Onboarding() {
         </div>
         <ProgressBar value={((step + 1) / STEPS) * 100} label={t("onboarding.progress")} className="mb-8 h-2" />
 
-        <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
           {step === 0 && (
             <div className="space-y-6 text-center">
               <p className="text-6xl" aria-hidden>⚔️</p>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">{t("app.vs")}</p>
-              <h1 className="text-4xl font-bold"><span className="text-gradient">{t("app.slogan")}</span></h1>
+              <h1 className="text-[22px] sm:text-[32px] font-semibold"><span className="text-foreground">{t("app.slogan")}</span></h1>
               <p className="text-muted-foreground">{t("onboarding.welcomeText")}</p>
               <div className="flex flex-col items-center gap-2">
                 <Label>{t("onboarding.chooseLanguage")}</Label>
@@ -167,7 +167,7 @@ function Onboarding() {
 
           {step === 1 && (
             <div className="space-y-5">
-              <h1 className="text-3xl font-bold">{t("onboarding.heroTitle")}</h1>
+              <h1 className="text-[22px] sm:text-[32px] font-semibold">{t("onboarding.heroTitle")}</h1>
               <div className="space-y-2">
                 <Label htmlFor="ob-name">{t("profile.name")}</Label>
                 <Input id="ob-name" autoFocus maxLength={40} value={nome} onChange={(e) => setNome(e.target.value)}
@@ -183,7 +183,7 @@ function Onboarding() {
 
           {step === 2 && (
             <div className="space-y-5">
-              <h1 className="text-3xl font-bold">{t("onboarding.areasTitle")}</h1>
+              <h1 className="text-[22px] sm:text-[32px] font-semibold">{t("onboarding.areasTitle")}</h1>
               <p className="text-muted-foreground">{t("onboarding.areasText")}</p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {DEFAULT_CATEGORIES.map((c) => {
@@ -192,8 +192,8 @@ function Onboarding() {
                     <button key={c.key} type="button" aria-pressed={on}
                       onClick={() => setAreas((a) => (on ? a.filter((x) => x !== c.key) : [...a, c.key]))}
                       className={cn(
-                        "relative flex flex-col items-center gap-2 rounded-2xl border-2 border-input bg-surface p-4 font-semibold transition-all hover:bg-surface-raised",
-                        on && "border-accent bg-surface-raised shadow-glow-cyan",
+                        "relative flex flex-col items-center gap-2 rounded-lg border-2 border-input bg-surface p-4 font-semibold transition-all hover:bg-surface-raised",
+                        on && "border-accent bg-surface-raised ",
                       )}>
                       {on && <Check className="absolute right-2 top-2 size-4 text-accent" />}
                       <span className="text-3xl" aria-hidden>{c.emoji}</span>
@@ -209,7 +209,7 @@ function Onboarding() {
           {step === 3 && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-3xl font-bold">{t("onboarding.tasksTitle")}</h1>
+                <h1 className="text-[22px] sm:text-[32px] font-semibold">{t("onboarding.tasksTitle")}</h1>
                 <p className="mt-1 text-muted-foreground">
                   {t("onboarding.tasksCount", { n: Math.min(tasks.length, TARGET), total: TARGET })}
                 </p>
@@ -228,7 +228,7 @@ function Onboarding() {
                 </div>
               </div>
               {tasks.length > 0 && (
-                <ul className="space-y-1 rounded-2xl bg-surface p-3 text-sm">
+                <ul className="space-y-1 rounded-lg bg-surface p-3 text-sm">
                   {tasks.map((x) => (
                     <li key={x.id} className="flex items-center gap-2">
                       <Check className="size-4 text-success" /> {x.titulo}
@@ -251,11 +251,11 @@ function Onboarding() {
 
           {step === 4 && (
             <div className="space-y-5 text-center">
-              <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-xp text-primary-foreground shadow-glow"><BellRing className="size-8" /></span>
-              <h1 className="text-3xl font-bold">{t("onboarding.remindTitle")}</h1>
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-xl bg-accent text-primary-foreground"><BellRing className="size-8" /></span>
+              <h1 className="text-[22px] sm:text-[32px] font-semibold">{t("onboarding.remindTitle")}</h1>
               <p className="text-muted-foreground">{t("onboarding.remindText")}</p>
               <ul className="space-y-2 text-left text-sm">
-                {[1, 2, 3].map((n) => <li key={n} className="rounded-2xl bg-surface p-3">{t(`onboarding.remind${n}`)}</li>)}
+                {[1, 2, 3].map((n) => <li key={n} className="rounded-lg bg-surface p-3">{t(`onboarding.remind${n}`)}</li>)}
               </ul>
               <div className="text-left"><PushStateInfo state={push.state} /></div>
               <div className="flex flex-col gap-2">

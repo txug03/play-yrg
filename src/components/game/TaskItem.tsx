@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Check, Pencil } from "lucide-react";
+import { Check, Clock, Pencil } from "lucide-react";
 import type { Category, Task, ToggleResult } from "@/hooks/use-game";
 import { cn } from "@/lib/utils";
 import { equippedOf, useProfile } from "@/hooks/use-game";
@@ -43,15 +43,9 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
   return (
     <li
       className={cn(
-        "group relative flex items-center gap-3 rounded-2xl border border-border bg-card p-3 pl-4 transition-all sm:p-4",
-        done && "border-success/40 bg-surface",
+        "group relative flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-150 hover:bg-secondary/60",
       )}
     >
-      <span
-        aria-hidden
-        className="absolute inset-y-3 left-0 w-1 rounded-r-full"
-        style={{ backgroundColor: category?.cor ?? "currentColor" }}
-      />
       <button
         type="button"
         onClick={handle}
@@ -59,37 +53,39 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
         aria-pressed={done}
         aria-label={done ? t("today.uncheck", { title: task.titulo }) : t("today.check", { title: task.titulo })}
         className={cn(
-          "relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border-2 border-input transition-all hover:border-accent sm:h-14 sm:w-14",
-          done && "border-transparent bg-gradient-xp shadow-glow animate-pop",
+          "relative grid h-11 w-11 shrink-0 place-items-center rounded-full",
+          "before:absolute before:inset-[11px] before:rounded-full before:border-[1.5px] before:border-input before:transition-colors before:duration-150 hover:before:border-accent",
+          done && "before:border-accent before:bg-accent animate-pop",
           pending && "opacity-60",
           locked && !done && "cursor-not-allowed opacity-40",
         )}
       >
-        {done && <Check className="!size-7 text-primary-foreground" strokeWidth={3} />}
+        {done && <Check className="relative !size-3.5 text-accent-foreground" strokeWidth={3} />}
         {float && (
           <span
             key={float.id}
             onAnimationEnd={() => setFloat(null)}
-            className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-lg font-bold text-cyan animate-float-up"
+            className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-display text-[13px] font-semibold text-accent animate-float-up"
           >
             {eq.efeito && <span aria-hidden>{EFFECT_EMOJI[eq.efeito]} </span>}
             {t("today.xpGain", { xp: float.xp })}
-            {float.coins > 0 && <span className="ml-1 text-gold">{t("coins.gain", { n: float.coins })}</span>}
+            {float.coins > 0 && <span className="ml-1 text-foreground">{t("coins.gain", { n: float.coins })}</span>}
           </span>
         )}
       </button>
 
       <div className="min-w-0 flex-1">
-        <p className={cn("truncate font-semibold", done && "text-muted-foreground line-through")}>{task.titulo}</p>
+        <p className={cn("truncate text-[15px]", done && "text-tertiary line-through")}>{task.titulo}</p>
         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
           {category && (
-            <span>
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: category.cor }} />
               {category.emoji} {category.nome}
             </span>
           )}
-          <span className="font-display font-semibold text-accent">+{xp ?? task.xp} XP</span>
+          <span className="font-display text-tertiary">+{xp ?? task.xp} XP</span>
           {extra}
-          {task.hora_lembrete && <span>⏰ {task.hora_lembrete.slice(0, 5)}</span>}
+          {task.hora_lembrete && <span className="inline-flex items-center gap-1"><Clock className="size-3" strokeWidth={1.5} />{task.hora_lembrete.slice(0, 5)}</span>}
         </div>
       </div>
 
@@ -97,7 +93,7 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
         type="button"
         onClick={onEdit}
         aria-label={t("tasks.edit")}
-        className="grid h-10 w-10 place-items-center rounded-lg text-muted-foreground opacity-70 hover:bg-secondary hover:text-foreground group-hover:opacity-100"
+        className="grid h-10 w-10 place-items-center rounded-md text-tertiary opacity-70 hover:bg-secondary hover:text-foreground group-hover:opacity-100"
       >
         <Pencil className="size-4" />
       </button>

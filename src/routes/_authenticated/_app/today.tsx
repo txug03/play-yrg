@@ -84,14 +84,14 @@ function TodayPage() {
     }
   }
 
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
 
   return (
     <>
       <header className="mb-6 flex items-end justify-between gap-4">
         <div>
           <p className="text-sm capitalize text-muted-foreground">{longDate(tz)}</p>
-          <h1 className="text-3xl font-bold sm:text-4xl">{t("today.title")}</h1>
+          <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("today.title")}</h1>
         </div>
         <NewMenu className="hidden md:inline-flex" />
       </header>
@@ -102,7 +102,7 @@ function TodayPage() {
             <LevelCard profile={profile} />
             <ComebackCard profile={profile} />
             {profile.streak_atual === 0 && profile.streak_recorde > 0 && (
-              <Link to="/coach" search={{ plan: "comeback" }} className="flex items-center gap-3 rounded-3xl border border-border bg-card p-4 transition-colors hover:bg-surface-raised">
+              <Link to="/coach" search={{ plan: "comeback" }} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-surface-raised">
                 <span className="text-2xl" aria-hidden>🧭</span>
                 <span className="flex-1">
                   <span className="block font-semibold">{t("coach.todayTitle")}</span>
@@ -120,10 +120,10 @@ function TodayPage() {
         <section className="space-y-4 lg:order-1" aria-labelledby="missions-title">
           <NotificationsNudge />
           <TodayInstallInvite />
-          <div className="rounded-2xl border border-border bg-card p-4">
+          <div className="rounded-lg border border-border bg-card p-4">
             <div className="mb-2 flex items-center justify-between">
               <h2 id="missions-title" className="font-display text-lg font-semibold">{t("today.missions")}</h2>
-              <span className="font-display font-bold text-accent">
+              <span className="font-display font-semibold text-accent">
                 {t("today.progress", { done: num(doneCount), total: num(todays.length) })}
               </span>
             </div>
@@ -136,7 +136,7 @@ function TodayPage() {
           </div>
 
           {todays.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-border bg-surface p-10 text-center">
+            <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
               <p className="text-5xl" aria-hidden>🗺️</p>
               <h3 className="mt-3 text-xl font-semibold">
                 {tasks.length === 0 ? t("today.emptyTitle") : t("today.restTitle")}
@@ -187,7 +187,7 @@ function PeriodSection({ title, items, all, emptyText, catById, onToggle, onEdit
     <div className="space-y-3 pt-2">
       <h2 className="font-display text-lg font-semibold">{title}</h2>
       {items.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{emptyText}</p>
+        <p className="rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{emptyText}</p>
       ) : (
         <ul className="space-y-3">
           {items.map(({ task, status }) => (
@@ -223,7 +223,7 @@ function FocusGoal({ today }: { today: string | undefined }) {
     .sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999"))[0];
   if (!active) {
     return (
-      <Link to="/goals" className="block rounded-2xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground hover:border-accent">
+      <Link to="/goals" className="block rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground hover:border-accent">
         🎯 {t("today.noFocus")}
       </Link>
     );
@@ -235,11 +235,11 @@ function FocusGoalCard({ goal, milestones, today, num }: { goal: NonNullable<Ret
   const { t } = useTranslation();
   const { progress, left, warn } = useGoalInfo(goal, milestones, today);
   return (
-    <Link to="/goals" search={{ tab: "goals", goal: goal.id }} className={"block rounded-2xl border bg-card p-4 transition-colors hover:border-accent " + (warn ? "border-destructive/60" : "border-border")}>
-      <p className="text-xs uppercase tracking-widest text-accent">🎯 {t("today.focusGoal")}</p>
+    <Link to="/goals" search={{ tab: "goals", goal: goal.id }} className={"block rounded-lg border bg-card p-4 transition-colors hover:border-accent " + (warn ? "border-destructive/60" : "border-border")}>
+      <p className="text-xs uppercase tracking-normal text-accent">🎯 {t("today.focusGoal")}</p>
       <div className="mt-1 flex items-center justify-between gap-2">
         <p className="truncate font-semibold">{goal.titulo}</p>
-        <span className="font-display font-bold text-accent">{num(Math.round(progress))}%</span>
+        <span className="font-display font-semibold text-accent">{num(Math.round(progress))}%</span>
       </div>
       <ProgressBar value={progress} label={t("goals.progress")} className="mt-2 h-2" />
       {left !== null && (

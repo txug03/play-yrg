@@ -266,7 +266,13 @@
       "diaria": "Diárias",
       "semanal": "Semanais",
       "mensal": "Mensais"
-    }
+    },
+    "appearance": "Aparência",
+    "theme": "Tema",
+    "themeDark": "Escuro",
+    "themeLight": "Claro",
+    "themeSystem": "Sistema",
+    "toggleTheme": "Mudar tema"
   },
   "onboarding": {
     "step": "Passo {{n}} de {{total}}",

@@ -34,8 +34,8 @@ function StatisticsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs text-accent uppercase tracking-widest">{t("app.vs")}</p>
-        <h1 className="text-3xl font-bold flex gap-3 items-center">
+        <p className="text-xs text-accent uppercase tracking-normal">{t("app.vs")}</p>
+        <h1 className="text-[22px] sm:text-[32px] font-semibold flex gap-3 items-center">
           <BarChart3 />
           {t("nav.statistics")}
         </h1>

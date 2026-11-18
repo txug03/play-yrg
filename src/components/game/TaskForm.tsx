@@ -45,7 +45,7 @@ function Stepper({ value, min, max, onChange, label }: { value: number; min: num
   return (
     <div className="flex items-center gap-3">
       <Button type="button" variant="outline" size="icon" aria-label="-" onClick={() => onChange(Math.max(min, value - 1))}>−</Button>
-      <span className="w-10 text-center font-display text-2xl font-bold" aria-label={label}>{value}</span>
+      <span className="w-10 text-center font-display text-2xl font-semibold" aria-label={label}>{value}</span>
       <Button type="button" variant="outline" size="icon" aria-label="+" onClick={() => onChange(Math.min(max, value + 1))}>+</Button>
     </div>
   );
@@ -131,7 +131,7 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
           onChange={(e) => set("titulo", e.target.value)} placeholder={t("taskForm.titlePlaceholder")} className="h-12 rounded-xl text-base" />
       </div>
 
-      <fieldset className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+      <fieldset className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <legend className="px-1 text-sm font-medium">{t("taskForm.repeat")}</legend>
         {v.tipo_periodo === "diaria" && (
           <>

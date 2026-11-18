@@ -27,7 +27,7 @@ export function PushStateInfo({ state }: { state: PushState }) {
     </div>
   );
   if (state === "active" || state === "inactive") return null;
-  return <p className="rounded-2xl bg-surface p-3 text-sm text-muted-foreground">{t(`notif.state.${state}`)}</p>;
+  return <p className="rounded-lg bg-surface p-3 text-sm text-muted-foreground">{t(`notif.state.${state}`)}</p>;
 }
 
 const NUDGE_KEY = "yrg-notif-nudge";
@@ -41,7 +41,7 @@ export function NotificationsNudge() {
   useEffect(() => { setHidden(isSnoozed(Number(localStorage.getItem(NUDGE_KEY)) || null)); }, []);
   if (hidden || !data || (data.ativo && state === "active") || state === "unsupported") return null;
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm">
+    <div className="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-sm">
       <BellRing className="size-5 shrink-0 text-accent" />
       <p className="flex-1 text-muted-foreground">{t("notif.nudge")}</p>
       <Button asChild size="sm" variant="outline"><Link to="/notifications">{t("notif.activate")}</Link></Button>

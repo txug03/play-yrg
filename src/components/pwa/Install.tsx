@@ -19,7 +19,7 @@ export function IosSteps() {
         { icon: <SquarePlus className="size-5" />, text: t("pwa.ios2") },
         { icon: <span className="text-lg" aria-hidden>⚔</span>, text: t("pwa.ios3") },
       ].map((s, i) => (
-        <li key={i} className="flex items-center gap-3 rounded-2xl bg-surface p-3">
+        <li key={i} className="flex items-center gap-3 rounded-lg bg-surface p-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-raised text-accent">{s.icon}</span>
           <span className="text-sm"><b className="mr-1 text-accent">{i + 1}.</b>{s.text}</span>
         </li>
@@ -39,14 +39,14 @@ export function InstallCard({ inline = false, onDone }: { inline?: boolean; onDo
   const ios = isIOS();
   const snooze = () => { setInstallSnooze(snoozeUntil()); onDone?.(); };
   return (
-    <div className={inline ? "space-y-4" : "relative space-y-4 rounded-3xl border border-primary/40 bg-card p-5 shadow-glow"}>
+    <div className={inline ? "space-y-4" : "relative space-y-4 rounded-xl border border-primary/40 bg-card p-5 "}>
       {!inline && (
         <button type="button" onClick={snooze} aria-label={t("pwa.notNow")} className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground hover:text-foreground">
           <X className="size-4" />
         </button>
       )}
       <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-xp text-xl text-primary-foreground" aria-hidden>⚔</span>
+        <span className="grid h-12 w-12 place-items-center rounded-lg bg-accent text-xl text-primary-foreground" aria-hidden>⚔</span>
         <div>
           <p className="font-display text-lg font-semibold">{t("pwa.installTitle")}</p>
           <p className="text-sm text-muted-foreground">{ios ? t("pwa.installIosText") : t("pwa.installText")}</p>

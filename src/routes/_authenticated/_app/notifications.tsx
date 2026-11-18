@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/_app/notifications")({
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
       <h2 className="mb-4 font-display text-xl font-semibold">{title}</h2>
       {children}
     </section>
@@ -82,7 +82,7 @@ function NotificationsPage() {
     } catch { toast.error(t("notif.notConfigured")); } finally { setBusy(false); }
   }
 
-  if (!s) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!s) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   const time = (k: keyof NotifSettings, label: string) => (
     <div className="space-y-1">
       <Label htmlFor={k}>{label}</Label>
@@ -93,7 +93,7 @@ function NotificationsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="flex items-center gap-3 text-3xl font-bold sm:text-4xl"><Bell /> {t("notif.title")}</h1>
+      <h1 className="flex items-center gap-3 text-[22px] sm:text-[32px] font-semibold sm:text-4xl"><Bell /> {t("notif.title")}</h1>
 
       <Section title={t("notif.general")}>
         <Row label={t("notif.master")} hint={t("notif.masterHint")}>

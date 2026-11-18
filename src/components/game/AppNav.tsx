@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { BarChart3, Bot, Menu, Plus, Settings, ShoppingBag, Sun, Target, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeControls";
 
 const ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
@@ -27,26 +28,27 @@ const MOBILE_ITEMS = [
 export function SideNav({ onNewTask }: { onNewTask: () => void }) {
   const { t } = useTranslation();
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-sidebar-border bg-sidebar p-3 md:flex lg:w-64 lg:p-5">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-sidebar-border bg-sidebar p-3 md:flex lg:w-[232px] lg:p-4">
       <Logo className="mb-8 justify-center lg:justify-start" compact />
-      <nav aria-label={t("nav.main")} className="flex flex-1 flex-col gap-1.5">
+      <nav aria-label={t("nav.main")} className="flex flex-1 flex-col gap-0.5">
         {ITEMS.map(({ to, icon: Icon, key }) => (
           <Link
             key={to}
             to={to}
-            className="flex h-12 items-center justify-center gap-3 rounded-xl px-3 text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground lg:justify-start"
-            activeProps={{ className: "bg-sidebar-accent !text-sidebar-foreground shadow-glow" }}
+            className="flex h-11 items-center justify-center gap-3 rounded-md px-3 text-sm text-muted-foreground transition-colors duration-150 hover:bg-sidebar-accent hover:text-sidebar-foreground lg:justify-start"
+            activeProps={{ className: "bg-sidebar-accent !text-sidebar-foreground" }}
             aria-label={t(key)}
           >
-            <Icon className="size-5" />
-            <span className="hidden font-semibold lg:inline">{t(key)}</span>
+            <Icon className="size-[18px]" strokeWidth={1.5} />
+            <span className="hidden lg:inline">{t(key)}</span>
           </Link>
         ))}
       </nav>
+      <ThemeToggle className="mb-2 self-center lg:self-start" />
       <Button variant="neon" onClick={onNewTask} className="w-full" aria-label={t("tasks.new")}>
         <Plus />
         <span className="hidden lg:inline">{t("tasks.new")}</span>
-        <kbd className="ml-auto hidden rounded bg-background/30 px-1.5 text-xs lg:inline">N</kbd>
+        <kbd className="ml-auto hidden rounded border border-primary-foreground/20 px-1.5 text-xs font-normal opacity-70 lg:inline">N</kbd>
       </Button>
     </aside>
   );
@@ -57,16 +59,17 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.main")}
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {MOBILE_ITEMS.map(({ to, icon: Icon, key }) => (
         <Link
           key={to}
           to={to}
-          className="flex h-16 min-w-0 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-muted-foreground"
-          activeProps={{ className: "!text-accent" }}
+          className="group relative flex h-14 min-w-0 flex-col items-center justify-center gap-1 text-[11px] text-tertiary transition-colors duration-150"
+          activeProps={{ className: "!text-foreground is-active" }}
         >
-          <Icon className="size-6" />
+          <span aria-hidden className="absolute top-0 h-0.5 w-6 rounded-full bg-foreground opacity-0 group-[.is-active]:opacity-100" />
+          <Icon className="size-[22px]" strokeWidth={1.5} />
           {t(key)}
         </Link>
       ))}

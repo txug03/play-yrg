@@ -39,14 +39,14 @@ export function GoalCard({ goal, milestones, category, today, active, onClick }:
   const { mine, progress, left, warn, done } = useGoalInfo(goal, milestones, today);
   return (
     <button type="button" onClick={onClick}
-      className={cn("w-full rounded-2xl border border-border bg-card p-4 text-left transition-all hover:border-accent/60",
-        active && "border-accent shadow-glow-cyan", warn && "border-destructive/60")}>
+      className={cn("w-full rounded-lg border border-border bg-card p-4 text-left transition-all hover:border-accent/60",
+        active && "border-accent ", warn && "border-destructive/60")}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="truncate font-semibold">{goal.titulo}</p>
           {category && <p className="text-xs text-muted-foreground">{category.emoji} {category.nome}</p>}
         </div>
-        <span className="font-display font-bold text-accent">{num(Math.round(progress))}%</span>
+        <span className="font-display font-semibold text-accent">{num(Math.round(progress))}%</span>
       </div>
       <ProgressBar value={progress} label={t("goals.progress")} className="mt-3 h-2" />
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

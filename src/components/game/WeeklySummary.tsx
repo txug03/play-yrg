@@ -70,7 +70,7 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && close()}>
-      <DialogContent className="rounded-3xl border-border bg-card bg-gradient-hero sm:max-w-md">
+      <DialogContent className="rounded-xl border-border bg-card sm:max-w-md">
         <DialogHeader>
           <p className="text-sm uppercase tracking-[0.3em] text-accent">{t("weekly.kicker")}</p>
           <DialogTitle className="font-display text-3xl">{t("weekly.title")}</DialogTitle>
@@ -78,15 +78,15 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
         </DialogHeader>
         <div className="grid grid-cols-3 gap-2">
           {stats.map((s) => (
-            <div key={s.k} className="rounded-2xl bg-surface p-3 text-center">
+            <div key={s.k} className="rounded-lg bg-surface p-3 text-center">
               <p aria-hidden>{s.icon}</p>
-              <p className="font-display text-xl font-bold">{s.v}</p>
+              <p className="font-display text-xl font-semibold">{s.v}</p>
               <p className="text-[11px] text-muted-foreground">{t(s.k)}</p>
             </div>
           ))}
         </div>
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs uppercase tracking-widest text-accent">⭐ {t("weekly.best")}</p>
+        <div className="rounded-lg border border-border bg-surface p-4">
+          <p className="text-xs uppercase tracking-normal text-accent">⭐ {t("weekly.best")}</p>
           <p className="mt-1 font-semibold capitalize">
             {best && best.xp > 0
               ? t("weekly.bestText", { day: names[new Date(`${best.dia}T12:00:00Z`).getUTCDay()], xp: num(best.xp) })
@@ -94,13 +94,13 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
           </p>
         </div>
         {reward && (
-          <div className="rounded-2xl border border-primary/40 bg-surface p-4">
-            <p className="text-xs uppercase tracking-widest text-accent">🏆 {t("social.ranking.rewardTitle")}</p>
+          <div className="rounded-lg border border-primary/40 bg-surface p-4">
+            <p className="text-xs uppercase tracking-normal text-accent">🏆 {t("social.ranking.rewardTitle")}</p>
             <p className="mt-1 font-semibold">{t("social.ranking.reward", { place: reward.lugar, coins: reward.moedas })}</p>
           </div>
         )}
         {profile.ia_consentimento && (
-          <Link to="/coach" onClick={close} className="rounded-2xl border border-border bg-surface p-4 text-sm font-semibold hover:bg-surface-raised">
+          <Link to="/coach" onClick={close} className="rounded-lg border border-border bg-surface p-4 text-sm font-semibold hover:bg-surface-raised">
             🧭 {t("coach.reviewLink")}
           </Link>
         )}

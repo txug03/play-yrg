@@ -60,13 +60,13 @@ function AuthPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-hero p-5">
-      <div className="w-full max-w-md space-y-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
+    <main className="flex min-h-screen items-center justify-center p-5">
+      <div className="w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8">
         <Logo />
         {sent ? (
           <div className="space-y-3 text-center">
             <p className="text-5xl" aria-hidden>📬</p>
-            <h1 className="text-2xl font-bold">{t("auth.checkEmailTitle")}</h1>
+            <h1 className="text-2xl font-semibold">{t("auth.checkEmailTitle")}</h1>
             <p className="text-muted-foreground">{t("auth.checkEmailText", { email })}</p>
             <Button variant="outline" onClick={() => { setSent(false); setMode("signin"); }}>
               {t("auth.backToSignIn")}
@@ -75,7 +75,7 @@ function AuthPage() {
         ) : (
           <>
             <div>
-              <h1 className="text-3xl font-bold">{mode === "signin" ? t("auth.signInTitle") : t("auth.signUpTitle")}</h1>
+              <h1 className="text-[22px] sm:text-[32px] font-semibold">{mode === "signin" ? t("auth.signInTitle") : t("auth.signUpTitle")}</h1>
               <p className="mt-1 text-sm text-muted-foreground">{t("app.slogan")}</p>
             </div>
             <LanguageSelect value={i.language} onChange={applyLanguage} />

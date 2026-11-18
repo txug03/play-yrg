@@ -6,7 +6,7 @@ import type { SocialCard } from "@/hooks/use-social";
 
 export function UserAvatar({ avatar, className }: { avatar: string; className?: string }) {
   return (
-    <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-surface text-2xl", className)} aria-hidden>
+    <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-surface text-2xl", className)} aria-hidden>
       {avatar}
     </span>
   );
@@ -45,7 +45,7 @@ export function DayRing({ done, total, size = 96, label }: { done: number; total
           strokeDashoffset={c * (1 - ratio)}
         />
       </svg>
-      <span className="absolute inset-0 grid place-items-center text-center font-display text-lg font-bold leading-tight">
+      <span className="absolute inset-0 grid place-items-center text-center font-display text-lg font-semibold leading-tight">
         {total > 0 ? `${done}/${total}` : <span className="text-xs font-semibold text-muted-foreground">{t("social.partner.free")}</span>}
       </span>
     </div>

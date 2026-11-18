@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ThemeToggle } from "@/components/game/ThemeControls";
 import { useTranslation } from "react-i18next";
 import { BarChart3, Bell, ChevronRight, Lock, Settings, ShoppingBag, Skull, User } from "lucide-react";
 import { pageHead } from "@/lib/head";
@@ -22,10 +23,13 @@ function MorePage() {
   const { t } = useTranslation();
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-3xl font-bold">{t("nav.more")}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-[22px] font-semibold">{t("nav.more")}</h1>
+        <ThemeToggle />
+      </div>
       <nav className="space-y-2" aria-label={t("nav.more")}>
         {LINKS.map(({ to, icon: Icon, key }) => (
-          <Link key={to} to={to} className="flex h-16 items-center gap-4 rounded-2xl border border-border bg-card px-4 transition-colors hover:bg-surface-raised">
+          <Link key={to} to={to} className="flex h-16 items-center gap-4 rounded-lg border border-border bg-card px-4 transition-colors hover:bg-surface-raised">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface text-accent"><Icon className="size-5" /></span>
             <span className="flex-1 font-semibold">{t(key)}</span>
             <ChevronRight className="text-muted-foreground" />

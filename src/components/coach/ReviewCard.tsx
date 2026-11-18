@@ -31,13 +31,13 @@ export function CoachReviewCard({ compact = false }: { compact?: boolean }) {
   });
   if (!status?.consent) return null;
   return (
-    <section className={cn("rounded-3xl border border-border bg-card p-5", compact && "bg-surface")}>
+    <section className={cn("rounded-xl border border-border bg-card p-5", compact && "bg-surface")}>
       <h2 className="font-display text-lg font-semibold">🧭 {t("coach.reviewTitle")}</h2>
       {review ? (
         <dl className="mt-3 space-y-3 text-sm">
           {(["bem", "falhas", "ajuste"] as const).map((k) => (
             <div key={k}>
-              <dt className="text-xs uppercase tracking-widest text-accent">{t(`coach.review.${k}`)}</dt>
+              <dt className="text-xs uppercase tracking-normal text-accent">{t(`coach.review.${k}`)}</dt>
               <dd className="mt-1 whitespace-pre-wrap">{review[k]}</dd>
             </div>
           ))}

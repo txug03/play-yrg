@@ -30,7 +30,7 @@ export function Heatmap({ today, created }: { today: string; created: string }) 
   return (
     <section className="border-t border-border pt-6 space-y-4">
       <div className="flex justify-between items-center">
-        <h2 className="text-xl font-bold">{t("insights.activity")}</h2>
+        <h2 className="text-xl font-semibold">{t("insights.activity")}</h2>
         <span className="text-xs text-muted-foreground">{t("insights.lastYear")}</span>
       </div>
       <DataStatus pending={q.isPending} error={q.error} retry={() => q.refetch()} />
@@ -137,7 +137,7 @@ export function Heatmap({ today, created }: { today: string; created: string }) 
                         : 0,
                     })}
                   </p>
-                  <p className="text-gold">{t("insights.xpValue", { value: detail.xp })}</p>
+                  <p className="text-foreground">{t("insights.xpValue", { value: detail.xp })}</p>
                   <p className="text-sm text-muted-foreground">
                     {t(`insights.bands.${activityBand(detail)}`)}
                   </p>

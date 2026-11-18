@@ -28,8 +28,8 @@ export function BossCard() {
           className="size-16 object-cover rounded-md"
         />
         <div className="min-w-0 flex-1">
-          <p className="text-xs text-accent uppercase tracking-widest">{t("boss.title")}</p>
-          <p className="font-display font-bold text-sm">{t("boss.name")}</p>
+          <p className="text-xs text-accent uppercase tracking-normal">{t("boss.title")}</p>
+          <p className="font-display font-semibold text-sm">{t("boss.name")}</p>
           {run && (
             <p className="text-xs text-muted-foreground">
               {run.state === "defeated"
@@ -60,8 +60,8 @@ export function BossPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-accent uppercase text-xs tracking-widest">{t("boss.challenge")}</p>
-        <h1 className="text-3xl font-bold">{t("boss.title")}</h1>
+        <p className="text-accent uppercase text-xs tracking-normal">{t("boss.challenge")}</p>
+        <h1 className="text-[22px] sm:text-[32px] font-semibold">{t("boss.title")}</h1>
       </header>
       <DataStatus pending={q.isPending} error={q.error} retry={() => q.refetch()} />
       {run && (
@@ -74,10 +74,10 @@ export function BossPage() {
             className="w-full max-h-96 object-contain"
           />
           <div className="space-y-4">
-            <h2 className="text-3xl font-bold">{t("boss.name")}</h2>
+            <h2 className="text-3xl font-semibold">{t("boss.name")}</h2>
             <p className="text-muted-foreground">{t("boss.description")}</p>
             <p
-              className={`font-display text-xl ${run.state === "defeated" ? "text-gold" : "text-accent"}`}
+              className={`font-display text-xl ${run.state === "defeated" ? "text-foreground" : "text-accent"}`}
             >
               {t(`boss.states.${run.state}`)}
             </p>
@@ -92,7 +92,7 @@ export function BossPage() {
                 {t("boss.time", { count: daysUntil(today, addDays(run.week, 7)) })}
               </p>
             )}
-            <p className="text-gold font-bold">
+            <p className="text-foreground font-semibold">
               {t("boss.reward", { xp: run.xp, coins: run.coins })}
             </p>
             <Button variant="neon" asChild>
@@ -105,7 +105,7 @@ export function BossPage() {
         </section>
       )}
       <section className="border-t border-border pt-6 space-y-3">
-        <h2 className="text-xl font-bold">{t("boss.history")}</h2>
+        <h2 className="text-xl font-semibold">{t("boss.history")}</h2>
         {q.data?.slice(1).map((r) => (
           <History key={r.week} run={r} lang={i18n.language} />
         ))}
@@ -123,7 +123,7 @@ function History({ run, lang }: { run: BossRun; lang: string }) {
           new Date(`${run.week}T12:00:00Z`),
         )}
       </span>
-      <span className={run.state === "defeated" ? "text-gold" : "text-muted-foreground"}>
+      <span className={run.state === "defeated" ? "text-foreground" : "text-muted-foreground"}>
         {t(`boss.states.${run.state}`)} · {run.done}/{run.target}
       </span>
     </div>

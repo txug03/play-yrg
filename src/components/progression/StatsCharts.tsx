@@ -44,7 +44,7 @@ export function StatsCharts({ stats }: { stats: Stats }) {
       {categories.length > 0 && (
         <>
           <section className="min-w-0">
-            <h2 className="text-lg font-bold mb-4">{t("insights.byCategory")}</h2>
+            <h2 className="text-lg font-semibold mb-4">{t("insights.byCategory")}</h2>
             <ChartContainer config={config} className="h-64 w-full">
               <BarChart
                 data={categories}
@@ -65,7 +65,7 @@ export function StatsCharts({ stats }: { stats: Stats }) {
             </ChartContainer>
           </section>
           <section className="min-w-0">
-            <h2 className="text-lg font-bold mb-4">{t("insights.distribution")}</h2>
+            <h2 className="text-lg font-semibold mb-4">{t("insights.distribution")}</h2>
             <ChartContainer config={config} className="h-52 w-full">
               <PieChart accessibilityLayer>
                 <Pie
@@ -98,7 +98,7 @@ export function StatsCharts({ stats }: { stats: Stats }) {
       )}
       {(["done", "xp"] as const).map((k) => (
         <section key={k} className="min-w-0">
-          <h2 className="text-lg font-bold mb-4">
+          <h2 className="text-lg font-semibold mb-4">
             {t(k === "done" ? "insights.productivity" : "insights.xpTrend")}
           </h2>
           <ChartContainer config={config} className="h-60 w-full">

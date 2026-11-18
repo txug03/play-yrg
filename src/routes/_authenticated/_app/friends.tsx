@@ -28,11 +28,11 @@ function FriendsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">{t("nav.friends")}</h1>
+        <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("nav.friends")}</h1>
         <p className="text-muted-foreground">{t("social.subtitle")}</p>
       </header>
       <Tabs value={tab} onValueChange={(v) => navigate({ search: { tab: v as Tab }, replace: true })}>
-        <TabsList className="grid h-auto w-full grid-cols-4 rounded-2xl bg-surface p-1">
+        <TabsList className="grid h-auto w-full grid-cols-4 rounded-lg bg-surface p-1">
           {TABS.map((k) => (
             <TabsTrigger key={k} value={k} className="relative h-10 rounded-xl text-xs font-semibold sm:text-sm">
               {t(`social.tabs.${k}`)}

@@ -12,16 +12,16 @@ function Side({ card, label }: { card: SocialCard; label: string }) {
   const { t } = useTranslation();
   const { num } = useFormat();
   return (
-    <div className="flex flex-1 flex-col items-center gap-2 rounded-3xl bg-surface p-4 text-center">
-      <p className="text-xs uppercase tracking-widest text-muted-foreground">{label}</p>
+    <div className="flex flex-1 flex-col items-center gap-2 rounded-xl bg-surface p-4 text-center">
+      <p className="text-xs uppercase tracking-normal text-muted-foreground">{label}</p>
       <UserAvatar avatar={card.avatar} className="h-12 w-12 text-3xl" />
       <p className="w-full truncate font-semibold">@{card.username}</p>
       <DayRing done={card.hoje_feitas ?? 0} total={card.hoje_total ?? 0} label={t("social.partner.ring", { done: card.hoje_feitas ?? 0, total: card.hoje_total ?? 0 })} />
       {card.cumprido_hoje && <p className="text-xs font-semibold text-success">✓ {t("social.partner.metToday")}</p>}
       <dl className="grid w-full grid-cols-3 gap-1 text-xs">
-        <div><dt className="text-muted-foreground">{t("social.partner.streak")}</dt><dd className="font-display text-base font-bold">🔥{num(card.streak ?? 0)}</dd></div>
-        <div><dt className="text-muted-foreground">{t("social.partner.level")}</dt><dd className="font-display text-base font-bold">{num(card.nivel ?? 1)}</dd></div>
-        <div><dt className="text-muted-foreground">{t("social.partner.xp")}</dt><dd className="font-display text-base font-bold">{num(card.xp_semana ?? 0)}</dd></div>
+        <div><dt className="text-muted-foreground">{t("social.partner.streak")}</dt><dd className="font-display text-base font-semibold">🔥{num(card.streak ?? 0)}</dd></div>
+        <div><dt className="text-muted-foreground">{t("social.partner.level")}</dt><dd className="font-display text-base font-semibold">{num(card.nivel ?? 1)}</dd></div>
+        <div><dt className="text-muted-foreground">{t("social.partner.xp")}</dt><dd className="font-display text-base font-semibold">{num(card.xp_semana ?? 0)}</dd></div>
       </dl>
       <p className="text-[11px] text-muted-foreground">{t(titleKey(card.nivel ?? 1))}</p>
     </div>
@@ -36,7 +36,7 @@ export function PartnerTab() {
   const respond = useSocialAction<{ _id: string; _accept: boolean }>("respond_partner");
   const end = useSocialAction<{ _id: string }>("end_partnership");
   const err = (e: unknown) => toast.error(t(friendErrorKey((e as Error).message)));
-  if (isLoading || !data) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (isLoading || !data) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   const { me, partner, partnership } = data;
 
   const send = (tipo: "empurrao" | "high_five") =>
@@ -45,7 +45,7 @@ export function PartnerTab() {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       {data.incoming.map((r) => (
-        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-3xl border border-primary/40 bg-card p-4">
+        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-card p-4">
           <UserAvatar avatar={r.user.avatar} />
           <p className="flex-1">{t("social.partner.incoming", { name: r.user.username })}</p>
           <Button size="sm" variant="neon" onClick={() => respond.mutate({ _id: r.id, _accept: true }, { onError: err })}>{t("social.friends.accept")}</Button>
@@ -53,7 +53,7 @@ export function PartnerTab() {
         </div>
       ))}
       {data.outgoing.map((r) => (
-        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-3xl border border-border bg-card p-4">
+        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4">
           <UserAvatar avatar={r.user.avatar} />
           <p className="flex-1 text-sm text-muted-foreground">{t("social.partner.waiting", { name: r.user.username })}</p>
           <Button size="sm" variant="outline" onClick={() => end.mutate({ _id: r.id }, { onError: err })}>{t("social.friends.cancel")}</Button>
@@ -61,14 +61,14 @@ export function PartnerTab() {
       ))}
 
       {!partner || !partnership ? (
-        <div className="rounded-3xl border border-dashed border-border p-8 text-center">
+        <div className="rounded-xl border border-dashed border-border p-8 text-center">
           <p className="text-4xl" aria-hidden>🤝</p>
           <p className="mt-2 font-semibold">{t("social.partner.emptyTitle")}</p>
           <p className="text-sm text-muted-foreground">{t("social.partner.emptyBody")}</p>
         </div>
       ) : (
         <>
-          <section className="rounded-3xl border border-border bg-card bg-gradient-hero p-4 sm:p-6">
+          <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <div className="flex gap-3">
               <Side card={me} label={t("social.partner.you")} />
               <Side card={partner} label={t("social.partner.partner")} />
@@ -87,7 +87,7 @@ export function PartnerTab() {
             </p>
           </section>
 
-          <section className="rounded-3xl border border-border bg-card p-5">
+          <section className="rounded-xl border border-border bg-card p-5">
             <h2 className="font-display text-lg font-semibold">⚔️ {t("social.partner.duoTitle")}</h2>
             <p className="text-sm text-muted-foreground">{t("social.partner.duoRule", { days: DUO_TARGET_DAYS })}</p>
             <div className="mt-4 space-y-3">
@@ -95,7 +95,7 @@ export function PartnerTab() {
                 <div key={c.id}>
                   <div className="mb-1 flex justify-between text-sm">
                     <span>@{c.username}</span>
-                    <span className="font-display font-bold">{num(c.dias_semana ?? 0)}/{DUO_TARGET_DAYS}</span>
+                    <span className="font-display font-semibold">{num(c.dias_semana ?? 0)}/{DUO_TARGET_DAYS}</span>
                   </div>
                   <ProgressBar label={`@${c.username}`} value={Math.min((c.dias_semana ?? 0) / DUO_TARGET_DAYS, 1) * 100} />
                 </div>

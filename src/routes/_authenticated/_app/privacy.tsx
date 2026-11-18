@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/_app/privacy")({
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
       <h2 className="mb-4 font-display text-xl font-semibold">{title}</h2>
       {children}
     </section>
@@ -34,7 +34,7 @@ function PrivacyPage() {
   const { data: friends } = useFriends();
   const unblock = useSocialAction<{ _user: string }>("unblock_user");
   const [editing, setEditing] = useState(false);
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
 
   async function patch(p: { visibilidade_perfil?: string; mostrar_nos_rankings?: boolean }) {
     const { error } = await supabase.from("profiles").update(p).eq("id", uid);
@@ -60,14 +60,14 @@ function PrivacyPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-3xl font-bold sm:text-4xl">{t("social.privacy.title")}</h1>
+      <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("social.privacy.title")}</h1>
 
       <Section title={t("social.username.label")}>
         {editing ? (
           <UsernameForm initial={profile.username ?? ""} submitLabel={t("common.save")} onSaved={() => { setEditing(false); toast.success(t("social.username.saved")); }} />
         ) : (
           <div className="flex items-center gap-3">
-            <p className="flex-1 font-display text-2xl font-bold">@{profile.username}</p>
+            <p className="flex-1 font-display text-2xl font-semibold">@{profile.username}</p>
             <Button variant="outline" onClick={() => setEditing(true)}>{t("social.username.change")}</Button>
           </div>
         )}
@@ -77,7 +77,7 @@ function PrivacyPage() {
         <div role="radiogroup" aria-label={t("social.privacy.visibility")} className="grid gap-2 sm:grid-cols-2">
           {(["amigos", "privado"] as const).map((v) => (
             <button key={v} role="radio" aria-checked={profile.visibilidade_perfil === v} onClick={() => patch({ visibilidade_perfil: v })}
-              className={`rounded-2xl border p-4 text-left transition-colors ${profile.visibilidade_perfil === v ? "border-accent bg-accent/10" : "border-border bg-surface hover:bg-surface-raised"}`}>
+              className={`rounded-lg border p-4 text-left transition-colors ${profile.visibilidade_perfil === v ? "border-accent bg-accent/10" : "border-border bg-surface hover:bg-surface-raised"}`}>
               <p className="font-semibold">{t(`social.privacy.${v}`)}</p>
               <p className="text-xs text-muted-foreground">{t(`social.privacy.${v}Hint`)}</p>
             </button>
@@ -90,7 +90,7 @@ function PrivacyPage() {
           </div>
           <Switch checked={profile.mostrar_nos_rankings} aria-label={t("social.privacy.rankings")} onCheckedChange={(v) => patch({ mostrar_nos_rankings: v })} />
         </div>
-        <p className="mt-4 rounded-2xl bg-surface p-3 text-xs text-muted-foreground">🔒 {t("social.privacy.never")}</p>
+        <p className="mt-4 rounded-lg bg-surface p-3 text-xs text-muted-foreground">🔒 {t("social.privacy.never")}</p>
       </Section>
 
       <Section title={t("social.privacy.blocked")}>

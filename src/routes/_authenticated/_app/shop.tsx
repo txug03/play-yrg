@@ -65,12 +65,12 @@ function ShopPage() {
   const { tab } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data: profile } = useProfile();
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">{t("shop.title")}</h1>
+          <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("shop.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("shop.subtitle")}</p>
         </div>
         <CoinBadge amount={profile.moedas} className="text-xl" />
@@ -92,7 +92,7 @@ function ShopPage() {
 }
 
 function Preview({ item }: { item: ShopItem }) {
-  const base = "grid h-16 w-16 place-items-center rounded-2xl bg-surface-raised text-4xl";
+  const base = "grid h-16 w-16 place-items-center rounded-lg bg-surface-raised text-4xl";
   switch (item.categoria as ShopCategory) {
     case "avatar":
     case "efeito":
@@ -101,7 +101,7 @@ function Preview({ item }: { item: ShopItem }) {
       return <div className={cn(base, FRAME_CLASS[item.preview])} aria-hidden>🧙</div>;
     case "tema":
       return (
-        <div data-theme={item.preview} className={cn(base, "bg-gradient-xp shadow-glow")} aria-hidden>
+        <div data-theme={item.preview} className={cn(base, "bg-accent ")} aria-hidden>
           🎨
         </div>
       );
@@ -122,7 +122,7 @@ function ShopGrid({ profile }: { profile: Profile }) {
   const [confirm, setConfirm] = useState<ShopItem | null>(null);
   const eq = equippedOf(profile);
 
-  if (isLoading) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (isLoading) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   if (isError) return <p className="text-destructive">{t("errors.generic")}</p>;
 
   const isEquipped = (it: ShopItem) =>
@@ -163,7 +163,7 @@ function ShopGrid({ profile }: { profile: Profile }) {
                 const on = has && isEquipped(it);
                 const short = it.preco - profile.moedas;
                 return (
-                  <li key={it.id} className={cn("flex gap-3 rounded-2xl border bg-card p-3", on ? "border-accent" : "border-border")}>
+                  <li key={it.id} className={cn("flex gap-3 rounded-lg border bg-card p-3", on ? "border-accent" : "border-border")}>
                     <Preview item={it} />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <p className="font-semibold">{t(`shop.items.${it.id}.name`)}</p>
@@ -175,7 +175,7 @@ function ShopGrid({ profile }: { profile: Profile }) {
                           ) : has ? (
                             <span className="text-success">{t("shop.owned")}</span>
                           ) : (
-                            <span className="font-display text-gold">{num(it.preco)} 🪙</span>
+                            <span className="font-display text-foreground">{num(it.preco)} 🪙</span>
                           )}
                         </span>
                         {has ? (
@@ -201,7 +201,7 @@ function ShopGrid({ profile }: { profile: Profile }) {
         );
       })}
       <AlertDialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
-        <AlertDialogContent className="rounded-3xl">
+        <AlertDialogContent className="rounded-xl">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("shop.confirmTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -234,13 +234,13 @@ function LifeRewards({ profile }: { profile: Profile }) {
   const [form, setForm] = useState<Partial<LifeReward> | null>(null);
   const [toDelete, setToDelete] = useState<LifeReward | null>(null);
 
-  if (isLoading) return <div className="h-48 animate-pulse rounded-3xl bg-card" />;
+  if (isLoading) return <div className="h-48 animate-pulse rounded-xl bg-card" />;
   const upcoming = rewards.filter((r) => !r.desbloqueada_em);
   const unlocked = rewards.filter((r) => r.desbloqueada_em && !r.resgatada_em);
   const redeemed = rewards.filter((r) => r.resgatada_em);
 
   const card = (r: LifeReward) => (
-    <li key={r.id} className={cn("rounded-2xl border bg-card p-4", r.desbloqueada_em && !r.resgatada_em ? "border-gold" : "border-border")}>
+    <li key={r.id} className={cn("rounded-lg border bg-card p-4", r.desbloqueada_em && !r.resgatada_em ? "border-border" : "border-border")}>
       <div className="flex items-start gap-3">
         <span className="text-3xl" aria-hidden>{r.resgatada_em ? "✅" : r.desbloqueada_em ? "🎁" : "🔒"}</span>
         <div className="min-w-0 flex-1">
@@ -298,7 +298,7 @@ function LifeRewards({ profile }: { profile: Profile }) {
         </Button>
       </div>
       {rewards.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-border bg-surface p-10 text-center">
+        <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
           <p className="text-5xl" aria-hidden>🎁</p>
           <h3 className="mt-3 text-xl font-semibold">{t("lifeRewards.emptyTitle")}</h3>
           <p className="mt-1 text-muted-foreground">{t("lifeRewards.emptyText")}</p>
@@ -319,7 +319,7 @@ function LifeRewards({ profile }: { profile: Profile }) {
       )}
       {form && <RewardForm initial={form} onClose={() => setForm(null)} />}
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
-        <AlertDialogContent className="rounded-3xl">
+        <AlertDialogContent className="rounded-xl">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("lifeRewards.deleteConfirm")}</AlertDialogTitle>
             <AlertDialogDescription>{toDelete?.titulo}</AlertDialogDescription>
@@ -344,7 +344,7 @@ function RewardForm({ initial, onClose }: { initial: Partial<LifeReward>; onClos
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="rounded-3xl">
+      <DialogContent className="rounded-xl">
         <DialogHeader>
           <DialogTitle>{initial.id ? t("lifeRewards.edit") : t("lifeRewards.new")}</DialogTitle>
         </DialogHeader>

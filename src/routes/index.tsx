@@ -28,7 +28,7 @@ function Landing() {
   }, []);
 
   return (
-    <main className="relative flex min-h-screen flex-col bg-gradient-hero">
+    <main className="relative flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between p-5">
         <Logo />
         <Button asChild variant="ghost">
@@ -39,8 +39,8 @@ function Landing() {
         <p className="mb-4 rounded-full border border-border bg-surface px-4 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
           {t("app.vs")}
         </p>
-        <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-7xl">
-          <span className="text-gradient">{t("app.slogan")}</span>
+        <h1 className="font-display text-5xl font-semibold leading-[1.05] sm:text-7xl">
+          <span className="text-foreground">{t("app.slogan")}</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">{t("landing.subtitle")}</p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -50,7 +50,7 @@ function Landing() {
         </div>
         <ul className="mt-14 grid w-full gap-3 sm:grid-cols-3">
           {(["xp", "level", "streak"] as const).map((k) => (
-            <li key={k} className="rounded-2xl border border-border bg-card/70 p-5 text-left">
+            <li key={k} className="rounded-lg border border-border bg-card/70 p-5 text-left">
               <p className="text-2xl" aria-hidden>
                 {k === "xp" ? "⚡" : k === "level" ? "🛡️" : "🔥"}
               </p>

@@ -25,10 +25,10 @@ export function FeedTab() {
     if (mins < 1440) return fmt.format(-Math.round(mins / 60), "hour");
     return fmt.format(-Math.round(mins / 1440), "day");
   };
-  if (isLoading) return <div className="h-48 animate-pulse rounded-3xl bg-card" />;
+  if (isLoading) return <div className="h-48 animate-pulse rounded-xl bg-card" />;
   if (!events.length)
     return (
-      <div className="rounded-3xl border border-dashed border-border p-8 text-center">
+      <div className="rounded-xl border border-dashed border-border p-8 text-center">
         <p className="text-4xl" aria-hidden>📣</p>
         <p className="mt-2 font-semibold">{t("social.feed.emptyTitle")}</p>
         <p className="text-sm text-muted-foreground">{t("social.feed.emptyBody")}</p>
@@ -37,7 +37,7 @@ export function FeedTab() {
   return (
     <ul className="mx-auto max-w-2xl space-y-3">
       {events.map((e) => (
-        <li key={e.id} className="rounded-3xl border border-border bg-card p-4">
+        <li key={e.id} className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-start gap-3">
             <UserAvatar avatar={e.user.avatar} />
             <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export function FeedTab() {
                 disabled={react.isPending}
                 onClick={() => react.mutate({ event: e.id, emoji, current: e.mine })}
                 className={cn("flex h-10 items-center gap-1 rounded-full border px-3 text-sm transition-all active:scale-95",
-                  e.mine === emoji ? "border-accent bg-accent/15 shadow-glow" : "border-border bg-surface hover:bg-surface-raised")}
+                  e.mine === emoji ? "border-accent bg-accent/15 " : "border-border bg-surface hover:bg-surface-raised")}
               >
                 <span aria-hidden>{emoji}</span>
                 {!!e.reactions[emoji] && <span className="font-semibold">{num(e.reactions[emoji] ?? 0)}</span>}

@@ -51,7 +51,7 @@ export function CoinBadge({ amount, className }: { amount: number; className?: s
   const { num } = useFormat();
   return (
     <span
-      className={cn("inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 font-display font-bold text-gold", className)}
+      className={cn("inline-flex items-center gap-1 rounded-full bg-surface px-3 py-1 font-display font-semibold text-foreground", className)}
       aria-label={`${num(amount)} ${t("coins.label")}`}
     >
       {t("coins.short", { n: num(amount) })}
@@ -63,7 +63,7 @@ export function AvatarFrame({ profile, className }: { profile: Profile; classNam
   const frame = equippedOf(profile).moldura;
   const cls = frame ? FRAME_CLASS[frame.replace("frame_", "")] : undefined;
   return (
-    <div className={cn("grid shrink-0 place-items-center bg-surface-raised shadow-glow", cls, className)}>
+    <div className={cn("grid shrink-0 place-items-center bg-surface-raised ", cls, className)}>
       {profile.avatar}
     </div>
   );
@@ -124,7 +124,7 @@ export function DailyChest({ profile, due, done }: { profile: Profile; due: numb
   }
 
   return (
-    <section aria-labelledby="chest-title" className="rounded-2xl border border-border bg-card p-4">
+    <section aria-labelledby="chest-title" className="rounded-lg border border-border bg-card p-4">
       <div className="flex items-center gap-3">
         <span aria-hidden className={cn("text-4xl", cumprido && !chest && "animate-chest")}>
           {chest ? "🪙" : cumprido ? "🎁" : "🔒"}
@@ -132,7 +132,7 @@ export function DailyChest({ profile, due, done }: { profile: Profile; due: numb
         <div className="min-w-0 flex-1">
           <h2 id="chest-title" className="font-display font-semibold">{t("chest.title")}</h2>
           {chest ? (
-            <p className="text-sm text-gold" role="status">
+            <p className="text-sm text-foreground" role="status">
               {won !== null ? t("chest.won", { n: num(won) }) : t("chest.opened", { n: num(chest.moedas) })}
             </p>
           ) : due === 0 ? (
@@ -184,7 +184,7 @@ export function FreezeCard({ profile }: { profile: Profile }) {
   }
 
   return (
-    <section aria-labelledby="freeze-title" className={cn("rounded-2xl border bg-card p-4", canProtect ? "border-accent" : "border-border")}>
+    <section aria-labelledby="freeze-title" className={cn("rounded-lg border bg-card p-4", canProtect ? "border-accent" : "border-border")}>
       <div className="flex items-center gap-3">
         <Snowflake className="size-6 text-accent" aria-hidden />
         <div className="min-w-0 flex-1">
@@ -193,7 +193,7 @@ export function FreezeCard({ profile }: { profile: Profile }) {
             {profile.congelamentos < MAX_FREEZES ? t("freeze.refill", { date: refill }) : t("freeze.info")}
           </p>
         </div>
-        <span className="font-display text-lg font-bold text-accent">
+        <span className="font-display text-lg font-semibold text-accent">
           {t("freeze.available", { n: num(profile.congelamentos), max: num(MAX_FREEZES) })}
         </span>
       </div>
@@ -210,7 +210,7 @@ export function FreezeCard({ profile }: { profile: Profile }) {
         </div>
       )}
       <AlertDialog open={confirm} onOpenChange={setConfirm}>
-        <AlertDialogContent className="rounded-3xl">
+        <AlertDialogContent className="rounded-xl">
           <AlertDialogHeader>
             <AlertDialogTitle>{t("freeze.confirmTitle")}</AlertDialogTitle>
             <AlertDialogDescription>{t("freeze.confirmText", { n: num(profile.freeze_streak) })}</AlertDialogDescription>
@@ -257,8 +257,8 @@ export function ComebackCard({ profile }: { profile: Profile }) {
 
   if (!cb) {
     return (
-      <section className="rounded-2xl border border-accent/60 bg-card p-4 bg-gradient-hero">
-        <p className="text-xs uppercase tracking-widest text-accent">🌱 {t("comeback.title")}</p>
+      <section className="rounded-lg border border-accent/60 bg-card p-4">
+        <p className="text-xs uppercase tracking-normal text-accent">🌱 {t("comeback.title")}</p>
         <p className="mt-1 font-semibold">{t("comeback.intro")}</p>
         <p className="mt-1 text-xs text-muted-foreground">{t("comeback.reward", { xp: COMEBACK_REWARD.xp, coins: COMEBACK_REWARD.coins })}</p>
         <Button
@@ -275,10 +275,10 @@ export function ComebackCard({ profile }: { profile: Profile }) {
 
   const done = cb.missions.filter((m) => m.concluida_em).length;
   return (
-    <section aria-labelledby="comeback-title" className="rounded-2xl border border-accent/60 bg-card p-4">
+    <section aria-labelledby="comeback-title" className="rounded-lg border border-accent/60 bg-card p-4">
       <div className="flex items-center justify-between">
         <h2 id="comeback-title" className="font-display font-semibold">🌱 {t("comeback.title")}</h2>
-        <span className="font-display font-bold text-accent">{t("comeback.progress", { done: num(done), total: num(cb.missions.length) })}</span>
+        <span className="font-display font-semibold text-accent">{t("comeback.progress", { done: num(done), total: num(cb.missions.length) })}</span>
       </div>
       <ProgressBar value={(done / Math.max(cb.missions.length, 1)) * 100} label={t("comeback.title")} className="mt-2 h-2" />
       <ul className="mt-3 space-y-2">
@@ -330,18 +330,18 @@ export function CoinHistory() {
   const { t } = useTranslation();
   const { num, lang } = useFormat();
   const { data = [], isLoading } = useCoinHistory();
-  if (isLoading) return <div className="h-32 animate-pulse rounded-2xl bg-card" />;
-  if (data.length === 0) return <p className="rounded-2xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{t("coins.historyEmpty")}</p>;
+  if (isLoading) return <div className="h-32 animate-pulse rounded-lg bg-card" />;
+  if (data.length === 0) return <p className="rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{t("coins.historyEmpty")}</p>;
   const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   return (
-    <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+    <ul className="divide-y divide-border rounded-lg border border-border bg-card">
       {data.map((tx) => (
         <li key={tx.id} className="flex items-center justify-between gap-3 p-3 text-sm">
           <div className="min-w-0">
             <p className="font-semibold">{t(`coins.tx.${tx.tipo}`)}</p>
             <p className="text-xs text-muted-foreground">{fmt.format(new Date(tx.criado_em))}</p>
           </div>
-          <span className={cn("font-display font-bold", tx.quantidade > 0 ? "text-gold" : "text-muted-foreground")}>
+          <span className={cn("font-display font-semibold", tx.quantidade > 0 ? "text-foreground" : "text-muted-foreground")}>
             {tx.quantidade > 0 ? "+" : ""}
             {num(tx.quantidade)} 🪙
           </span>

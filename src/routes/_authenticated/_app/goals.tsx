@@ -62,10 +62,10 @@ function GoalsPage() {
   const navigate = useNavigate({ from: "/goals" });
   const { data: profile } = useProfile();
   const today = profile ? localToday(profile.fuso_horario) : undefined;
-  if (!profile || !today) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile || !today) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   return (
     <>
-      <h1 className="mb-5 text-3xl font-bold sm:text-4xl">{t("goals.title")}</h1>
+      <h1 className="mb-5 text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("goals.title")}</h1>
       <Tabs value={tab} onValueChange={(v) => navigate({ search: { tab: v as Search["tab"] } })}>
         <TabsList className="mb-5 grid h-12 w-full grid-cols-3 rounded-xl bg-surface sm:w-96">
           {(["week", "month", "goals"] as const).map((k) => (
@@ -87,7 +87,7 @@ function GoalsPage() {
 function PeriodNav({ label, onPrev, onNext, canNext }: { label: string; onPrev: () => void; onNext: () => void; canNext: boolean }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-border bg-card p-2">
+    <div className="flex items-center justify-between rounded-lg border border-border bg-card p-2">
       <Button size="icon" variant="ghost" onClick={onPrev} aria-label={t("goals.prev")}><ChevronLeft /></Button>
       <span className="font-display font-semibold capitalize">{label}</span>
       <Button size="icon" variant="ghost" onClick={onNext} disabled={!canNext} aria-label={t("goals.next")}><ChevronRight /></Button>
@@ -97,9 +97,9 @@ function PeriodNav({ label, onPrev, onNext, canNext }: { label: string; onPrev: 
 
 function Stat({ icon, value, label }: { icon: string; value: string; label: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
+    <div className="rounded-lg border border-border bg-card p-4">
       <p className="text-xl" aria-hidden>{icon}</p>
-      <p className="mt-1 font-display text-2xl font-bold">{value}</p>
+      <p className="mt-1 font-display text-2xl font-semibold">{value}</p>
       <p className="text-xs text-muted-foreground">{label}</p>
     </div>
   );
@@ -110,7 +110,7 @@ function PeriodTaskList({ title, items, empty }: { title: string; items: PeriodT
   const { num } = useFormat();
   const rec = useRecurrenceText();
   return (
-    <section className="space-y-3 rounded-2xl border border-border bg-card p-4">
+    <section className="space-y-3 rounded-lg border border-border bg-card p-4">
       <h2 className="font-display text-lg font-semibold">{title}</h2>
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground">{empty}</p>
@@ -120,7 +120,7 @@ function PeriodTaskList({ title, items, empty }: { title: string; items: PeriodT
             <li key={task.id} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2 text-sm">
                 <span className="truncate font-semibold">{status.reached && "✅ "}{task.titulo}</span>
-                <span className="font-display font-bold text-accent">{num(status.done)}/{num(status.total)}</span>
+                <span className="font-display font-semibold text-accent">{num(status.done)}/{num(status.total)}</span>
               </div>
               <ProgressBar value={status.total ? (status.done / status.total) * 100 : 0} label={task.titulo} className="h-2" />
               <p className="text-xs text-muted-foreground">
@@ -166,10 +166,10 @@ function WeekTab({ today }: { today: string }) {
     <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
       <div className="space-y-4">
         <PeriodNav label={`${f(ws)} – ${f(we)}`} onPrev={() => setWs(addDays(ws, -7))} onNext={() => setWs(addDays(ws, 7))} canNext={ws < weekStart(today)} />
-        <section className="flex flex-col items-center gap-5 rounded-3xl border border-border bg-card p-5 bg-gradient-hero sm:flex-row">
+        <section className="flex flex-col items-center gap-5 rounded-xl border border-border bg-card p-5 sm:flex-row">
           <ProgressRing value={dueSum ? (doneSum / dueSum) * 100 : 0} size={140} label={t("goals.week.ring")}>
             <div>
-              <p className="font-display text-3xl font-bold">{num(doneSum)}<span className="text-lg text-muted-foreground">/{num(dueSum)}</span></p>
+              <p className="font-display text-3xl font-semibold">{num(doneSum)}<span className="text-lg text-muted-foreground">/{num(dueSum)}</span></p>
               <p className="text-xs text-muted-foreground">{t("goals.week.ring")}</p>
             </div>
           </ProgressRing>
@@ -182,7 +182,7 @@ function WeekTab({ today }: { today: string }) {
                   <span className="text-[11px] capitalize text-muted-foreground">{names[dow]}</span>
                   <span title={t(`goals.status.${st}`)} aria-label={`${names[dow]}: ${t(`goals.status.${st}`)}`}
                     className={cn("grid h-9 w-9 place-items-center rounded-full border text-sm",
-                      st === "met" && "border-transparent bg-gradient-xp text-primary-foreground shadow-glow",
+                      st === "met" && "border-transparent bg-accent text-primary-foreground ",
                       st === "missed" && "border-destructive/60 text-destructive",
                       st === "free" && "border-dashed border-border text-muted-foreground",
                       st === "future" && "border-border/50 text-muted-foreground/50",
@@ -204,7 +204,7 @@ function WeekTab({ today }: { today: string }) {
       </div>
       <div className="space-y-4">
         <PeriodTaskList title={t("goals.week.weeklyTasks")} items={weekly} empty={t("goals.week.noWeekly")} />
-        <section className="rounded-2xl border border-border bg-card p-4">
+        <section className="rounded-lg border border-border bg-card p-4">
           <h2 className="font-display text-lg font-semibold">{t("goals.week.dailySummary")}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{t("goals.week.dailyLine", { done: num(dailyDone), due: num(dailyDue) })}</p>
           <ProgressBar value={dailyDue ? (dailyDone / dailyDue) * 100 : 0} label={t("goals.week.dailySummary")} className="mt-3 h-2" />
@@ -227,7 +227,7 @@ const HEAT: Record<string, string> = {
   low: "bg-primary/20",
   mid: "bg-primary/45",
   high: "bg-primary/75 text-primary-foreground",
-  perfect: "bg-gradient-xp text-primary-foreground shadow-glow",
+  perfect: "bg-accent text-primary-foreground ",
 };
 
 function MonthTab({ today }: { today: string }) {
@@ -256,7 +256,7 @@ function MonthTab({ today }: { today: string }) {
     <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
       <div className="space-y-4">
         <PeriodNav label={label} onPrev={() => setMs(addMonths(ms, -1))} onNext={() => setMs(addMonths(ms, 1))} canNext={ms < monthStart(today)} />
-        <section className="rounded-3xl border border-border bg-card p-4">
+        <section className="rounded-xl border border-border bg-card p-4">
           <div className="grid grid-cols-7 gap-1.5 text-center">
             {ORDER.map((d) => <span key={d} className="text-[11px] capitalize text-muted-foreground">{names[d]}</span>)}
             {Array.from({ length: lead }, (_, k) => <span key={`b${k}`} />)}
@@ -308,7 +308,7 @@ function GoalsTab({ today, selected, onSelect }: { today: string; selected?: str
           <Button size="sm" variant="neon" className="ml-auto" onClick={openNewGoal}>{t("goals.new")}</Button>
         </div>
         {list.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-border bg-surface p-8 text-center">
+          <div className="rounded-xl border border-dashed border-border bg-surface p-8 text-center">
             <p className="text-4xl" aria-hidden>🎯</p>
             <p className="mt-2 text-muted-foreground">{t(`goals.empty.${filter}`)}</p>
           </div>
@@ -326,7 +326,7 @@ function GoalsTab({ today, selected, onSelect }: { today: string; selected?: str
       <div className="hidden lg:block">
         <div className="sticky top-8">
           {current ? <GoalDetail goal={current} milestones={milestones} today={today} onBack={() => onSelect(undefined)} /> : (
-            <div className="grid h-64 place-items-center rounded-3xl border border-dashed border-border text-sm text-muted-foreground">{t("goals.selectHint")}</div>
+            <div className="grid h-64 place-items-center rounded-xl border border-dashed border-border text-sm text-muted-foreground">{t("goals.selectHint")}</div>
           )}
         </div>
       </div>
@@ -391,11 +391,11 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
   }
 
   return (
-    <article className="space-y-4 rounded-3xl border border-border bg-card p-5">
+    <article className="space-y-4 rounded-xl border border-border bg-card p-5">
       <div className="flex items-center gap-2">
         <Button size="icon" variant="ghost" onClick={onBack} aria-label={t("common.back")} className="lg:hidden"><ArrowLeft /></Button>
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-2xl font-bold">{goal.titulo}</h2>
+          <h2 className="font-display text-2xl font-semibold">{goal.titulo}</h2>
           <p className="text-xs text-muted-foreground">
             {cat && `${cat.emoji} ${cat.nome} · `}{t(`goals.sizes.${goal.tamanho}`)} · {num(goal.xp_total)} XP
           </p>
@@ -406,7 +406,7 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
       <div>
         <div className="mb-1 flex justify-between text-sm">
           <span>{t("goals.progress")}</span>
-          <span className="font-display font-bold text-accent">{num(Math.round(progress))}%</span>
+          <span className="font-display font-semibold text-accent">{num(Math.round(progress))}%</span>
         </div>
         <ProgressBar value={progress} label={t("goals.progress")} />
         <p className={cn("mt-2 text-xs", warn ? "font-semibold text-destructive" : "text-muted-foreground")}>
@@ -420,9 +420,9 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
       </div>
 
       {goal.modo_progresso === "numerico" && (
-        <div className="space-y-2 rounded-2xl bg-surface p-4">
+        <div className="space-y-2 rounded-lg bg-surface p-4">
           <p className="text-sm font-medium">{t("goals.detail.value")}</p>
-          <p className="font-display text-2xl font-bold">{num(Number(goal.valor_atual))} / {num(Number(goal.valor_alvo ?? 0))} <span className="text-base text-muted-foreground">{goal.unidade}</span></p>
+          <p className="font-display text-2xl font-semibold">{num(Number(goal.valor_atual))} / {num(Number(goal.valor_alvo ?? 0))} <span className="text-base text-muted-foreground">{goal.unidade}</span></p>
           {active && (
             <div className="flex gap-2">
               <Input type="number" step="any" min={0} value={val} onChange={(e) => setVal(e.target.value)} className="h-11 rounded-xl" aria-label={t("goals.detail.value")} />
@@ -441,7 +441,7 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
                 <button type="button" onClick={() => onToggle(m)} disabled={!active || toggle.isPending} aria-pressed={m.concluido}
                   aria-label={m.titulo}
                   className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-lg border-2 border-input transition-all hover:border-accent disabled:cursor-not-allowed",
-                    m.concluido && "animate-pop border-transparent bg-gradient-xp shadow-glow")}>
+                    m.concluido && "animate-pop border-transparent bg-accent ")}>
                   {m.concluido && <Check className="size-5 text-primary-foreground" strokeWidth={3} />}
                 </button>
                 <span className={cn("flex-1 text-sm font-medium", m.concluido && "text-muted-foreground line-through")}>{m.titulo}</span>

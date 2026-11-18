@@ -35,7 +35,7 @@ function ProfilePage() {
   const { data: partner } = usePartner();
   const level = profile ? levelProgress(profile.xp_total).level : 1;
   const title = useDisplayTitle(profile, level);
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
   const { current, needed } = levelProgress(profile.xp_total);
 
   const stats = [
@@ -52,13 +52,13 @@ function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-3xl font-bold sm:text-4xl">{t("nav.profile")}</h1>
-      <section className="rounded-3xl border border-border bg-card p-6 text-center bg-gradient-hero">
-        <AvatarFrame profile={profile} className="mx-auto h-24 w-24 rounded-3xl text-6xl animate-glow" />
-        <h2 className="mt-4 text-2xl font-bold">{profile.nome}</h2>
+      <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("nav.profile")}</h1>
+      <section className="rounded-xl border border-border bg-card p-6 text-center">
+        <AvatarFrame profile={profile} className="mx-auto h-24 w-24 rounded-xl text-6xl" />
+        <h2 className="mt-4 text-2xl font-semibold">{profile.nome}</h2>
         {profile.username && <p className="text-sm text-muted-foreground">@{profile.username}</p>}
         <p className="text-accent">{title}</p>
-        <p className="mt-4 font-display text-6xl font-bold text-gradient">
+        <p className="mt-4 font-display text-6xl font-semibold text-foreground">
           {t("level.short", { level: num(level) })}
         </p>
         <div className="mx-auto mt-4 max-w-sm text-left">
@@ -67,14 +67,14 @@ function ProfilePage() {
       </section>
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.k} className="rounded-2xl border border-border bg-card p-4">
+          <div key={s.k} className="rounded-lg border border-border bg-card p-4">
             <p className="text-2xl" aria-hidden>{s.icon}</p>
-            <p className="mt-1 truncate font-display text-2xl font-bold">{s.v}</p>
+            <p className="mt-1 truncate font-display text-2xl font-semibold">{s.v}</p>
             <p className="text-xs text-muted-foreground">{t(s.k)}</p>
           </div>
         ))}
       </section>
-      <Link to="/friends" className="block rounded-2xl border border-border bg-card p-4 text-center text-sm font-semibold hover:bg-surface-raised">
+      <Link to="/friends" className="block rounded-lg border border-border bg-card p-4 text-center text-sm font-semibold hover:bg-surface-raised">
         {t("social.profile.openFriends")}
       </Link>
       <section className="space-y-3">

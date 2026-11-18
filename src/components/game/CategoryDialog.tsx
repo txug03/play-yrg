@@ -37,7 +37,7 @@ export function CategoryDialog({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="rounded-3xl border-border bg-card sm:max-w-md">
+      <DialogContent className="rounded-xl border-border bg-card sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="font-display text-2xl">
             {category ? t("categories.edit") : t("categories.new")}

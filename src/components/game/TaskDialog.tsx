@@ -143,7 +143,7 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
     <TaskDialogContext.Provider value={{ openNew, openEdit, openNewGoal, openEditGoal }}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto rounded-3xl border-border bg-card sm:max-w-lg">
+        <DialogContent className="max-h-[92vh] overflow-y-auto rounded-xl border-border bg-card sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">
               {editing ? t("tasks.editTitle") : t("tasks.newTitle")}
@@ -169,7 +169,7 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
         </DialogContent>
       </Dialog>
       <Dialog open={goalOpen} onOpenChange={setGoalOpen}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto rounded-3xl border-border bg-card sm:max-w-lg">
+        <DialogContent className="max-h-[92vh] overflow-y-auto rounded-xl border-border bg-card sm:max-w-lg">
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">
               {editingGoal ? t("goals.form.editTitle") : t("goals.form.newTitle")}

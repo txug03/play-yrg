@@ -51,9 +51,9 @@ export function InviteBox() {
     await copy();
   }
   return (
-    <section className="rounded-3xl border border-border bg-card bg-gradient-hero p-5">
-      <p className="text-xs uppercase tracking-widest text-accent">{t("social.invite.yourUsername")}</p>
-      <p className="mt-1 font-display text-2xl font-bold">@{username}</p>
+    <section className="rounded-xl border border-border bg-card p-5">
+      <p className="text-xs uppercase tracking-normal text-accent">{t("social.invite.yourUsername")}</p>
+      <p className="mt-1 font-display text-2xl font-semibold">@{username}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="neon" onClick={share}><Share2 /> {t("social.invite.share")}</Button>
         <Button variant="outline" onClick={copy}><Copy /> {t("social.invite.copy")}</Button>
@@ -87,7 +87,7 @@ function SearchBox({ sentToday }: { sentToday: number }) {
         <ul className="space-y-2" aria-busy={isFetching}>
           {results.length === 0 && !isFetching && <li className="text-sm text-muted-foreground">{t("social.friends.noResults")}</li>}
           {results.map((u) => (
-            <li key={u.id} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+            <li key={u.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3">
               <UserAvatar avatar={u.avatar} />
               <span className="flex-1 truncate font-semibold">@{u.username}</span>
               {u.relation === "none" || u.relation === "incoming" ? (
@@ -135,18 +135,18 @@ function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void 
     : [];
   return (
     <Dialog open={!!id} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="rounded-3xl border-border bg-card sm:max-w-md">
+      <DialogContent className="rounded-xl border-border bg-card sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="sr-only">{t("social.friends.profile")}</DialogTitle>
           <DialogDescription className="sr-only">{t("social.friends.profileHint")}</DialogDescription>
         </DialogHeader>
         {isLoading || !p ? (
-          <div className="h-48 animate-pulse rounded-2xl bg-surface" />
+          <div className="h-48 animate-pulse rounded-lg bg-surface" />
         ) : (
           <div className="space-y-5 text-center">
-            <UserAvatar avatar={p.avatar} className="mx-auto h-20 w-20 rounded-3xl text-5xl" />
+            <UserAvatar avatar={p.avatar} className="mx-auto h-20 w-20 rounded-xl text-5xl" />
             <div>
-              <p className="font-display text-2xl font-bold">@{p.username}</p>
+              <p className="font-display text-2xl font-semibold">@{p.username}</p>
               {!p.privado && p.nivel != null && (
                 <p className="text-accent">{t("level.short", { level: num(p.nivel) })} · {t(titleKey(p.nivel))}</p>
               )}
@@ -155,9 +155,9 @@ function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void 
             {stats.length > 0 && (
               <div className="grid grid-cols-2 gap-2">
                 {stats.map((s) => (
-                  <div key={s.k} className="rounded-2xl bg-surface p-3">
+                  <div key={s.k} className="rounded-lg bg-surface p-3">
                     <p aria-hidden>{s.icon}</p>
-                    <p className="font-display text-xl font-bold">{s.v}</p>
+                    <p className="font-display text-xl font-semibold">{s.v}</p>
                     <p className="text-[11px] text-muted-foreground">{t(s.k)}</p>
                   </div>
                 ))}
@@ -165,7 +165,7 @@ function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void 
             )}
             {!!p.badges?.length && (
               <div>
-                <p className="mb-2 text-xs uppercase tracking-widest text-muted-foreground">{t("social.badges")}</p>
+                <p className="mb-2 text-xs uppercase tracking-normal text-muted-foreground">{t("social.badges")}</p>
                 <p className="flex flex-wrap justify-center gap-1 text-2xl">
                   {p.badges.map((b) => <span key={b.id} title={t(`achievements.items.${b.id}.name`)}>{b.icon}</span>)}
                 </p>
@@ -196,13 +196,13 @@ function FriendRow({ f, onOpen }: { f: SocialCard; onOpen: () => void }) {
   const { num } = useFormat();
   return (
     <li>
-      <button type="button" onClick={onOpen} className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card p-3 text-left transition-colors hover:bg-surface-raised">
+      <button type="button" onClick={onOpen} className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:bg-surface-raised">
         <UserAvatar avatar={f.avatar} />
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">@{f.username}</span>
           <LevelLine card={f} />
         </span>
-        {!f.privado && <span className="font-display font-bold">🔥 {num(f.streak ?? 0)}</span>}
+        {!f.privado && <span className="font-display font-semibold">🔥 {num(f.streak ?? 0)}</span>}
       </button>
     </li>
   );
@@ -225,7 +225,7 @@ export function FriendsTab() {
             <h2 className="font-display text-lg font-semibold">{t("social.friends.incoming")}</h2>
             <ul className="space-y-2">
               {data.incoming.map((r) => (
-                <li key={r.id} className="flex items-center gap-3 rounded-2xl border border-primary/40 bg-card p-3">
+                <li key={r.id} className="flex items-center gap-3 rounded-lg border border-primary/40 bg-card p-3">
                   <UserAvatar avatar={r.user.avatar} />
                   <span className="flex-1 truncate font-semibold">@{r.user.username}</span>
                   <Button size="sm" variant="neon" onClick={() => respond.mutate({ _id: r.id, _accept: true }, { onError: err })}>{t("social.friends.accept")}</Button>
@@ -240,7 +240,7 @@ export function FriendsTab() {
             <h2 className="font-display text-lg font-semibold">{t("social.friends.outgoing")}</h2>
             <ul className="space-y-2">
               {data.outgoing.map((r) => (
-                <li key={r.id} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+                <li key={r.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3">
                   <UserAvatar avatar={r.user.avatar} />
                   <span className="flex-1 truncate font-semibold">@{r.user.username}</span>
                   <Button size="sm" variant="outline" onClick={() => cancel.mutate({ _id: r.id }, { onError: err })}>{t("social.friends.cancel")}</Button>
@@ -253,11 +253,11 @@ export function FriendsTab() {
       <section className="space-y-2">
         <h2 className="font-display text-lg font-semibold">{t("social.friends.list", { count: data?.friends.length ?? 0 })}</h2>
         {isLoading ? (
-          <div className="h-32 animate-pulse rounded-2xl bg-card" />
+          <div className="h-32 animate-pulse rounded-lg bg-card" />
         ) : data?.friends.length ? (
           <ul className="space-y-2">{data.friends.map((f) => <FriendRow key={f.id} f={f} onOpen={() => setOpen(f.id)} />)}</ul>
         ) : (
-          <div className="rounded-3xl border border-dashed border-border p-8 text-center">
+          <div className="rounded-xl border border-dashed border-border p-8 text-center">
             <p className="text-4xl" aria-hidden>🛡️</p>
             <p className="mt-2 font-semibold">{t("social.friends.emptyTitle")}</p>
             <p className="text-sm text-muted-foreground">{t("social.friends.emptyBody")}</p>

@@ -15,8 +15,8 @@ export function Achievements() {
   return (
     <section className="space-y-5">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
-          <Trophy className="text-gold" />
+        <h2 className="text-2xl font-semibold flex items-center gap-2">
+          <Trophy className="text-foreground" />
           {t("achievements.title")}
         </h2>
         <span className="font-display text-accent">
@@ -50,14 +50,14 @@ export function Achievements() {
         if (!list.length) return null;
         return (
           <div key={category}>
-            <h3 className="mb-3 text-sm text-muted-foreground uppercase tracking-widest">
+            <h3 className="mb-3 text-sm text-muted-foreground uppercase tracking-normal">
               {t(`achievements.categories.${category}`)}
             </h3>
             <div className="grid gap-3 sm:grid-cols-2">
               {list.map((a) => (
                 <article
                   key={a.id}
-                  className={`rounded-lg border p-4 ${a.unlocked_at ? "border-gold/40 bg-card" : "border-border bg-surface"}`}
+                  className={`rounded-lg border p-4 ${a.unlocked_at ? "border-border bg-card" : "border-border bg-surface"}`}
                 >
                   <div className="flex items-start gap-3">
                     <span
@@ -67,7 +67,7 @@ export function Achievements() {
                       {a.icon}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-display font-bold">
+                      <h4 className="font-display font-semibold">
                         {t(`achievements.items.${a.id}.name`)}
                       </h4>
                       <p className="text-xs text-muted-foreground mt-1">
@@ -77,7 +77,7 @@ export function Achievements() {
                     {!a.unlocked_at && <Lock className="size-4 shrink-0 text-muted-foreground" />}
                   </div>
                   {a.unlocked_at ? (
-                    <p className="mt-3 text-xs text-gold">
+                    <p className="mt-3 text-xs text-foreground">
                       {t("achievements.date", {
                         date: new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(
                           new Date(a.unlocked_at),

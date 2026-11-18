@@ -21,6 +21,7 @@ import {
   type Category,
 } from "@/hooks/use-game";
 import { AvatarPicker } from "@/components/game/AvatarPicker";
+import { ThemeSelect } from "@/components/game/ThemeControls";
 import { LanguageSelect } from "@/components/game/LanguageSelect";
 import { CategoryDialog } from "@/components/game/CategoryDialog";
 import { useTaskDialog } from "@/components/game/TaskDialog";
@@ -43,9 +44,9 @@ export const Route = createFileRoute("/_authenticated/_app/settings")({
 
 function Section({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-5 sm:p-6">
+    <section className="rounded-lg border border-border bg-card p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="font-display text-xl font-semibold">{title}</h2>
+        <h2 className="font-display text-[17px] font-semibold">{title}</h2>
         {action}
       </div>
       {children}
@@ -110,11 +111,11 @@ function SettingsPage() {
     return [1, 2, 3, 4, 5, 6, 0].filter((x) => d.includes(x)).map((x) => days[x]).join(" · ");
   }
 
-  if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
+  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="text-3xl font-bold sm:text-4xl">{t("nav.settings")}</h1>
+      <h1 className="text-[22px] sm:text-[32px] font-semibold sm:text-4xl">{t("nav.settings")}</h1>
 
       <Section title={t("settings.hero")}>
         <div className="space-y-4">
@@ -133,12 +134,17 @@ function SettingsPage() {
         </div>
       </Section>
 
+      <Section title={t("settings.appearance")}>
+        <Label className="mb-2 block text-[13px] text-muted-foreground">{t("settings.theme")}</Label>
+        <ThemeSelect />
+      </Section>
+
       <Section title={t("settings.language")}>
         <LanguageSelect value={i.language} onChange={changeLang} />
       </Section>
 
-      <Link to="/notifications" className="flex items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:bg-surface-raised sm:p-6">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface text-accent"><Bell /></span>
+      <Link to="/notifications" className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-surface-raised sm:p-6">
+        <span className="grid h-11 w-11 place-items-center rounded-lg bg-surface text-accent"><Bell /></span>
         <span className="flex-1">
           <span className="block font-display text-xl font-semibold">{t("notif.title")}</span>
           <span className="block text-sm text-muted-foreground">{t("notif.settingsHint")}</span>
@@ -146,8 +152,8 @@ function SettingsPage() {
         <ChevronRight className="text-muted-foreground" />
       </Link>
 
-      <Link to="/privacy" className="flex items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:bg-surface-raised sm:p-6">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface text-accent"><Lock /></span>
+      <Link to="/privacy" className="flex items-center gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-surface-raised sm:p-6">
+        <span className="grid h-11 w-11 place-items-center rounded-lg bg-surface text-accent"><Lock /></span>
         <span className="flex-1">
           <span className="block font-display text-xl font-semibold">{t("social.privacy.title")}</span>
           <span className="block text-sm text-muted-foreground">{t("social.privacy.settingsHint")}</span>
@@ -161,7 +167,7 @@ function SettingsPage() {
           <Slider min={50} max={100} step={5} value={[minimo]} onValueChange={([v]) => setMinimo(v ?? 70)}
             onValueCommit={([v]) => run(update.mutateAsync({ minimo_streak: v ?? 70 }), t("settings.saved"))}
             aria-label={t("settings.streakMin")} className="flex-1" />
-          <span className="w-16 text-right font-display text-2xl font-bold text-accent">{minimo}%</span>
+          <span className="w-16 text-right font-display text-2xl font-semibold text-accent">{minimo}%</span>
         </div>
       </Section>
 
@@ -177,13 +183,13 @@ function SettingsPage() {
             if (group.length === 0) return null;
             return (
           <div key={tp}>
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-accent">{t(`settings.groups.${tp}`)}</h3>
+          <h3 className="text-[13px] text-tertiary">{t(`settings.groups.${tp}`)}</h3>
           <ul className="divide-y divide-border">
             {group.map((task) => {
               const cat = task.category_id ? catById.get(task.category_id) : undefined;
               return (
                 <li key={task.id} className="flex items-center gap-3 py-3">
-                  <span aria-hidden className="h-8 w-1 rounded-full" style={{ backgroundColor: cat?.cor ?? "currentColor" }} />
+                  <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: cat?.cor ?? "currentColor" }} />
                   <div className="min-w-0 flex-1">
                     <p className={task.ativa ? "truncate font-semibold" : "truncate font-semibold text-muted-foreground line-through"}>
                       {task.titulo}
@@ -215,10 +221,9 @@ function SettingsPage() {
       }>
         <ul className="grid gap-2 sm:grid-cols-2">
           {categories.map((c) => (
-            <li key={c.id} className="flex items-center gap-3 rounded-2xl bg-surface p-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl text-xl" style={{ backgroundColor: `${c.cor}33` }}>
-                {c.emoji}
-              </span>
+            <li key={c.id} className="flex items-center gap-3 rounded-lg bg-surface p-3">
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: c.cor }} />
+              <span className="text-xl">{c.emoji}</span>
               <span className="flex-1 truncate font-semibold">{c.nome}</span>
               <Button size="icon" variant="ghost" aria-label={t("categories.edit")}
                 onClick={() => setCatDialog((s) => ({ open: true, cat: c, key: s.key + 1 }))}>

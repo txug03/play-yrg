@@ -117,7 +117,7 @@ export function GoalForm({ initial, categories, tasks, pending, submitLabel, onS
         </div>
       </div>
 
-      <fieldset className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+      <fieldset className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <legend className="px-1 text-sm font-medium">{t("goals.form.mode")}</legend>
         <div className="grid grid-cols-2 gap-2">
           {(["marcos", "numerico"] as const).map((m) => (

@@ -29,7 +29,7 @@ export function SuggestionCards({ tasks, milestones }: { tasks: Suggested[]; mil
         {tasks.map((s, i) => {
           const cat = categories.find((c) => c.nome.toLowerCase() === s.categoria.toLowerCase());
           return (
-            <article key={i} className="flex flex-col rounded-2xl border border-border bg-surface p-4">
+            <article key={i} className="flex flex-col rounded-lg border border-border bg-surface p-4">
               <p className="text-xs text-accent">{cat ? `${cat.emoji} ${cat.nome}` : t(`taskForm.types.${s.tipo_periodo}`)}</p>
               <h3 className="mt-1 font-semibold">{s.titulo}</h3>
               {s.descricao && <p className="mt-1 text-sm text-muted-foreground">{s.descricao}</p>}
@@ -61,8 +61,8 @@ export function SuggestionCards({ tasks, milestones }: { tasks: Suggested[]; mil
         })}
       </div>
       {milestones.length > 0 && (
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs uppercase tracking-widest text-accent">{t("coach.milestones")}</p>
+        <div className="rounded-lg border border-border bg-surface p-4">
+          <p className="text-xs uppercase tracking-normal text-accent">{t("coach.milestones")}</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">{milestones.map((m, i) => <li key={i}>{m}</li>)}</ol>
           <p className="mt-2 text-xs text-muted-foreground">{t("coach.milestonesHint")}</p>
         </div>
