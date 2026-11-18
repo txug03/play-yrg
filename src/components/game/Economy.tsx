@@ -29,7 +29,8 @@ import {
   type Profile,
 } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
-import { COMEBACK_REWARD, FRAME_CLASS, MAX_FREEZES, localToday, nextMonthStart, titleKey } from "@/lib/game";
+import { AvatarFrame as CosmeticAvatar } from "@/components/cosmetics/AvatarFrame";
+import { COMEBACK_REWARD, MAX_FREEZES, localToday, nextMonthStart, titleKey } from "@/lib/game";
 import { fireConfetti, useCelebrate } from "./Celebrations";
 import { ProgressBar } from "./XpBar";
 import { cn } from "@/lib/utils";
@@ -39,6 +40,7 @@ export function economyError(t: (k: string) => string, e: unknown) {
   const msg = e instanceof Error ? e.message : String((e as { message?: string })?.message ?? "");
   if (msg.includes("insufficient coins")) return t("shop.errInsufficient");
   if (msg.includes("already owned")) return t("shop.errOwned");
+  if (msg.includes("level required")) return t("shop.errLevel");
   if (msg.includes("coins spent")) return t("errors.coinsSpent");
   if (msg.includes("no freezes")) return t("freeze.none");
   if (msg.includes("nothing to protect")) return t("freeze.error");
@@ -60,13 +62,7 @@ export function CoinBadge({ amount, className }: { amount: number; className?: s
 }
 
 export function AvatarFrame({ profile, className }: { profile: Profile; className?: string }) {
-  const frame = equippedOf(profile).moldura;
-  const cls = frame ? FRAME_CLASS[frame.replace("frame_", "")] : undefined;
-  return (
-    <div className={cn("grid shrink-0 place-items-center bg-surface-raised ", cls, className)}>
-      {profile.avatar}
-    </div>
-  );
+  return <CosmeticAvatar avatar={profile.avatar} frame={equippedOf(profile).moldura} className={className} />;
 }
 
 /** Translated title: equipped special title, otherwise the level title. */

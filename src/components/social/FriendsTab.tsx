@@ -16,9 +16,8 @@ import {
   useSocialAction,
   type SocialCard,
 } from "@/hooks/use-social";
-import { titleKey } from "@/lib/game";
 import { friendErrorKey } from "./errors";
-import { LevelLine, UserAvatar } from "./Bits";
+import { LevelLine, UserAvatar, useTitleFor } from "./Bits";
 
 function useErr() {
   const { t } = useTranslation();
@@ -88,7 +87,7 @@ function SearchBox({ sentToday }: { sentToday: number }) {
           {results.length === 0 && !isFetching && <li className="text-sm text-muted-foreground">{t("social.friends.noResults")}</li>}
           {results.map((u) => (
             <li key={u.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3">
-              <UserAvatar avatar={u.avatar} />
+              <UserAvatar avatar={u.avatar} frame={u.moldura} />
               <span className="flex-1 truncate font-semibold">@{u.username}</span>
               {u.relation === "none" || u.relation === "incoming" ? (
                 <Button
@@ -120,6 +119,7 @@ function SearchBox({ sentToday }: { sentToday: number }) {
 function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void }) {
   const { t } = useTranslation();
   const { num } = useFormat();
+  const titleFor = useTitleFor();
   const { data: p, isLoading } = useFriendProfile(id);
   const remove = useSocialAction<{ _user: string }>("remove_friend");
   const block = useSocialAction<{ _user: string }>("block_user");
@@ -144,11 +144,11 @@ function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void 
           <div className="h-48 animate-pulse rounded-lg bg-surface" />
         ) : (
           <div className="space-y-5 text-center">
-            <UserAvatar avatar={p.avatar} className="mx-auto h-20 w-20 rounded-xl text-5xl" />
+            <UserAvatar avatar={p.avatar} frame={p.moldura} className="mx-auto h-20 w-20 rounded-xl text-5xl" />
             <div>
               <p className="font-display text-2xl font-semibold">@{p.username}</p>
               {!p.privado && p.nivel != null && (
-                <p className="text-accent">{t("level.short", { level: num(p.nivel) })} · {t(titleKey(p.nivel))}</p>
+                <p className="text-accent">{t("level.short", { level: num(p.nivel) })} · {titleFor(p.nivel, p.titulo)}</p>
               )}
               {p.privado && <p className="text-sm text-muted-foreground">{t("social.privateProfile")}</p>}
             </div>
@@ -197,7 +197,7 @@ function FriendRow({ f, onOpen }: { f: SocialCard; onOpen: () => void }) {
   return (
     <li>
       <button type="button" onClick={onOpen} className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:bg-surface-raised">
-        <UserAvatar avatar={f.avatar} />
+        <UserAvatar avatar={f.avatar} frame={f.moldura} />
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">@{f.username}</span>
           <LevelLine card={f} />
@@ -226,7 +226,7 @@ export function FriendsTab() {
             <ul className="space-y-2">
               {data.incoming.map((r) => (
                 <li key={r.id} className="flex items-center gap-3 rounded-lg border border-primary/40 bg-card p-3">
-                  <UserAvatar avatar={r.user.avatar} />
+                  <UserAvatar avatar={r.user.avatar} frame={r.user.moldura} />
                   <span className="flex-1 truncate font-semibold">@{r.user.username}</span>
                   <Button size="sm" variant="neon" onClick={() => respond.mutate({ _id: r.id, _accept: true }, { onError: err })}>{t("social.friends.accept")}</Button>
                   <Button size="sm" variant="ghost" onClick={() => respond.mutate({ _id: r.id, _accept: false }, { onError: err })}>{t("social.friends.decline")}</Button>
@@ -241,7 +241,7 @@ export function FriendsTab() {
             <ul className="space-y-2">
               {data.outgoing.map((r) => (
                 <li key={r.id} className="flex items-center gap-3 rounded-lg border border-border bg-card p-3">
-                  <UserAvatar avatar={r.user.avatar} />
+                  <UserAvatar avatar={r.user.avatar} frame={r.user.moldura} />
                   <span className="flex-1 truncate font-semibold">@{r.user.username}</span>
                   <Button size="sm" variant="outline" onClick={() => cancel.mutate({ _id: r.id }, { onError: err })}>{t("social.friends.cancel")}</Button>
                 </li>

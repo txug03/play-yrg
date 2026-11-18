@@ -21,22 +21,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  equippedOf,
-  useBuyItem,
   useDeleteLifeReward,
-  useEquipItem,
   useLifeRewards,
-  useOwnedItems,
   useProfile,
   useRedeemLifeReward,
   useSaveLifeReward,
-  useShopItems,
   type LifeReward,
   type Profile,
-  type ShopItem,
 } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
-import { FRAME_CLASS, SHOP_CATEGORIES, type ShopCategory } from "@/lib/game";
+import { ShopCatalog } from "@/components/cosmetics/ShopCatalog";
 import { CoinBadge, economyError } from "@/components/game/Economy";
 import { fireConfetti } from "@/components/game/Celebrations";
 import { cn } from "@/lib/utils";
@@ -81,146 +75,12 @@ function ShopPage() {
           <TabsTrigger value="rewards">{t("shop.tabRewards")}</TabsTrigger>
         </TabsList>
         <TabsContent value="shop" className="mt-6">
-          <ShopGrid profile={profile} />
+          <ShopCatalog profile={profile} />
         </TabsContent>
         <TabsContent value="rewards" className="mt-6">
           <LifeRewards profile={profile} />
         </TabsContent>
       </Tabs>
-    </div>
-  );
-}
-
-function Preview({ item }: { item: ShopItem }) {
-  const base = "grid h-16 w-16 place-items-center rounded-lg bg-surface-raised text-4xl";
-  switch (item.categoria as ShopCategory) {
-    case "avatar":
-    case "efeito":
-      return <div className={base} aria-hidden>{item.preview}</div>;
-    case "moldura":
-      return <div className={cn(base, FRAME_CLASS[item.preview])} aria-hidden>🧙</div>;
-    case "tema":
-      return (
-        <div data-theme={item.preview} className={cn(base, "bg-accent ")} aria-hidden>
-          🎨
-        </div>
-      );
-    case "som":
-      return <div className={base} aria-hidden>{item.preview === "arcade" ? "👾" : "🔔"}</div>;
-    default:
-      return <div className={cn(base, "text-2xl")} aria-hidden>🏷️</div>;
-  }
-}
-
-function ShopGrid({ profile }: { profile: Profile }) {
-  const { t } = useTranslation();
-  const { num } = useFormat();
-  const { data: items = [], isLoading, isError } = useShopItems();
-  const { data: owned = new Set<string>() } = useOwnedItems();
-  const buy = useBuyItem();
-  const equip = useEquipItem();
-  const [confirm, setConfirm] = useState<ShopItem | null>(null);
-  const eq = equippedOf(profile);
-
-  if (isLoading) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
-  if (isError) return <p className="text-destructive">{t("errors.generic")}</p>;
-
-  const isEquipped = (it: ShopItem) =>
-    it.categoria === "avatar" ? profile.avatar === it.preview : (eq as Record<string, string>)[it.categoria] === it.id;
-
-  async function onBuy(it: ShopItem) {
-    try {
-      await buy.mutateAsync(it.id);
-      fireConfetti();
-      toast.success(t("shop.bought", { name: t(`shop.items.${it.id}.name`) }));
-    } catch (e) {
-      toast.error(economyError(t, e));
-    } finally {
-      setConfirm(null);
-    }
-  }
-
-  async function onEquip(it: ShopItem, on: boolean) {
-    try {
-      await equip.mutateAsync({ item: it.id, on });
-      toast.success(on ? t("shop.equippedToast") : t("shop.unequippedToast"));
-    } catch (e) {
-      toast.error(economyError(t, e));
-    }
-  }
-
-  return (
-    <div className="space-y-8">
-      {SHOP_CATEGORIES.map((cat) => {
-        const list = items.filter((i) => i.categoria === cat);
-        if (!list.length) return null;
-        return (
-          <section key={cat} aria-labelledby={`cat-${cat}`}>
-            <h2 id={`cat-${cat}`} className="mb-3 font-display text-lg font-semibold">{t(`shop.categories.${cat}`)}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((it) => {
-                const has = owned.has(it.id);
-                const on = has && isEquipped(it);
-                const short = it.preco - profile.moedas;
-                return (
-                  <li key={it.id} className={cn("flex gap-3 rounded-lg border bg-card p-3", on ? "border-accent" : "border-border")}>
-                    <Preview item={it} />
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <p className="font-semibold">{t(`shop.items.${it.id}.name`)}</p>
-                      <p className="text-xs text-muted-foreground">{t(`shop.items.${it.id}.desc`)}</p>
-                      <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                        <span className="text-xs font-semibold">
-                          {on ? (
-                            <span className="text-accent">{t("shop.equipped")}</span>
-                          ) : has ? (
-                            <span className="text-success">{t("shop.owned")}</span>
-                          ) : (
-                            <span className="font-display text-foreground">{num(it.preco)} 🪙</span>
-                          )}
-                        </span>
-                        {has ? (
-                          it.categoria === "avatar" && on ? null : (
-                            <Button size="sm" variant={on ? "outline" : "neon"} disabled={equip.isPending} onClick={() => onEquip(it, !on)}>
-                              {on ? t("shop.unequip") : it.categoria === "avatar" ? t("shop.use") : t("shop.equip")}
-                            </Button>
-                          )
-                        ) : short > 0 ? (
-                          <span className="text-xs text-muted-foreground">{t("shop.missing", { n: num(short) })}</span>
-                        ) : (
-                          <Button size="sm" variant="neon" onClick={() => setConfirm(it)}>
-                            {t("shop.buy")}
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        );
-      })}
-      <AlertDialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
-        <AlertDialogContent className="rounded-xl">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("shop.confirmTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {confirm &&
-                t("shop.confirmText", {
-                  name: t(`shop.items.${confirm.id}.name`),
-                  price: num(confirm.preco),
-                  after: num(profile.moedas - confirm.preco),
-                })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction disabled={buy.isPending} onClick={() => confirm && onBuy(confirm)}>
-              {t("shop.confirm")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   );
 }

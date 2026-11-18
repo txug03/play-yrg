@@ -50,6 +50,13 @@
       "when": 1795006835146,
       "tag": "0006_harden_table_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795010334413,
+      "tag": "0007_cosmetics_part1",
+      "breakpoints": true
     }
   ]
 }

@@ -509,16 +509,16 @@
         "desc": "For those who rule their routine."
       },
       "frame_neon": {
-        "name": "Neon frame",
-        "desc": "A purple glow around your avatar."
+        "name": "Pulsing Neon",
+        "desc": "Thin ring with a breathing glow."
       },
       "frame_gold": {
         "name": "Gold frame",
         "desc": "Gold for the consistent."
       },
       "frame_fire": {
-        "name": "Fire frame",
-        "desc": "Burns like your streak."
+        "name": "Fire",
+        "desc": "Living flames and rising embers."
       },
       "theme_emerald": {
         "name": "Emerald theme",
@@ -563,8 +563,443 @@
       "title_real_legend": {
         "name": "Real Legend",
         "desc": "The rarest title."
+      },
+      "avatar_fox": {
+        "name": "Fox",
+        "desc": "🦊 avatar"
+      },
+      "avatar_wolf": {
+        "name": "Wolf",
+        "desc": "🐺 avatar"
+      },
+      "avatar_lion": {
+        "name": "Lion",
+        "desc": "🦁 avatar"
+      },
+      "avatar_tiger": {
+        "name": "Tiger",
+        "desc": "🐯 avatar"
+      },
+      "avatar_bear": {
+        "name": "Bear",
+        "desc": "🐻 avatar"
+      },
+      "avatar_panda": {
+        "name": "Panda",
+        "desc": "🐼 avatar"
+      },
+      "avatar_owl": {
+        "name": "Owl",
+        "desc": "🦉 avatar"
+      },
+      "avatar_eagle": {
+        "name": "Eagle",
+        "desc": "🦅 avatar"
+      },
+      "avatar_dragon_green": {
+        "name": "Ancient Dragon",
+        "desc": "🐉 avatar"
+      },
+      "avatar_octopus": {
+        "name": "Octopus",
+        "desc": "🐙 avatar"
+      },
+      "avatar_shark": {
+        "name": "Shark",
+        "desc": "🦈 avatar"
+      },
+      "avatar_turtle": {
+        "name": "Turtle",
+        "desc": "🐢 avatar"
+      },
+      "avatar_butterfly": {
+        "name": "Butterfly",
+        "desc": "🦋 avatar"
+      },
+      "avatar_bee": {
+        "name": "Bee",
+        "desc": "🐝 avatar"
+      },
+      "avatar_mage": {
+        "name": "Mage",
+        "desc": "🧙 avatar"
+      },
+      "avatar_elf": {
+        "name": "Elf",
+        "desc": "🧝 avatar"
+      },
+      "avatar_ninja": {
+        "name": "Ninja",
+        "desc": "🥷 avatar"
+      },
+      "avatar_fairy": {
+        "name": "Fairy",
+        "desc": "🧚 avatar"
+      },
+      "avatar_merfolk": {
+        "name": "Merfolk",
+        "desc": "🧜 avatar"
+      },
+      "avatar_wand": {
+        "name": "Magic Wand",
+        "desc": "🪄 avatar"
+      },
+      "avatar_orb": {
+        "name": "Crystal Ball",
+        "desc": "🔮 avatar"
+      },
+      "avatar_shield": {
+        "name": "Shield",
+        "desc": "🛡️ avatar"
+      },
+      "avatar_rocket": {
+        "name": "Rocket",
+        "desc": "🚀 avatar"
+      },
+      "avatar_ufo": {
+        "name": "UFO",
+        "desc": "🛸 avatar"
+      },
+      "avatar_moon": {
+        "name": "Moon",
+        "desc": "🌙 avatar"
+      },
+      "avatar_comet": {
+        "name": "Comet",
+        "desc": "☄️ avatar"
+      },
+      "avatar_planet": {
+        "name": "Planet",
+        "desc": "🪐 avatar"
+      },
+      "avatar_galaxy": {
+        "name": "Galaxy",
+        "desc": "🌌 avatar"
+      },
+      "avatar_star": {
+        "name": "Star",
+        "desc": "⭐ avatar"
+      },
+      "avatar_shooting_star": {
+        "name": "Shooting Star",
+        "desc": "🌠 avatar"
+      },
+      "avatar_satellite": {
+        "name": "Satellite",
+        "desc": "🛰️ avatar"
+      },
+      "avatar_pine": {
+        "name": "Pine",
+        "desc": "🌲 avatar"
+      },
+      "avatar_cactus": {
+        "name": "Cactus",
+        "desc": "🌵 avatar"
+      },
+      "avatar_wave": {
+        "name": "Wave",
+        "desc": "🌊 avatar"
+      },
+      "avatar_volcano": {
+        "name": "Volcano",
+        "desc": "🌋 avatar"
+      },
+      "avatar_mushroom": {
+        "name": "Mushroom",
+        "desc": "🍄 avatar"
+      },
+      "avatar_blossom": {
+        "name": "Blossom",
+        "desc": "🌸 avatar"
+      },
+      "avatar_sunflower": {
+        "name": "Sunflower",
+        "desc": "🌻 avatar"
+      },
+      "avatar_clover": {
+        "name": "Clover",
+        "desc": "🍀 avatar"
+      },
+      "avatar_rainbow": {
+        "name": "Rainbow",
+        "desc": "🌈 avatar"
+      },
+      "avatar_mountain": {
+        "name": "Mountain",
+        "desc": "⛰️ avatar"
+      },
+      "avatar_bolt": {
+        "name": "Lightning",
+        "desc": "⚡ avatar"
+      },
+      "avatar_flame": {
+        "name": "Flame",
+        "desc": "🔥 avatar"
+      },
+      "avatar_gem": {
+        "name": "Diamond",
+        "desc": "💎 avatar"
+      },
+      "avatar_trophy": {
+        "name": "Trophy",
+        "desc": "🏆 avatar"
+      },
+      "avatar_medal": {
+        "name": "Gold Medal",
+        "desc": "🥇 avatar"
+      },
+      "avatar_target": {
+        "name": "Target",
+        "desc": "🎯 avatar"
+      },
+      "avatar_bike": {
+        "name": "Bike",
+        "desc": "🚲 avatar"
+      },
+      "avatar_soccer": {
+        "name": "Football",
+        "desc": "⚽ avatar"
+      },
+      "avatar_basketball": {
+        "name": "Basketball",
+        "desc": "🏀 avatar"
+      },
+      "avatar_guitar": {
+        "name": "Guitar",
+        "desc": "🎸 avatar"
+      },
+      "avatar_pizza": {
+        "name": "Pizza",
+        "desc": "🍕 avatar"
+      },
+      "avatar_burger": {
+        "name": "Burger",
+        "desc": "🍔 avatar"
+      },
+      "avatar_taco": {
+        "name": "Taco",
+        "desc": "🌮 avatar"
+      },
+      "avatar_donut": {
+        "name": "Donut",
+        "desc": "🍩 avatar"
+      },
+      "avatar_melon": {
+        "name": "Watermelon",
+        "desc": "🍉 avatar"
+      },
+      "avatar_avocado": {
+        "name": "Avocado",
+        "desc": "🥑 avatar"
+      },
+      "avatar_coffee": {
+        "name": "Coffee",
+        "desc": "☕ avatar"
+      },
+      "avatar_gamepad": {
+        "name": "Gamepad",
+        "desc": "🎮 avatar"
+      },
+      "avatar_headphones": {
+        "name": "Headphones",
+        "desc": "🎧 avatar"
+      },
+      "avatar_robot": {
+        "name": "Robot",
+        "desc": "🤖 avatar"
+      },
+      "frame_double": {
+        "name": "Double Ring",
+        "desc": "Two clean thin rings."
+      },
+      "frame_silver": {
+        "name": "Silver",
+        "desc": "Polished silver ring."
+      },
+      "frame_emerald": {
+        "name": "Emerald",
+        "desc": "Deep gemstone green."
+      },
+      "frame_sapphire": {
+        "name": "Sapphire",
+        "desc": "Rich sapphire blue."
+      },
+      "frame_ruby": {
+        "name": "Ruby",
+        "desc": "Ruby red."
+      },
+      "frame_obsidian": {
+        "name": "Obsidian",
+        "desc": "Dark glossy volcanic stone."
+      },
+      "frame_dotted": {
+        "name": "Dotted",
+        "desc": "A ring of rhythmic dots."
+      },
+      "frame_ocean": {
+        "name": "Ocean",
+        "desc": "Moving waves and rising bubbles."
+      },
+      "frame_ice": {
+        "name": "Ice",
+        "desc": "Twinkling crystals and cold air."
+      },
+      "frame_electric": {
+        "name": "Electric",
+        "desc": "Lightning jumping around."
+      },
+      "frame_forest": {
+        "name": "Forest",
+        "desc": "Swaying leaves and fireflies."
+      },
+      "frame_sakura": {
+        "name": "Sakura",
+        "desc": "Blossoming branches and falling petals."
+      },
+      "frame_aurora": {
+        "name": "Aurora",
+        "desc": "Rippling northern lights."
+      },
+      "frame_galaxy": {
+        "name": "Galaxy",
+        "desc": "Twinkling stars in a cosmic ring."
+      },
+      "frame_liquid_gold": {
+        "name": "Liquid Gold",
+        "desc": "Gold with travelling light."
+      },
+      "title_focus_master": {
+        "name": "Focus Master",
+        "desc": "Special title shown under your name."
+      },
+      "title_early_bird": {
+        "name": "Early Bird",
+        "desc": "Special title shown under your name."
+      },
+      "title_forged": {
+        "name": "Forged in Routine",
+        "desc": "Special title shown under your name."
+      },
+      "title_no_excuses": {
+        "name": "No Excuses",
+        "desc": "Special title shown under your name."
+      },
+      "title_streak_hunter": {
+        "name": "Streak Hunter",
+        "desc": "Special title shown under your name."
+      },
+      "title_habit_guardian": {
+        "name": "Habit Guardian",
+        "desc": "Special title shown under your name."
+      },
+      "title_local_legend": {
+        "name": "Local Legend",
+        "desc": "Special title shown under your name."
+      },
+      "title_routine_knight": {
+        "name": "Routine Knight",
+        "desc": "Special title shown under your name."
+      },
+      "title_discipline_monk": {
+        "name": "Discipline Monk",
+        "desc": "Special title shown under your name."
+      },
+      "title_unshakable": {
+        "name": "Unshakable",
+        "desc": "Special title shown under your name."
+      },
+      "title_check_king": {
+        "name": "Check King",
+        "desc": "Special title shown under your name."
+      },
+      "title_strategist": {
+        "name": "Strategist",
+        "desc": "Special title shown under your name."
+      },
+      "title_resilient": {
+        "name": "Resilient",
+        "desc": "Special title shown under your name."
+      },
+      "title_iron_heart": {
+        "name": "Iron Heart",
+        "desc": "Special title shown under your name."
+      },
+      "title_autopilot": {
+        "name": "Autopilot",
+        "desc": "Special title shown under your name."
+      },
+      "title_willpower": {
+        "name": "Willpower Worker",
+        "desc": "Special title shown under your name."
+      },
+      "title_day_architect": {
+        "name": "Day Architect",
+        "desc": "Special title shown under your name."
+      },
+      "title_chaos_tamer": {
+        "name": "Chaos Tamer",
+        "desc": "Special title shown under your name."
+      },
+      "title_always_up": {
+        "name": "Always Rising",
+        "desc": "Special title shown under your name."
+      },
+      "title_marathoner": {
+        "name": "Marathoner",
+        "desc": "Special title shown under your name."
+      },
+      "title_time_alchemist": {
+        "name": "Time Alchemist",
+        "desc": "Special title shown under your name."
+      },
+      "title_you_vs_you": {
+        "name": "Me vs Me",
+        "desc": "Special title shown under your name."
       }
-    }
+    },
+    "tabOthers": "Others",
+    "filterLabel": "Filter",
+    "filter": {
+      "all": "All",
+      "tobuy": "To buy",
+      "mine": "Mine"
+    },
+    "sortLabel": "Sort",
+    "sort": {
+      "default": "Collection",
+      "price": "Price",
+      "rarity": "Rarity"
+    },
+    "rarity": {
+      "comum": "Common",
+      "raro": "Rare",
+      "epico": "Epic",
+      "lendario": "Legendary"
+    },
+    "animated": "Animated",
+    "collections": {
+      "animals": "Animals",
+      "fantasy": "Fantasy",
+      "space": "Space",
+      "nature": "Nature",
+      "energy": "Energy & sport",
+      "fun": "Fun",
+      "other": "Others"
+    },
+    "levelRequired": "Level {{n}} required",
+    "previewBtn": "Preview",
+    "previewTitle": "How it would look on your profile",
+    "sizeLarge": "Profile",
+    "sizeSmall": "In lists and rankings",
+    "withFrame": "Current frame",
+    "noFrame": "No frame",
+    "close": "Close",
+    "confirmShort": "«{{name}}» costs {{price}} coins. You need {{n}} more.",
+    "equipNowTitle": "Equip now?",
+    "equipNowText": "Do you want to equip «{{name}}» now?",
+    "later": "Later",
+    "errLevel": "You don't have the required level yet.",
+    "empty": "Nothing to show here."
   },
   "lifeRewards": {
     "title": "Real-life rewards",

@@ -911,31 +911,46 @@ export type Database = {
       }
       shop_items: {
         Row: {
+          animada: boolean
           ativo: boolean
           categoria: string
+          config: Json
+          criado_em: string
           id: string
+          nivel_minimo: number | null
           ordem: number
           permanente: boolean
           preco: number
           preview: string
+          raridade: string
         }
         Insert: {
+          animada?: boolean
           ativo?: boolean
           categoria: string
+          config?: Json
+          criado_em?: string
           id: string
+          nivel_minimo?: number | null
           ordem?: number
           permanente?: boolean
           preco: number
           preview: string
+          raridade?: string
         }
         Update: {
+          animada?: boolean
           ativo?: boolean
           categoria?: string
+          config?: Json
+          criado_em?: string
           id?: string
+          nivel_minimo?: number | null
           ordem?: number
           permanente?: boolean
           preco?: number
           preview?: string
+          raridade?: string
         }
         Relationships: []
       }
@@ -1291,12 +1306,14 @@ export type Database = {
         Returns: number
       }
       complete_comeback_mission: { Args: { _id: string }; Returns: Json }
+      cosmetic_price: { Args: { _r: string }; Returns: number }
       duo_settle: { Args: { _uid: string }; Returns: undefined }
       end_partnership: { Args: { _id: string }; Returns: undefined }
       end_partnerships_between: {
         Args: { _a: string; _b: string }
         Returns: undefined
       }
+      equip_cosmetic: { Args: { _slug: string }; Returns: Json }
       equip_item: { Args: { _item: string; _on: boolean }; Returns: Json }
       friend_profile: { Args: { _user: string }; Returns: Json }
       friends_between: { Args: { _a: string; _b: string }; Returns: boolean }
@@ -1359,6 +1376,7 @@ export type Database = {
       phase4_stats: { Args: { _from: string; _to: string }; Returns: Json }
       phase4_sync: { Args: never; Returns: Json }
       phase4_unlock: { Args: { _uid: string }; Returns: undefined }
+      purchase_cosmetic: { Args: { _slug: string }; Returns: Json }
       redeem_life_reward: {
         Args: { _id: string; _redeemed?: boolean }
         Returns: undefined
@@ -1409,6 +1427,7 @@ export type Database = {
       toggle_milestone: { Args: { _id: string }; Returns: Json }
       toggle_task: { Args: { _task_id: string }; Returns: Json }
       unblock_user: { Args: { _user: string }; Returns: undefined }
+      unequip_cosmetic: { Args: { _tipo: string }; Returns: Json }
       use_streak_freeze: { Args: never; Returns: Json }
       user_by_username: { Args: { _u: string }; Returns: Json }
       username_available: { Args: { _u: string }; Returns: boolean }

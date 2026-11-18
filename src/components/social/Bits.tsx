@@ -2,23 +2,27 @@ import { useTranslation } from "react-i18next";
 import { titleKey } from "@/lib/game";
 import { useFormat } from "@/hooks/use-format";
 import { cn } from "@/lib/utils";
+import { AvatarFrame } from "@/components/cosmetics/AvatarFrame";
 import type { SocialCard } from "@/hooks/use-social";
 
-export function UserAvatar({ avatar, className }: { avatar: string; className?: string }) {
-  return (
-    <span className={cn("grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-surface text-2xl", className)} aria-hidden>
-      {avatar}
-    </span>
-  );
+export function UserAvatar({ avatar, frame, className }: { avatar: string; frame?: string | null | undefined; className?: string }) {
+  return <AvatarFrame avatar={avatar} frame={frame} className={className} />;
+}
+
+/** Equipped special title (shop) replaces the automatic level title. */
+export function useTitleFor() {
+  const { t } = useTranslation();
+  return (nivel: number, titulo?: string | null) => (titulo ? t(`shop.items.${titulo}.name`) : t(titleKey(nivel)));
 }
 
 export function LevelLine({ card }: { card: SocialCard }) {
   const { t } = useTranslation();
   const { num } = useFormat();
+  const titleFor = useTitleFor();
   if (card.privado || card.nivel == null) return <span className="text-xs text-muted-foreground">{t("social.privateProfile")}</span>;
   return (
     <span className="text-xs text-muted-foreground">
-      {t("level.short", { level: num(card.nivel) })} · {t(titleKey(card.nivel))}
+      {t("level.short", { level: num(card.nivel) })} · {titleFor(card.nivel, card.titulo)}
     </span>
   );
 }

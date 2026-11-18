@@ -98,7 +98,7 @@ function PrivacyPage() {
           <ul className="space-y-2">
             {friends.blocked.map((u) => (
               <li key={u.id} className="flex items-center gap-3">
-                <UserAvatar avatar={u.avatar} />
+                <UserAvatar avatar={u.avatar} frame={u.moldura} />
                 <span className="flex-1 font-semibold">@{u.username}</span>
                 <Button size="sm" variant="outline" onClick={() => unblock.mutate({ _user: u.id })}>{t("social.privacy.unblock")}</Button>
               </li>

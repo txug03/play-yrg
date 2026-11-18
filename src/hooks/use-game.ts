@@ -474,6 +474,31 @@ export function useEquipItem() {
   });
 }
 
+export function usePurchaseCosmetic() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async (slug: string) => {
+      const { error } = await supabase.rpc("purchase_cosmetic", { _slug: slug });
+      if (error) throw error;
+    },
+    onSettled: inv,
+  });
+}
+
+export function useEquipCosmetic() {
+  const inv = useEconomyInvalidate();
+  return useMutation({
+    mutationFn: async (v: { slug: string } | { tipo: string }) => {
+      const { error } =
+        "slug" in v
+          ? await supabase.rpc("equip_cosmetic", { _slug: v.slug })
+          : await supabase.rpc("unequip_cosmetic", { _tipo: v.tipo });
+      if (error) throw error;
+    },
+    onSettled: inv,
+  });
+}
+
 export function useLifeRewards() {
   return useQuery({
     queryKey: ["life_rewards"],

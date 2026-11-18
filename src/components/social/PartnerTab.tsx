@@ -4,17 +4,17 @@ import { Button } from "@/components/ui/button";
 import { useFormat } from "@/hooks/use-format";
 import { DUO_TARGET_DAYS, NUDGE_DAILY_LIMIT, usePartner, useSocialAction, type SocialCard } from "@/hooks/use-social";
 import { ProgressBar } from "@/components/game/XpBar";
-import { titleKey } from "@/lib/game";
 import { friendErrorKey } from "./errors";
-import { DayRing, UserAvatar } from "./Bits";
+import { DayRing, UserAvatar, useTitleFor } from "./Bits";
 
 function Side({ card, label }: { card: SocialCard; label: string }) {
   const { t } = useTranslation();
   const { num } = useFormat();
+  const titleFor = useTitleFor();
   return (
     <div className="flex flex-1 flex-col items-center gap-2 rounded-xl bg-surface p-4 text-center">
       <p className="text-xs uppercase tracking-normal text-muted-foreground">{label}</p>
-      <UserAvatar avatar={card.avatar} className="h-12 w-12 text-3xl" />
+      <UserAvatar avatar={card.avatar} frame={card.moldura} className="h-12 w-12 text-3xl" />
       <p className="w-full truncate font-semibold">@{card.username}</p>
       <DayRing done={card.hoje_feitas ?? 0} total={card.hoje_total ?? 0} label={t("social.partner.ring", { done: card.hoje_feitas ?? 0, total: card.hoje_total ?? 0 })} />
       {card.cumprido_hoje && <p className="text-xs font-semibold text-success">✓ {t("social.partner.metToday")}</p>}
@@ -23,7 +23,7 @@ function Side({ card, label }: { card: SocialCard; label: string }) {
         <div><dt className="text-muted-foreground">{t("social.partner.level")}</dt><dd className="font-display text-base font-semibold">{num(card.nivel ?? 1)}</dd></div>
         <div><dt className="text-muted-foreground">{t("social.partner.xp")}</dt><dd className="font-display text-base font-semibold">{num(card.xp_semana ?? 0)}</dd></div>
       </dl>
-      <p className="text-[11px] text-muted-foreground">{t(titleKey(card.nivel ?? 1))}</p>
+      <p className="text-[11px] text-muted-foreground">{titleFor(card.nivel ?? 1, card.titulo)}</p>
     </div>
   );
 }
@@ -46,7 +46,7 @@ export function PartnerTab() {
     <div className="mx-auto max-w-3xl space-y-5">
       {data.incoming.map((r) => (
         <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-card p-4">
-          <UserAvatar avatar={r.user.avatar} />
+          <UserAvatar avatar={r.user.avatar} frame={r.user.moldura} />
           <p className="flex-1">{t("social.partner.incoming", { name: r.user.username })}</p>
           <Button size="sm" variant="neon" onClick={() => respond.mutate({ _id: r.id, _accept: true }, { onError: err })}>{t("social.friends.accept")}</Button>
           <Button size="sm" variant="ghost" onClick={() => respond.mutate({ _id: r.id, _accept: false }, { onError: err })}>{t("social.friends.decline")}</Button>
@@ -54,7 +54,7 @@ export function PartnerTab() {
       ))}
       {data.outgoing.map((r) => (
         <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card p-4">
-          <UserAvatar avatar={r.user.avatar} />
+          <UserAvatar avatar={r.user.avatar} frame={r.user.moldura} />
           <p className="flex-1 text-sm text-muted-foreground">{t("social.partner.waiting", { name: r.user.username })}</p>
           <Button size="sm" variant="outline" onClick={() => end.mutate({ _id: r.id }, { onError: err })}>{t("social.friends.cancel")}</Button>
         </div>

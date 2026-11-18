@@ -240,3 +240,43 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Cosmetic avatar frames (transform/opacity only) ---------- */
+.yrg-frame svg * { transform-box: view-box; }
+.yrg-frame[data-paused] .yrg-a { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .yrg-frame .yrg-a { animation: none !important; }
+}
+@keyframes yrg-flicker {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  20% { transform: scale(0.9, 1.18) skewX(5deg); }
+  45% { transform: scale(1.06, 0.82) skewX(-4deg); }
+  70% { transform: scale(0.94, 1.1) skewX(3deg); }
+}
+@keyframes yrg-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), -14px); opacity: 0; }
+}
+@keyframes yrg-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+@keyframes yrg-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes yrg-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(2px, -3px); opacity: 0.9; }
+}
+@keyframes yrg-blink { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 50% { opacity: 0.55; } 53% { opacity: 1; } 80% { opacity: 0.8; } }
+@keyframes yrg-zap { 0%, 86% { opacity: 0; } 88% { opacity: 1; } 91% { opacity: 0.3; } 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes yrg-spin { to { transform: rotate(360deg); } }
+@keyframes yrg-fade { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes yrg-sway { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes yrg-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), 16px) rotate(200deg); opacity: 0; }
+}
+@keyframes yrg-sweep {
+  0% { transform: rotate(0deg); opacity: 0; }
+  8% { opacity: 1; }
+  45% { transform: rotate(360deg); opacity: 0; }
+  100% { transform: rotate(360deg); opacity: 0; }
+}

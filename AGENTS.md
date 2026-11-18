@@ -26,3 +26,4 @@
 - The AI coach runs in createServerFn (src/lib/coach.functions.ts) with the Lovable AI Gateway SDK; prompt context comes only from ai_context(), quota via ai_consume/ai_refund (service_role) with limits defined in ai_limits() and mirrored for display in src/lib/coach-limits.ts. Why: keys and data stay server-side; limits are one-place configurable.
 - Social push notifications reuse the 5-minute job: social_notifications_due() feeds the same claim/deliver path as reminders. Why: one quiet-hours and dedup path.
 
+- Cosmetics extend shop_items (id = slug; raridade/nivel_minimo/animada/config), bought via purchase_cosmetic and equipped via equip_cosmetic/unequip_cosmetic; every avatar renders through components/cosmetics/AvatarFrame (SVG frames, CSS transform/opacity animations paused off-screen). Why: one catalogue, server-owned prices, consistent frames everywhere.

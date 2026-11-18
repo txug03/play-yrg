@@ -39,7 +39,7 @@ export function FeedTab() {
       {events.map((e) => (
         <li key={e.id} className="rounded-xl border border-border bg-card p-4">
           <div className="flex items-start gap-3">
-            <UserAvatar avatar={e.user.avatar} />
+            <UserAvatar avatar={e.user.avatar} frame={e.user.moldura} />
             <div className="min-w-0 flex-1">
               <p>
                 <span className="font-semibold">{e.me ? t("social.feed.you") : `@${e.user.username}`}</span>{" "}

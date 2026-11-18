@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export type MiniUser = { id: string; username: string | null; avatar: string };
+export type MiniUser = { id: string; username: string | null; avatar: string; moldura?: string | null; titulo?: string | null };
 export type SocialCard = MiniUser & {
   nivel?: number;
   streak?: number;

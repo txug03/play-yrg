@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useFormat } from "@/hooks/use-format";
 import { useLeaderboard, type LeaderRow } from "@/hooks/use-social";
 import { cn } from "@/lib/utils";
-import { UserAvatar } from "./Bits";
+import { UserAvatar, useTitleFor } from "./Bits";
 
 type Metric = "xp" | "dias" | "streak";
 const METRICS: Metric[] = ["xp", "dias", "streak"];
@@ -12,6 +12,7 @@ const MEDALS = ["🥇", "🥈", "🥉"];
 
 export function RankingTab() {
   const { t } = useTranslation();
+  const titleFor = useTitleFor();
   const { num } = useFormat();
   const [metric, setMetric] = useState<Metric>("xp");
   const [offset, setOffset] = useState<0 | 1>(0);
@@ -64,8 +65,9 @@ export function RankingTab() {
                 <li key={r.id} className={cn("flex flex-col items-center rounded-t-3xl border border-border bg-card p-3 text-center animate-in slide-in-from-bottom-2 fade-in duration-200",
                   i === 1 ? "h-48  " : i === 0 ? "h-40" : "h-36", r.me && "border-accent")}>
                   <span className="text-2xl" aria-hidden>{MEDALS[r.pos - 1] ?? r.pos}</span>
-                  <UserAvatar avatar={r.avatar} className="mt-1 h-12 w-12 text-3xl" />
+                  <UserAvatar avatar={r.avatar} frame={r.moldura} className="mt-1 h-12 w-12 text-3xl" />
                   <span className="mt-1 w-full truncate text-xs font-semibold">@{r.username}</span>
+                  <span className="w-full truncate text-[10px] text-muted-foreground">{titleFor(r.nivel, r.titulo)}</span>
                   <span className="mt-auto font-display text-sm font-semibold">{unit(r)}</span>
                 </li>
               ) : <li key={i} />,
@@ -75,8 +77,11 @@ export function RankingTab() {
             {rows.map((r) => (
               <li key={r.id} className={cn("flex items-center gap-3 rounded-lg border bg-card p-3", r.me ? "border-accent " : "border-border")} aria-current={r.me ? "true" : undefined}>
                 <span className="w-7 text-center font-display font-semibold text-muted-foreground">{r.pos}</span>
-                <UserAvatar avatar={r.avatar} className="h-9 w-9 text-xl" />
-                <span className="flex-1 truncate font-semibold">@{r.username}{r.me && <span className="ml-2 text-xs text-accent">{t("social.ranking.you")}</span>}</span>
+                <UserAvatar avatar={r.avatar} frame={r.moldura} className="h-9 w-9 text-xl" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold">@{r.username}{r.me && <span className="ml-2 text-xs text-accent">{t("social.ranking.you")}</span>}</span>
+                  <span className="block truncate text-[11px] text-muted-foreground">{titleFor(r.nivel, r.titulo)}</span>
+                </span>
                 <span className="font-display font-semibold">{unit(r)}</span>
               </li>
             ))}
