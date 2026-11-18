@@ -203,7 +203,13 @@
       "dia_do_mes": "Fixed days of the month"
     },
     "goal": "Linked goal (optional)",
-    "noGoal": "None"
+    "noGoal": "None",
+    "newCategory": "+ New category",
+    "categoryName": "Category name",
+    "createCategory": "Create category",
+    "creatingCategory": "Creating…",
+    "duplicateCategory": "You already have a category with this name.",
+    "categoryError": "Couldn't create the category. Please try again."
   },
   "difficulty": {
     "facil": "Easy",

@@ -13,19 +13,19 @@ import {
 } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import type { Stats } from "@/hooks/use-progression";
-const colors = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-];
+import { useCategories } from "@/hooks/use-game";
+import { CHART_PALETTE, categoryColorMap } from "@/lib/chart-colors";
+import { useIsDarkTheme } from "@/hooks/use-is-dark";
 export function StatsCharts({ stats }: { stats: Stats }) {
   const { t, i18n } = useTranslation();
+  const dark = useIsDarkTheme();
+  const { data: userCats = [] } = useCategories();
+  const colorMap = categoryColorMap(userCats, dark);
+  const fallback = CHART_PALETTE[dark ? "dark" : "light"];
   const categories = stats.categories.map((c, i) => ({
     ...c,
     name: c.name || t("taskForm.noCategory"),
-    fill: colors[i % colors.length],
+    fill: (c.name && colorMap.get(c.name)) || (c.name ? fallback[i % fallback.length]! : fallback[7]!),
   }));
   const days = stats.days.map((d) => ({
     ...d,
@@ -63,6 +63,14 @@ export function StatsCharts({ stats }: { stats: Stats }) {
                 </Bar>
               </BarChart>
             </ChartContainer>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              {categories.map((c) => (
+                <li key={c.name} className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c.fill }} aria-hidden />
+                  {c.name}
+                </li>
+              ))}
+            </ul>
           </section>
           <section className="min-w-0">
             <h2 className="text-lg font-semibold mb-4">{t("insights.distribution")}</h2>
@@ -86,7 +94,10 @@ export function StatsCharts({ stats }: { stats: Stats }) {
             <ul className="space-y-1 text-xs">
               {categories.map((c) => (
                 <li key={c.name} className="flex justify-between gap-2">
-                  <span>{c.name}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: c.fill }} aria-hidden />
+                    {c.name}
+                  </span>
                   <span>
                     {Math.round((c.done / Math.max(1, stats.done)) * 100)}% · {c.done}
                   </span>

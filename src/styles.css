@@ -106,6 +106,14 @@
   --chart-3: color-mix(in oklab, var(--accent) 45%, transparent);
   --chart-4: var(--muted-foreground);
   --chart-5: var(--tertiary);
+  --chart-cat-1: #6B5BD6;
+  --chart-cat-2: #2F8F7F;
+  --chart-cat-3: #C4801F;
+  --chart-cat-4: #C24A6B;
+  --chart-cat-5: #3478C6;
+  --chart-cat-6: #6E9B3A;
+  --chart-cat-7: #A25CC4;
+  --chart-cat-8: #6B7688;
   --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -143,6 +151,14 @@
   --input: oklch(1 0 0 / 0.12);
   --overlay: oklch(0 0 0 / 0.6);
   --shadow-glow: none;
+  --chart-cat-1: #8B7CF6;
+  --chart-cat-2: #4FB3A3;
+  --chart-cat-3: #E0A458;
+  --chart-cat-4: #D9718A;
+  --chart-cat-5: #5E9BE0;
+  --chart-cat-6: #9BC16B;
+  --chart-cat-7: #C48BE0;
+  --chart-cat-8: #8E9AAF;
 }
 
 @keyframes float-up {

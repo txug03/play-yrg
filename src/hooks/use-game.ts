@@ -193,10 +193,14 @@ export function useSaveCategory() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ id, ...v }: { id?: string | undefined; nome: string; emoji: string; cor: string }) => {
-      const { error } = id
-        ? await supabase.from("categories").update(v).eq("id", id)
-        : await supabase.from("categories").insert(v as never);
+      if (id) {
+        const { error } = await supabase.from("categories").update(v).eq("id", id);
+        if (error) throw error;
+        return id;
+      }
+      const { data, error } = await supabase.from("categories").insert(v as never).select("id").single();
       if (error) throw error;
+      return (data as { id: string }).id;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["categories"] }),
   });

@@ -9,6 +9,7 @@ import type { Category, Goal, TaskInput } from "@/hooks/use-game";
 import { useRecurrenceText } from "@/hooks/use-recurrence";
 import { DIFFICULTIES, DIFFICULTY_XP, PERIOD_TYPES, weekdayNames } from "@/lib/game";
 import { cn } from "@/lib/utils";
+import { QuickCategoryForm } from "@/components/game/QuickCategoryForm";
 
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const WEEKDAYS = [1, 2, 3, 4, 5];
@@ -52,6 +53,7 @@ function Stepper({ value, min, max, onChange, label }: { value: number; min: num
 }
 
 export function TaskForm({ initial, categories, goals = [], submitLabel, pending, onSubmit, extraActions }: Props) {
+  const [newCat, setNewCat] = useState(false);
   const { t, i18n } = useTranslation();
   const [v, setV] = useState<TaskInput>(initial);
   const [restrict, setRestrict] = useState(initial.tipo_periodo === "semanal" && initial.dias_da_semana.length < 7);
@@ -217,7 +219,16 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
               {c.emoji} {c.nome}
             </Button>
           ))}
+          {!newCat && (
+            <Button type="button" size="sm" variant="chip" onClick={() => setNewCat(true)}>
+              {t("taskForm.newCategory")}
+            </Button>
+          )}
         </div>
+        {newCat && (
+          <QuickCategoryForm categories={categories} onCancel={() => setNewCat(false)}
+            onCreated={(id) => { set("category_id", id); setNewCat(false); }} />
+        )}
       </fieldset>
 
       <fieldset className="space-y-2">

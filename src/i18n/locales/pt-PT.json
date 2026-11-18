@@ -203,7 +203,13 @@
       "dia_do_mes": "Dias fixos do mês"
     },
     "goal": "Objetivo ligado (opcional)",
-    "noGoal": "Nenhum"
+    "noGoal": "Nenhum",
+    "newCategory": "+ Nova categoria",
+    "categoryName": "Nome da categoria",
+    "createCategory": "Criar categoria",
+    "creatingCategory": "A criar…",
+    "duplicateCategory": "Já tens uma categoria com este nome.",
+    "categoryError": "Não foi possível criar a categoria. Tenta novamente."
   },
   "difficulty": {
     "facil": "Fácil",
