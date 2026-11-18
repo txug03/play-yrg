@@ -1,9 +1,10 @@
-# Phase 5 — anti-forgetting
-- [x] Notification tables/functions (SQL ready in database/pending).
-- [x] Manifest, icons, shortcuts, offline page, guarded service worker, update prompt, install invite (Android/desktop/iOS).
-- [x] Push subscription on the client; settings; devices; Today nudge.
-- [x] Push sending (WebCrypto, verified locally), scheduled job route, test notification.
-- [x] Notifications screen, app badge, onboarding reminder step, pt-PT/en copy, rule tests.
-- [ ] Apply the migration and create the 5-minute schedule. Blocker: Lovable Cloud is paused.
+# Phase 6 — social and AI
+- [x] Tables, RLS and aggregate functions (friends, feed, partners, duo, ranking rewards, coach).
+- [x] Username gate and privacy settings.
+- [x] Friends, invites, ranking, activity feed, partner and duo challenge.
+- [x] Weekly ranking rewards in the weekly summary.
+- [x] AI coach (consent, chat, task suggestions, weekly review, comeback plan, limits).
+- [x] Social push notifications and settings toggles.
+- [x] Phase 5 migration applied and 5-minute notification schedule created.
 - [ ] Save VAPID secrets. Blocker: user must provide them.
-- [ ] End-to-end push test on the published app. Blocker: the two items above.
+- [ ] End-to-end push test on the published app. Blocker: VAPID secrets.

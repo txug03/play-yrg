@@ -43,6 +43,13 @@
       "when": 1795006088320,
       "tag": "0005_phase6_social_ai",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795006835146,
+      "tag": "0006_harden_table_privileges",
+      "breakpoints": true
     }
   ]
 }
