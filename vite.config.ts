@@ -5,11 +5,42 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+  },
+  vite: {
+    plugins: [
+      VitePWA({
+        registerType: "prompt",
+        injectRegister: null,
+        devOptions: { enabled: false },
+        filename: "sw.js",
+        manifest: false,
+        workbox: {
+          globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
+          navigateFallback: null,
+          cleanupOutdatedCaches: true,
+          importScripts: ["/push-sw.js"],
+          additionalManifestEntries: [{ url: "/offline.html", revision: "1" }],
+          runtimeCaching: [
+            {
+              urlPattern: ({ request, url }) =>
+                request.mode === "navigate" && !url.pathname.startsWith("/~oauth") && !url.pathname.startsWith("/api/"),
+              handler: "NetworkFirst",
+              options: {
+                cacheName: "yrg-pages",
+                networkTimeoutSeconds: 5,
+                precacheFallback: { fallbackURL: "/offline.html" },
+              },
+            },
+          ],
+        },
+      }),
+    ],
   },
 });

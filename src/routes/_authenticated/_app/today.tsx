@@ -30,6 +30,8 @@ import { TaskItem } from "@/components/game/TaskItem";
 import { ProgressBar } from "@/components/game/XpBar";
 import { useTaskDialog } from "@/components/game/TaskDialog";
 import { BossCard } from "@/components/progression/Boss";
+import { TodayInstallInvite } from "@/components/pwa/Install";
+import { NotificationsNudge } from "@/components/pwa/Notifications";
 
 export const Route = createFileRoute("/_authenticated/_app/today")({
   head: () => ({
@@ -107,6 +109,8 @@ function TodayPage() {
         </aside>
 
         <section className="space-y-4 lg:order-1" aria-labelledby="missions-title">
+          <NotificationsNudge />
+          <TodayInstallInvite />
           <div className="rounded-2xl border border-border bg-card p-4">
             <div className="mb-2 flex items-center justify-between">
               <h2 id="missions-title" className="font-display text-lg font-semibold">{t("today.missions")}</h2>

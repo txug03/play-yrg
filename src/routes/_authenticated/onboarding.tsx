@@ -17,6 +17,9 @@ import { AvatarPicker } from "@/components/game/AvatarPicker";
 import { TaskForm, emptyTask } from "@/components/game/TaskForm";
 import { ProgressBar } from "@/components/game/XpBar";
 import { cn } from "@/lib/utils";
+import { BellRing } from "lucide-react";
+import { usePush } from "@/hooks/use-push";
+import { PushStateInfo, pushResultToast } from "@/components/pwa/Notifications";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   head: () => ({
@@ -33,6 +36,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
 });
 
 const TARGET = 3;
+const STEPS = 5;
 
 function Onboarding() {
   const { t, i18n: i } = useTranslation();
@@ -49,6 +53,7 @@ function Onboarding() {
   const [areas, setAreas] = useState<DefaultCategoryKey[]>([]);
   const [draft, setDraft] = useState<{ v: TaskInput; key: number }>({ v: emptyTask(), key: 0 });
   const [busy, setBusy] = useState(false);
+  const push = usePush();
 
   useEffect(() => {
     if (profile?.onboarded) navigate({ to: "/today", replace: true });
@@ -109,6 +114,18 @@ function Onboarding() {
     }));
   }
 
+  async function enableReminders() {
+    setBusy(true);
+    try {
+      const r = await push.enable();
+      pushResultToast(t, r);
+      if (r === "ios-install") { setBusy(false); return; }
+    } catch {
+      toast.error(t("errors.generic"));
+    }
+    await finish();
+  }
+
   async function finish() {
     setBusy(true);
     try {
@@ -127,9 +144,9 @@ function Onboarding() {
       <div className="mx-auto w-full max-w-xl">
         <div className="mb-6 flex items-center justify-between">
           <Logo />
-          <span className="text-sm text-muted-foreground">{t("onboarding.step", { n: step + 1, total: 4 })}</span>
+          <span className="text-sm text-muted-foreground">{t("onboarding.step", { n: step + 1, total: STEPS })}</span>
         </div>
-        <ProgressBar value={((step + 1) / 4) * 100} label={t("onboarding.progress")} className="mb-8 h-2" />
+        <ProgressBar value={((step + 1) / STEPS) * 100} label={t("onboarding.progress")} className="mb-8 h-2" />
 
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-8">
           {step === 0 && (
@@ -222,12 +239,28 @@ function Onboarding() {
               <TaskForm key={draft.key} initial={draft.v} categories={categories} pending={saveTask.isPending}
                 submitLabel={t("tasks.create")} onSubmit={addTask} />
               <div className="flex flex-col gap-2 border-t border-border pt-5">
-                <Button variant="neon" size="lg" disabled={tasks.length < TARGET || busy} onClick={finish}>
+                <Button variant="neon" size="lg" disabled={tasks.length < TARGET || busy} onClick={() => setStep(4)}>
                   {t("onboarding.finish")}
                 </Button>
-                <Button variant="ghost" size="sm" disabled={busy} onClick={finish}>
+                <Button variant="ghost" size="sm" disabled={busy} onClick={() => setStep(4)}>
                   {t("onboarding.skip")}
                 </Button>
+              </div>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="space-y-5 text-center">
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-xp text-primary-foreground shadow-glow"><BellRing className="size-8" /></span>
+              <h1 className="text-3xl font-bold">{t("onboarding.remindTitle")}</h1>
+              <p className="text-muted-foreground">{t("onboarding.remindText")}</p>
+              <ul className="space-y-2 text-left text-sm">
+                {[1, 2, 3].map((n) => <li key={n} className="rounded-2xl bg-surface p-3">{t(`onboarding.remind${n}`)}</li>)}
+              </ul>
+              <div className="text-left"><PushStateInfo state={push.state} /></div>
+              <div className="flex flex-col gap-2">
+                <Button variant="neon" size="lg" disabled={busy} onClick={enableReminders}>{t("onboarding.remindEnable")}</Button>
+                <Button variant="ghost" size="sm" disabled={busy} onClick={finish}>{t("pwa.notNow")}</Button>
               </div>
             </div>
           )}

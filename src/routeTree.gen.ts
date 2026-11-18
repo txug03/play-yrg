@@ -16,11 +16,13 @@ import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_a
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedAppBossRouteImport } from './routes/_authenticated/_app/boss'
 import { Route as AuthenticatedAppGoalsRouteImport } from './routes/_authenticated/_app/goals'
+import { Route as AuthenticatedAppNotificationsRouteImport } from './routes/_authenticated/_app/notifications'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedAppShopRouteImport } from './routes/_authenticated/_app/shop'
 import { Route as AuthenticatedAppStatisticsRouteImport } from './routes/_authenticated/_app/statistics'
 import { Route as AuthenticatedAppTodayRouteImport } from './routes/_authenticated/_app/today'
+import { Route as ApiPublicJobsSendDueNotificationsRouteImport } from './routes/api/public/jobs/send-due-notifications'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +57,12 @@ const AuthenticatedAppGoalsRoute = AuthenticatedAppGoalsRouteImport.update({
   path: '/goals',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppNotificationsRoute =
+  AuthenticatedAppNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -82,6 +90,12 @@ const AuthenticatedAppTodayRoute = AuthenticatedAppTodayRouteImport.update({
   path: '/today',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const ApiPublicJobsSendDueNotificationsRoute =
+  ApiPublicJobsSendDueNotificationsRouteImport.update({
+    id: '/api/public/jobs/send-due-notifications',
+    path: '/api/public/jobs/send-due-notifications',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -89,11 +103,13 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/boss': typeof AuthenticatedAppBossRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
+  '/notifications': typeof AuthenticatedAppNotificationsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
   '/statistics': typeof AuthenticatedAppStatisticsRoute
   '/today': typeof AuthenticatedAppTodayRoute
+  '/api/public/jobs/send-due-notifications': typeof ApiPublicJobsSendDueNotificationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -101,11 +117,13 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/boss': typeof AuthenticatedAppBossRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
+  '/notifications': typeof AuthenticatedAppNotificationsRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
   '/statistics': typeof AuthenticatedAppStatisticsRoute
   '/today': typeof AuthenticatedAppTodayRoute
+  '/api/public/jobs/send-due-notifications': typeof ApiPublicJobsSendDueNotificationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -116,11 +134,13 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/_app/boss': typeof AuthenticatedAppBossRoute
   '/_authenticated/_app/goals': typeof AuthenticatedAppGoalsRoute
+  '/_authenticated/_app/notifications': typeof AuthenticatedAppNotificationsRoute
   '/_authenticated/_app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/_app/shop': typeof AuthenticatedAppShopRoute
   '/_authenticated/_app/statistics': typeof AuthenticatedAppStatisticsRoute
   '/_authenticated/_app/today': typeof AuthenticatedAppTodayRoute
+  '/api/public/jobs/send-due-notifications': typeof ApiPublicJobsSendDueNotificationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -130,11 +150,13 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/boss'
     | '/goals'
+    | '/notifications'
     | '/profile'
     | '/settings'
     | '/shop'
     | '/statistics'
     | '/today'
+    | '/api/public/jobs/send-due-notifications'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -142,11 +164,13 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/boss'
     | '/goals'
+    | '/notifications'
     | '/profile'
     | '/settings'
     | '/shop'
     | '/statistics'
     | '/today'
+    | '/api/public/jobs/send-due-notifications'
   id:
     | '__root__'
     | '/'
@@ -156,17 +180,20 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/_app/boss'
     | '/_authenticated/_app/goals'
+    | '/_authenticated/_app/notifications'
     | '/_authenticated/_app/profile'
     | '/_authenticated/_app/settings'
     | '/_authenticated/_app/shop'
     | '/_authenticated/_app/statistics'
     | '/_authenticated/_app/today'
+    | '/api/public/jobs/send-due-notifications'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiPublicJobsSendDueNotificationsRoute: typeof ApiPublicJobsSendDueNotificationsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -220,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppGoalsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/_app/notifications': {
+      id: '/_authenticated/_app/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedAppNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/profile': {
       id: '/_authenticated/_app/profile'
       path: '/profile'
@@ -255,12 +289,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppTodayRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/api/public/jobs/send-due-notifications': {
+      id: '/api/public/jobs/send-due-notifications'
+      path: '/api/public/jobs/send-due-notifications'
+      fullPath: '/api/public/jobs/send-due-notifications'
+      preLoaderRoute: typeof ApiPublicJobsSendDueNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppBossRoute: typeof AuthenticatedAppBossRoute
   AuthenticatedAppGoalsRoute: typeof AuthenticatedAppGoalsRoute
+  AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppShopRoute: typeof AuthenticatedAppShopRoute
@@ -271,6 +313,7 @@ interface AuthenticatedAppRouteChildren {
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppBossRoute: AuthenticatedAppBossRoute,
   AuthenticatedAppGoalsRoute: AuthenticatedAppGoalsRoute,
+  AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppShopRoute: AuthenticatedAppShopRoute,
@@ -298,6 +341,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiPublicJobsSendDueNotificationsRoute:
+    ApiPublicJobsSendDueNotificationsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

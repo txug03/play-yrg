@@ -20,7 +20,9 @@
     "statsTitle": "Estatísticas · Your Real Game",
     "statsDescription": "Atividade, progresso por categoria e revisão semanal com os teus dados reais.",
     "bossTitle": "Boss semanal · Your Real Game",
-    "bossDescription": "Enfrenta o Guardião da Procrastinação com as tuas missões da semana."
+    "bossDescription": "Enfrenta o Guardião da Procrastinação com as tuas missões da semana.",
+    "notifTitle": "Notificações · Your Real Game",
+    "notifDescription": "Lembretes das tuas missões, alerta da noite e resumo da manhã."
   },
   "languages": {
     "pt": "Português",
@@ -34,7 +36,8 @@
     "next": "Seguinte",
     "retry": "Tentar de novo",
     "goHome": "Ir para o início",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "close": "Fechar"
   },
   "errors": {
     "generic": "Algo correu mal. Tenta outra vez.",
@@ -264,7 +267,13 @@
     "tasksCount": "{{n}} de {{total}} criadas",
     "suggestions": "Sugestões (opcional)",
     "finish": "Ir para o Hoje",
-    "skip": "Fazer isto mais tarde"
+    "skip": "Fazer isto mais tarde",
+    "remindTitle": "Queres que te lembre das tuas missões?",
+    "remindText": "Ser esquecido é normal. Deixa a app lembrar-te na hora certa.",
+    "remind1": "⏰ Lembrete à hora de cada missão",
+    "remind2": "🔥 Alerta à noite se a streak estiver em risco",
+    "remind3": "☀️ Resumo das missões de manhã",
+    "remindEnable": "Ativar lembretes"
   },
   "recurrence": {
     "everyday": "Todos os dias",
@@ -760,6 +769,105 @@
         "name": "Primeira Compra",
         "desc": "Compra o primeiro artigo na loja."
       }
+    }
+  },
+  "pwa": {
+    "installTitle": "Instalar a app",
+    "installText": "Abre num toque a partir do ecrã principal, como uma app normal.",
+    "installIosText": "No iPhone/iPad, instalar a app é obrigatório para receberes lembretes.",
+    "install": "Instalar a app",
+    "installManual": "Usa o menu do browser e escolhe \"Instalar app\" ou \"Adicionar ao ecrã principal\".",
+    "installed": "A app já está instalada neste dispositivo ✓",
+    "notNow": "Agora não",
+    "ios1": "Toca no botão Partilhar na barra do Safari.",
+    "ios2": "Escolhe \"Adicionar ao ecrã principal\".",
+    "ios3": "Abre o Your Real Game a partir do novo ícone.",
+    "updateAvailable": "Nova versão disponível",
+    "update": "Atualizar"
+  },
+  "notif": {
+    "title": "Notificações",
+    "settingsHint": "Lembretes, alerta da noite, resumo da manhã e instalar a app",
+    "general": "Geral",
+    "master": "Ativar notificações",
+    "masterHint": "Lembramos-te das missões para não perderes a streak.",
+    "thisDevice": "Este dispositivo",
+    "short": {
+      "active": "ativo",
+      "inactive": "desligado",
+      "denied": "bloqueado",
+      "unsupported": "não suportado",
+      "preview": "só na app publicada",
+      "ios-install": "instala a app primeiro"
+    },
+    "state": {
+      "denied": "As notificações estão bloqueadas neste browser. Abre as definições do site (ícone do cadeado junto ao endereço) e permite notificações.",
+      "unsupported": "Este browser não suporta notificações push. Experimenta o Chrome, Edge, Firefox ou o Safari com a app instalada.",
+      "preview": "As notificações só funcionam na app publicada, não dentro do editor.",
+      "ios-install": "No iPhone/iPad só recebes notificações com a app instalada no ecrã principal:"
+    },
+    "test": "Enviar notificação de teste",
+    "testSent": "Notificação de teste enviada!",
+    "testNone": "Nenhum dispositivo recebeu. Ativa as notificações neste dispositivo.",
+    "notConfigured": "As notificações ainda não estão configuradas no servidor.",
+    "enabled": "Lembretes ativados 🔔",
+    "types": "Tipos de notificação",
+    "taskReminder": "Lembrete de tarefa",
+    "taskReminderHint": "À hora do lembrete de cada missão, se ainda não estiver feita.",
+    "evening": "Alerta da noite",
+    "eveningHint": "Só se ainda não cumpriste o mínimo da streak.",
+    "morning": "Resumo da manhã",
+    "morningHint": "As missões do dia, logo de manhã.",
+    "eveningTime": "Hora do alerta da noite",
+    "morningTime": "Hora do resumo da manhã",
+    "quietStart": "Silêncio a partir de",
+    "quietEnd": "Silêncio até",
+    "tzHint": "As horas usam o teu fuso horário. Durante o silêncio não enviamos nada.",
+    "devices": "Dispositivos subscritos",
+    "noDevices": "Ainda nenhum dispositivo recebe notificações.",
+    "device": "Dispositivo",
+    "since": "Desde {{date}}",
+    "remove": "Remover dispositivo",
+    "helpTitle": "Porque não recebo notificações?",
+    "help1": "No iPhone/iPad tens de instalar a app no ecrã principal e ativar as notificações a partir dela.",
+    "help2": "A permissão pode estar bloqueada nas definições do browser ou do sistema.",
+    "help3": "O modo silêncio, \"Não incomodar\" ou a poupança de bateria podem esconder ou atrasar notificações.",
+    "help4": "Confirma que o horário de silêncio não cobre a hora do lembrete.",
+    "nudge": "Os lembretes estão desligados. Queres que te lembre das missões?",
+    "activate": "Ativar"
+  },
+  "push": {
+    "task": {
+      "title1": "⚔️ Hora da missão",
+      "title2": "🎯 Missão à tua espera",
+      "title3": "🔔 Lembrete",
+      "title4": "💪 Bora lá?",
+      "one": "{{task}}",
+      "many": "{{count}} missões: {{tasks}}"
+    },
+    "evening": {
+      "title": "🔥 Streak em risco",
+      "risk1": "Faltam {{count}} tarefas para manteres a tua streak de {{streak}} dias 🔥",
+      "risk2": "A tua streak de {{streak}} dias depende de mais {{count}} tarefas. Tu consegues!",
+      "risk3": "Só {{count}} tarefas te separam de manter {{streak}} dias seguidos 💪",
+      "risk4": "{{streak}} dias de streak! Fecha o dia com mais {{count}} tarefas.",
+      "light1": "Ainda vais a tempo: faltam {{count}} tarefas para começares uma streak.",
+      "light2": "Hoje pode ser o dia 1. Faltam {{count}} tarefas.",
+      "light3": "Uma pequena vitória antes de dormir? Faltam {{count}} tarefas.",
+      "light4": "Recomeçar é o que fazem os melhores. Faltam {{count}} tarefas.",
+      "freeze": "Tens {{count}} congelamentos disponíveis — abre a app se precisares."
+    },
+    "morning": {
+      "title": "☀️ Bom dia!",
+      "body1": "Hoje tens {{count}} missões. Vamos a isso?",
+      "body2": "{{count}} missões no teu mapa de hoje. Bora?",
+      "body3": "Novo dia, {{count}} missões. Joga o teu jogo real.",
+      "body4": "Tens {{count}} missões hoje. Começa pela mais difícil!",
+      "main": "Destaque: {{task}}."
+    },
+    "test": {
+      "title": "✅ Está tudo a funcionar",
+      "body": "Vais receber aqui os lembretes das tuas missões."
     }
   }
 }

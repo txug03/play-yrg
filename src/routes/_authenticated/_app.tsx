@@ -10,6 +10,7 @@ import { StreakBrokenDialog } from "@/components/game/StreakBrokenDialog";
 import { CelebrationProvider } from "@/components/game/Celebrations";
 import { WeeklySummary } from "@/components/game/WeeklySummary";
 import { ProgressionSync } from "@/components/progression/ProgressionSync";
+import { AppBadge } from "@/components/pwa/AppBadge";
 
 export const Route = createFileRoute("/_authenticated/_app")({
   component: AppLayout,
@@ -70,12 +71,20 @@ function Shell() {
       }
     };
     window.addEventListener("keydown", onKey);
+    // Manifest shortcut "Nova tarefa" opens /today?new=1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("new") === "1") {
+      params.delete("new");
+      window.history.replaceState(null, "", window.location.pathname + (params.size ? `?${params}` : ""));
+      openNew();
+    }
     return () => window.removeEventListener("keydown", onKey);
   }, [openNew]);
 
   return (
     <div className="min-h-screen">
       <ProgressionSync />
+      <AppBadge />
       <SideNav onNewTask={openNew} />
       <main className="pb-28 md:pb-10 md:pl-20 lg:pl-64">
         <div className="mx-auto w-full max-w-5xl px-4 pt-5 sm:px-6 md:pt-8">

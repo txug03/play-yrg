@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15112a"><title>Your Real Game</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15112a;color:#ede9fe;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+.c{max-width:360px}.i{font-size:56px}h1{font-size:24px;margin:12px 0}p{color:#a5a0c8;line-height:1.5}
+button{margin-top:16px;border:0;border-radius:14px;padding:14px 22px;font-weight:700;color:#15112a;background:linear-gradient(90deg,#a855f7,#22d3ee);cursor:pointer}</style></head>
+<body><div class="c"><div class="i">📡</div><h1 id="t">Estás offline</h1><p id="p">A tua missão continua assim que voltares a ter internet.</p><button id="b" onclick="location.reload()">Tentar outra vez</button></div>
+<script>try{if(localStorage.getItem("yrg-lang")==="en"){document.documentElement.lang="en";t.textContent="You're offline";p.textContent="Your quest continues as soon as you're back online.";b.textContent="Try again"}}catch(e){}</script>
+</body></html>

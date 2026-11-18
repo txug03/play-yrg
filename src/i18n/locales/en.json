@@ -20,7 +20,9 @@
     "statsTitle": "Statistics · Your Real Game",
     "statsDescription": "Real activity, category progress and your weekly reflection.",
     "bossTitle": "Weekly boss · Your Real Game",
-    "bossDescription": "Face the Guardian of Procrastination through your weekly missions."
+    "bossDescription": "Face the Guardian of Procrastination through your weekly missions.",
+    "notifTitle": "Notifications · Your Real Game",
+    "notifDescription": "Mission reminders, evening alert and morning summary."
   },
   "languages": {
     "pt": "Português",
@@ -34,7 +36,8 @@
     "next": "Next",
     "retry": "Try again",
     "goHome": "Go home",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -264,7 +267,13 @@
     "tasksCount": "{{n}} of {{total}} created",
     "suggestions": "Suggestions (optional)",
     "finish": "Go to Today",
-    "skip": "Do this later"
+    "skip": "Do this later",
+    "remindTitle": "Want me to remind you of your missions?",
+    "remindText": "Forgetting is normal. Let the app remind you at the right time.",
+    "remind1": "⏰ A reminder at each mission's time",
+    "remind2": "🔥 An evening alert if your streak is at risk",
+    "remind3": "☀️ A morning summary of your missions",
+    "remindEnable": "Enable reminders"
   },
   "recurrence": {
     "everyday": "Every day",
@@ -760,6 +769,105 @@
         "name": "First Purchase",
         "desc": "Buy your first shop item."
       }
+    }
+  },
+  "pwa": {
+    "installTitle": "Install the app",
+    "installText": "Open it in one tap from your home screen, like a regular app.",
+    "installIosText": "On iPhone/iPad, installing the app is required to get reminders.",
+    "install": "Install the app",
+    "installManual": "Use your browser menu and choose \"Install app\" or \"Add to Home Screen\".",
+    "installed": "The app is already installed on this device ✓",
+    "notNow": "Not now",
+    "ios1": "Tap the Share button in Safari's toolbar.",
+    "ios2": "Choose \"Add to Home Screen\".",
+    "ios3": "Open Your Real Game from the new icon.",
+    "updateAvailable": "New version available",
+    "update": "Update"
+  },
+  "notif": {
+    "title": "Notifications",
+    "settingsHint": "Reminders, evening alert, morning summary and installing the app",
+    "general": "General",
+    "master": "Enable notifications",
+    "masterHint": "We remind you of your missions so you don't lose your streak.",
+    "thisDevice": "This device",
+    "short": {
+      "active": "active",
+      "inactive": "off",
+      "denied": "blocked",
+      "unsupported": "not supported",
+      "preview": "published app only",
+      "ios-install": "install the app first"
+    },
+    "state": {
+      "denied": "Notifications are blocked in this browser. Open the site settings (padlock icon next to the address) and allow notifications.",
+      "unsupported": "This browser doesn't support push notifications. Try Chrome, Edge, Firefox or Safari with the app installed.",
+      "preview": "Notifications only work in the published app, not inside the editor.",
+      "ios-install": "On iPhone/iPad you only get notifications with the app installed on your home screen:"
+    },
+    "test": "Send test notification",
+    "testSent": "Test notification sent!",
+    "testNone": "No device received it. Enable notifications on this device.",
+    "notConfigured": "Notifications aren't configured on the server yet.",
+    "enabled": "Reminders enabled 🔔",
+    "types": "Notification types",
+    "taskReminder": "Task reminder",
+    "taskReminderHint": "At each mission's reminder time, if it isn't done yet.",
+    "evening": "Evening alert",
+    "eveningHint": "Only if you haven't hit your streak minimum yet.",
+    "morning": "Morning summary",
+    "morningHint": "Today's missions, first thing in the morning.",
+    "eveningTime": "Evening alert time",
+    "morningTime": "Morning summary time",
+    "quietStart": "Quiet from",
+    "quietEnd": "Quiet until",
+    "tzHint": "Times use your time zone. Nothing is sent during quiet hours.",
+    "devices": "Subscribed devices",
+    "noDevices": "No device receives notifications yet.",
+    "device": "Device",
+    "since": "Since {{date}}",
+    "remove": "Remove device",
+    "helpTitle": "Why am I not getting notifications?",
+    "help1": "On iPhone/iPad you must install the app on your home screen and enable notifications from it.",
+    "help2": "Permission may be blocked in your browser or system settings.",
+    "help3": "Silent mode, Do Not Disturb or battery saver can hide or delay notifications.",
+    "help4": "Make sure quiet hours don't cover the reminder time.",
+    "nudge": "Reminders are off. Want me to remind you of your missions?",
+    "activate": "Enable"
+  },
+  "push": {
+    "task": {
+      "title1": "⚔️ Mission time",
+      "title2": "🎯 A mission awaits",
+      "title3": "🔔 Reminder",
+      "title4": "💪 Ready?",
+      "one": "{{task}}",
+      "many": "{{count}} missions: {{tasks}}"
+    },
+    "evening": {
+      "title": "🔥 Streak at risk",
+      "risk1": "{{count}} tasks left to keep your {{streak}}-day streak 🔥",
+      "risk2": "Your {{streak}}-day streak needs {{count}} more tasks. You've got this!",
+      "risk3": "Just {{count}} tasks between you and {{streak}} days in a row 💪",
+      "risk4": "{{streak}}-day streak! Close the day with {{count}} more tasks.",
+      "light1": "Still time: {{count}} tasks left to start a streak.",
+      "light2": "Today can be day 1. {{count}} tasks left.",
+      "light3": "A small win before bed? {{count}} tasks left.",
+      "light4": "Starting again is what the best do. {{count}} tasks left.",
+      "freeze": "You have {{count}} freezes available — open the app if you need one."
+    },
+    "morning": {
+      "title": "☀️ Good morning!",
+      "body1": "You have {{count}} missions today. Let's go?",
+      "body2": "{{count}} missions on today's map. Ready?",
+      "body3": "New day, {{count}} missions. Play your real game.",
+      "body4": "{{count}} missions today. Start with the hardest!",
+      "main": "Highlight: {{task}}."
+    },
+    "test": {
+      "title": "✅ Everything works",
+      "body": "Your mission reminders will show up here."
     }
   }
 }
