@@ -17,7 +17,7 @@ export function NewMenu({ fab, className, ...rest }: { fab?: boolean } & ButtonP
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52 rounded-xl">
-        <DropdownMenuItem onSelect={openNew} className="h-11 gap-2">
+        <DropdownMenuItem onSelect={() => openNew()} className="h-11 gap-2">
           <ListPlus className="size-4" /> {t("tasks.new")}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={openNewGoal} className="h-11 gap-2">

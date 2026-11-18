@@ -22,7 +22,18 @@
     "bossTitle": "Weekly boss · Your Real Game",
     "bossDescription": "Face the Guardian of Procrastination through your weekly missions.",
     "notifTitle": "Notifications · Your Real Game",
-    "notifDescription": "Mission reminders, evening alert and morning summary."
+    "notifDescription": "Mission reminders, evening alert and morning summary.",
+    "usernameTitle": "Choose your username · Your Real Game",
+    "usernameDescription": "Choose the name your friends will find you by.",
+    "inviteTitle": "Invitation to Your Real Game",
+    "inviteDescription": "A friend invited you to play your real game: tasks that give XP, levels and streaks.",
+    "friendsTitle": "Friends · Your Real Game",
+    "friendsDescription": "Friends, weekly ranking, activity and accountability partner.",
+    "moreTitle": "More · Your Real Game",
+    "privacyTitle": "Privacy · Your Real Game",
+    "privacyDescription": "Control who sees your profile, rankings and the coach.",
+    "coachTitle": "Coach · Your Real Game",
+    "coachDescription": "Your AI coach to organise tasks and understand why you miss them."
   },
   "languages": {
     "pt": "Português",
@@ -37,7 +48,8 @@
     "retry": "Try again",
     "goHome": "Go home",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "continue": "Continue"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -88,7 +100,10 @@
     "settings": "Settings",
     "goals": "Goals",
     "shop": "Shop",
-    "statistics": "Statistics"
+    "statistics": "Statistics",
+    "friends": "Friends",
+    "coach": "Coach",
+    "more": "More"
   },
   "titles": {
     "apprentice": "Apprentice",
@@ -834,7 +849,13 @@
     "help3": "Silent mode, Do Not Disturb or battery saver can hide or delay notifications.",
     "help4": "Make sure quiet hours don't cover the reminder time.",
     "nudge": "Reminders are off. Want me to remind you of your missions?",
-    "activate": "Enable"
+    "activate": "Enable",
+    "friends": "Friend requests",
+    "friendsHint": "New requests and accepted requests.",
+    "nudges": "Partner nudges",
+    "nudgesHint": "Nudges and high fives from your partner.",
+    "review": "Weekly review ready",
+    "reviewHint": "On Monday morning, when the coach review is available."
   },
   "push": {
     "task": {
@@ -868,6 +889,247 @@
     "test": {
       "title": "✅ Everything works",
       "body": "Your mission reminders will show up here."
+    },
+    "social": {
+      "requestTitle": "New friend request 🛡️",
+      "request1": "@{{name}} wants to be your friend.",
+      "request2": "@{{name}} sent you a friend request.",
+      "request3": "A new ally is waiting: @{{name}}.",
+      "request4": "@{{name}} wants to join your team.",
+      "acceptedTitle": "Request accepted 🤝",
+      "accepted1": "@{{name}} accepted your request.",
+      "accepted2": "You and @{{name}} are now friends!",
+      "accepted3": "@{{name}} joined your team.",
+      "accepted4": "New ally: @{{name}} accepted.",
+      "nudgeTitle": "A nudge from your partner 💪",
+      "nudge1": "@{{name}} believes in you. Ready for today's missions?",
+      "nudge2": "@{{name}} nudged you: almost there!",
+      "nudge3": "Your partner @{{name}} is waiting for you. Let's go!",
+      "nudge4": "@{{name}}: \"You've got this!\" 💪",
+      "highFiveTitle": "High five! ✋",
+      "highFive1": "@{{name}} gave you a high five!",
+      "highFive2": "Great job! @{{name}} is proud of you.",
+      "highFive3": "@{{name}} celebrates with you ✋",
+      "highFive4": "High five from @{{name}}. Keep it up!",
+      "reviewTitle": "Your weekly review is ready 🧭",
+      "review1": "See what went well and one tweak for this week.",
+      "review2": "Your coach prepared your weekly review.",
+      "review3": "New week, new plan. Open your coach review.",
+      "review4": "Discover last week's pattern."
+    }
+  },
+  "social": {
+    "subtitle": "Discipline is stronger as a team.",
+    "privateProfile": "Private profile",
+    "weekXp": "XP this week",
+    "weekDays": "Days met",
+    "badges": "Achievements",
+    "pendingBadge": "Pending",
+    "tabs": {
+      "friends": "Friends",
+      "ranking": "Ranking",
+      "feed": "Activity",
+      "partner": "Partner"
+    },
+    "username": {
+      "title": "Choose your username",
+      "hint": "This is how your friends find you. We never show your email.",
+      "label": "Username",
+      "rules": "3 to 20 characters: letters, numbers and _",
+      "taken": "This username is taken.",
+      "free": "Available!",
+      "saved": "Username saved.",
+      "change": "Change"
+    },
+    "invite": {
+      "title": "@{{name}} invited you!",
+      "body": "Join Your Real Game: tasks become missions, you earn XP and train discipline — you vs you.",
+      "join": "Create account and accept",
+      "missing": "This invite is no longer valid.",
+      "self": "This is your own invite.",
+      "learnMore": "Learn more",
+      "yourUsername": "Your username",
+      "share": "Share invite",
+      "copy": "Copy link",
+      "copied": "Link copied!",
+      "shareText": "Play your real game with me ⚔️"
+    },
+    "friends": {
+      "searchPlaceholder": "Search username",
+      "noResults": "No one found.",
+      "requestsLeft_one": "You can send {{count}} more request today.",
+      "requestsLeft_other": "You can send {{count}} more requests today.",
+      "add": "Add",
+      "accept": "Accept",
+      "decline": "Decline",
+      "cancel": "Cancel",
+      "remove": "Remove friend",
+      "block": "Block",
+      "isFriend": "Friend",
+      "incoming": "Received requests",
+      "outgoing": "Sent requests",
+      "list": "Friends ({{count}})",
+      "emptyTitle": "No friends yet",
+      "emptyBody": "Share your invite or search a username.",
+      "profile": "Friend profile",
+      "profileHint": "Summary only, no tasks.",
+      "confirmRemove": "Remove this friend? The partnership also ends.",
+      "confirmBlock": "Block? You stop being friends and this person can't find you or send requests.",
+      "status": {
+        "sent": "Request sent!",
+        "accepted": "You're now friends!",
+        "already_friends": "You're already friends.",
+        "already_sent": "Request sent"
+      }
+    },
+    "ranking": {
+      "metric": "Rank by",
+      "week": "Week",
+      "metrics": {
+        "xp": "Weekly XP",
+        "dias": "Days met",
+        "streak": "Streak"
+      },
+      "thisWeek": "This week",
+      "lastWeek": "Last week",
+      "podium": "Podium",
+      "you": "you",
+      "hidden": "You're hidden from rankings.",
+      "emptyTitle": "The ranking needs rivals",
+      "emptyBody": "Invite friends to compete with you this week.",
+      "reward": "You finished #{{place}} and earned {{coins}} coins 🪙",
+      "rewardTitle": "Ranking reward",
+      "rewardRule": "At the end of the week, the top 3 by XP earn 50/30/20 coins (minimum 3 participants with at least 1 day met)."
+    },
+    "feed": {
+      "level": "reached level {{level}}",
+      "streak": "hit a {{days}}-day streak",
+      "goal": "completed a {{size}} goal",
+      "duo": "completed this week's duo challenge",
+      "you": "You",
+      "react": "React",
+      "emptyTitle": "No activity yet",
+      "emptyBody": "When you or your friends level up or hit milestones, it shows here."
+    },
+    "partner": {
+      "free": "Free day",
+      "ring": "{{done}} of {{total}} done today",
+      "metToday": "Minimum met",
+      "streak": "Streak",
+      "level": "Level",
+      "xp": "Week XP",
+      "you": "You",
+      "partner": "Partner",
+      "nudge": "Give a nudge",
+      "highFive": "High five",
+      "nudgeDone": "Your partner already met today's minimum",
+      "nudgesLeft": "{{count}}/{{total}} sends left today",
+      "sent_empurrao": "Nudge sent 💪",
+      "sent_high_five": "High five sent ✋",
+      "duoTitle": "Weekly duo challenge",
+      "duoRule": "If you both meet the minimum on at least {{days}} of 7 days, you each get +100 XP.",
+      "duoReached": "Goal reached! The reward arrives when the week closes.",
+      "lastDuoOk": "Last week: challenge completed 🎉",
+      "lastDuoMiss": "Last week: so close. This one is new!",
+      "emptyTitle": "No accountability partner",
+      "emptyBody": "Open a friend's profile and invite them to be your partner.",
+      "invite": "Invite as partner",
+      "invited": "Partner invite sent.",
+      "incoming": "@{{name}} wants to be your accountability partner.",
+      "waiting": "Waiting for @{{name}}…",
+      "end": "End partnership",
+      "confirmEnd": "End the partnership?"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "settingsHint": "Username, who sees your profile, rankings, blocks and coach.",
+      "visibility": "Who sees my profile",
+      "amigos": "Friends",
+      "amigosHint": "Friends see level, streak and today's progress (never your tasks).",
+      "privado": "Private",
+      "privadoHint": "Friends only see your username and avatar.",
+      "rankings": "Show me in rankings",
+      "rankingsHint": "Join your friends' weekly leaderboard.",
+      "never": "We never share your email, task names or goals with anyone.",
+      "blocked": "Blocked users",
+      "noBlocked": "You haven't blocked anyone.",
+      "unblock": "Unblock"
+    },
+    "profile": {
+      "friends": "Friends",
+      "partner": "Partner",
+      "noPartner": "—",
+      "openFriends": "See friends and ranking"
+    },
+    "errors": {
+      "daily_limit": "You've reached today's limit. Try tomorrow.",
+      "user_not_found": "User not found.",
+      "username_required": "Choose your username first.",
+      "already_partnered": "One of you already has a partner.",
+      "already_invited": "There's already a pending invite.",
+      "not_friends": "You can only invite friends.",
+      "partner_done": "Your partner already met today 🎉",
+      "no_partner": "You don't have a partner yet.",
+      "not_found": "No longer available."
+    }
+  },
+  "coach": {
+    "subtitle": "Practical advice based on your tasks and goals.",
+    "consentTitle": "Before we start",
+    "consentBody": "The coach uses your task and goal data to give you advice. This data is sent to an AI service. We don't send your email or any friends' data.",
+    "consentPoints": {
+      "p1": "You can withdraw consent at any time in Settings > Privacy.",
+      "p2": "You can delete the coach history at any time.",
+      "p3": "The AI never creates or changes anything without your confirmation."
+    },
+    "accept": "Accept",
+    "notNow": "Not now",
+    "chatTitle": "Coach chat",
+    "left": "{{left}}/{{total}} today",
+    "welcome": "Hi! Ask me what to prioritise, why you missed something, or how to split a goal into tasks.",
+    "placeholder": "Type a question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "shortcuts": {
+      "priority": "What should I prioritise today?",
+      "whyFail": "Why did I miss this week?",
+      "goalTasks": "Help me create tasks for a goal",
+      "comeback": "Comeback plan after missing"
+    },
+    "suggestTitle": "Suggest tasks",
+    "goalPlaceholder": "Write a goal (e.g. run 5 km in June)",
+    "suggestCta": "Suggest tasks",
+    "createTask": "Create this task",
+    "milestones": "Suggested milestones",
+    "milestonesHint": "You can add them when editing the goal.",
+    "comebackHint": "Your streak broke — it happens. Want 3 easy tasks to restart?",
+    "comebackCta": "Comeback plan",
+    "reviewTitle": "Coach weekly review",
+    "reviewHint": "A short read of last week: what went well, where you miss most and one concrete tweak.",
+    "reviewCta": "Generate review",
+    "reviewLink": "See the coach's weekly review",
+    "review": {
+      "bem": "What went well",
+      "falhas": "Where you miss most",
+      "ajuste": "One tweak for this week"
+    },
+    "todayTitle": "Talk to your coach",
+    "todayHint": "A simple plan to restart.",
+    "disclaimer": "The coach doesn't give medical or psychological advice. If you're going through a hard time, talk to a professional or someone you trust.",
+    "privacyTitle": "AI coach",
+    "consentLabel": "Allow the coach to use my data",
+    "consentHint": "Tasks and goals are sent to an AI service when you use the coach.",
+    "consentOn": "Coach enabled.",
+    "consentOff": "Consent withdrawn.",
+    "deleteHistory": "Delete coach history",
+    "confirmDelete": "Delete all coach history?",
+    "historyDeleted": "History deleted.",
+    "errors": {
+      "ai_limit": "You've used all of today's requests. More tomorrow 🙂",
+      "ai_consent": "You need to accept the coach consent.",
+      "ai_rate": "The coach is very busy. Try again shortly.",
+      "ai_payment": "The coach is temporarily unavailable.",
+      "ai_failed": "Something went wrong with the coach. Try again."
     }
   }
 }

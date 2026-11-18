@@ -26,6 +26,12 @@ export function compose(lang: string, tipo: string, items: Due[], seed: string) 
     const main = p["principal"] ? " " + t("push.morning.main", { task: String(p["principal"]) }) : "";
     return { title: t("push.morning.title"), body: t(`push.morning.body${v}`, { count: Number(p["total"] ?? 0) }) + main, tag: "yrg-morning", badge: Number(p["badge"] ?? 0) };
   }
+  const from = String(p["from"] ?? "");
+  if (tipo === "amizade_pedido") return { title: t("push.social.requestTitle"), body: t(`push.social.request${v}`, { name: from }), tag: "yrg-friends", url: "/friends" };
+  if (tipo === "amizade_aceite") return { title: t("push.social.acceptedTitle"), body: t(`push.social.accepted${v}`, { name: from }), tag: "yrg-friends", url: "/friends" };
+  if (tipo === "empurrao") return { title: t("push.social.nudgeTitle"), body: t(`push.social.nudge${v}`, { name: from }), tag: "yrg-nudge", url: "/today" };
+  if (tipo === "high_five") return { title: t("push.social.highFiveTitle"), body: t(`push.social.highFive${v}`, { name: from }), tag: "yrg-nudge", url: "/friends" };
+  if (tipo === "revisao") return { title: t("push.social.reviewTitle"), body: t(`push.social.review${v}`), tag: "yrg-review", url: "/coach" };
   return { title: t("push.test.title"), body: t(`push.test.body`), tag: "yrg-test" };
 }
 

@@ -14,9 +14,15 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedUsernameRouteImport } from './routes/_authenticated/username'
+import { Route as ConviteUsernameRouteImport } from './routes/convite.$username'
 import { Route as AuthenticatedAppBossRouteImport } from './routes/_authenticated/_app/boss'
+import { Route as AuthenticatedAppCoachRouteImport } from './routes/_authenticated/_app/coach'
+import { Route as AuthenticatedAppFriendsRouteImport } from './routes/_authenticated/_app/friends'
 import { Route as AuthenticatedAppGoalsRouteImport } from './routes/_authenticated/_app/goals'
+import { Route as AuthenticatedAppMoreRouteImport } from './routes/_authenticated/_app/more'
 import { Route as AuthenticatedAppNotificationsRouteImport } from './routes/_authenticated/_app/notifications'
+import { Route as AuthenticatedAppPrivacyRouteImport } from './routes/_authenticated/_app/privacy'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/_app/profile'
 import { Route as AuthenticatedAppSettingsRouteImport } from './routes/_authenticated/_app/settings'
 import { Route as AuthenticatedAppShopRouteImport } from './routes/_authenticated/_app/shop'
@@ -47,14 +53,39 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedUsernameRoute = AuthenticatedUsernameRouteImport.update({
+  id: '/username',
+  path: '/username',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ConviteUsernameRoute = ConviteUsernameRouteImport.update({
+  id: '/convite/$username',
+  path: '/convite/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAppBossRoute = AuthenticatedAppBossRouteImport.update({
   id: '/boss',
   path: '/boss',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppCoachRoute = AuthenticatedAppCoachRouteImport.update({
+  id: '/coach',
+  path: '/coach',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppFriendsRoute = AuthenticatedAppFriendsRouteImport.update({
+  id: '/friends',
+  path: '/friends',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppGoalsRoute = AuthenticatedAppGoalsRouteImport.update({
   id: '/goals',
   path: '/goals',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppMoreRoute = AuthenticatedAppMoreRouteImport.update({
+  id: '/more',
+  path: '/more',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppNotificationsRoute =
@@ -63,6 +94,11 @@ const AuthenticatedAppNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppPrivacyRoute = AuthenticatedAppPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -101,9 +137,15 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/username': typeof AuthenticatedUsernameRoute
+  '/convite/$username': typeof ConviteUsernameRoute
   '/boss': typeof AuthenticatedAppBossRoute
+  '/coach': typeof AuthenticatedAppCoachRoute
+  '/friends': typeof AuthenticatedAppFriendsRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
+  '/more': typeof AuthenticatedAppMoreRoute
   '/notifications': typeof AuthenticatedAppNotificationsRoute
+  '/privacy': typeof AuthenticatedAppPrivacyRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
@@ -115,9 +157,15 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/username': typeof AuthenticatedUsernameRoute
+  '/convite/$username': typeof ConviteUsernameRoute
   '/boss': typeof AuthenticatedAppBossRoute
+  '/coach': typeof AuthenticatedAppCoachRoute
+  '/friends': typeof AuthenticatedAppFriendsRoute
   '/goals': typeof AuthenticatedAppGoalsRoute
+  '/more': typeof AuthenticatedAppMoreRoute
   '/notifications': typeof AuthenticatedAppNotificationsRoute
+  '/privacy': typeof AuthenticatedAppPrivacyRoute
   '/profile': typeof AuthenticatedAppProfileRoute
   '/settings': typeof AuthenticatedAppSettingsRoute
   '/shop': typeof AuthenticatedAppShopRoute
@@ -132,9 +180,15 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/username': typeof AuthenticatedUsernameRoute
+  '/convite/$username': typeof ConviteUsernameRoute
   '/_authenticated/_app/boss': typeof AuthenticatedAppBossRoute
+  '/_authenticated/_app/coach': typeof AuthenticatedAppCoachRoute
+  '/_authenticated/_app/friends': typeof AuthenticatedAppFriendsRoute
   '/_authenticated/_app/goals': typeof AuthenticatedAppGoalsRoute
+  '/_authenticated/_app/more': typeof AuthenticatedAppMoreRoute
   '/_authenticated/_app/notifications': typeof AuthenticatedAppNotificationsRoute
+  '/_authenticated/_app/privacy': typeof AuthenticatedAppPrivacyRoute
   '/_authenticated/_app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRoute
   '/_authenticated/_app/shop': typeof AuthenticatedAppShopRoute
@@ -148,9 +202,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/onboarding'
+    | '/username'
+    | '/convite/$username'
     | '/boss'
+    | '/coach'
+    | '/friends'
     | '/goals'
+    | '/more'
     | '/notifications'
+    | '/privacy'
     | '/profile'
     | '/settings'
     | '/shop'
@@ -162,9 +222,15 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/onboarding'
+    | '/username'
+    | '/convite/$username'
     | '/boss'
+    | '/coach'
+    | '/friends'
     | '/goals'
+    | '/more'
     | '/notifications'
+    | '/privacy'
     | '/profile'
     | '/settings'
     | '/shop'
@@ -178,9 +244,15 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/_app'
     | '/_authenticated/onboarding'
+    | '/_authenticated/username'
+    | '/convite/$username'
     | '/_authenticated/_app/boss'
+    | '/_authenticated/_app/coach'
+    | '/_authenticated/_app/friends'
     | '/_authenticated/_app/goals'
+    | '/_authenticated/_app/more'
     | '/_authenticated/_app/notifications'
+    | '/_authenticated/_app/privacy'
     | '/_authenticated/_app/profile'
     | '/_authenticated/_app/settings'
     | '/_authenticated/_app/shop'
@@ -193,6 +265,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ConviteUsernameRoute: typeof ConviteUsernameRoute
   ApiPublicJobsSendDueNotificationsRoute: typeof ApiPublicJobsSendDueNotificationsRoute
 }
 
@@ -233,11 +306,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/username': {
+      id: '/_authenticated/username'
+      path: '/username'
+      fullPath: '/username'
+      preLoaderRoute: typeof AuthenticatedUsernameRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/convite/$username': {
+      id: '/convite/$username'
+      path: '/convite/$username'
+      fullPath: '/convite/$username'
+      preLoaderRoute: typeof ConviteUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/_app/boss': {
       id: '/_authenticated/_app/boss'
       path: '/boss'
       fullPath: '/boss'
       preLoaderRoute: typeof AuthenticatedAppBossRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/coach': {
+      id: '/_authenticated/_app/coach'
+      path: '/coach'
+      fullPath: '/coach'
+      preLoaderRoute: typeof AuthenticatedAppCoachRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/friends': {
+      id: '/_authenticated/_app/friends'
+      path: '/friends'
+      fullPath: '/friends'
+      preLoaderRoute: typeof AuthenticatedAppFriendsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/goals': {
@@ -247,11 +348,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppGoalsRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/_app/more': {
+      id: '/_authenticated/_app/more'
+      path: '/more'
+      fullPath: '/more'
+      preLoaderRoute: typeof AuthenticatedAppMoreRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/notifications': {
       id: '/_authenticated/_app/notifications'
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof AuthenticatedAppNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/privacy': {
+      id: '/_authenticated/_app/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof AuthenticatedAppPrivacyRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/profile': {
@@ -301,8 +416,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppBossRoute: typeof AuthenticatedAppBossRoute
+  AuthenticatedAppCoachRoute: typeof AuthenticatedAppCoachRoute
+  AuthenticatedAppFriendsRoute: typeof AuthenticatedAppFriendsRoute
   AuthenticatedAppGoalsRoute: typeof AuthenticatedAppGoalsRoute
+  AuthenticatedAppMoreRoute: typeof AuthenticatedAppMoreRoute
   AuthenticatedAppNotificationsRoute: typeof AuthenticatedAppNotificationsRoute
+  AuthenticatedAppPrivacyRoute: typeof AuthenticatedAppPrivacyRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppSettingsRoute: typeof AuthenticatedAppSettingsRoute
   AuthenticatedAppShopRoute: typeof AuthenticatedAppShopRoute
@@ -312,8 +431,12 @@ interface AuthenticatedAppRouteChildren {
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppBossRoute: AuthenticatedAppBossRoute,
+  AuthenticatedAppCoachRoute: AuthenticatedAppCoachRoute,
+  AuthenticatedAppFriendsRoute: AuthenticatedAppFriendsRoute,
   AuthenticatedAppGoalsRoute: AuthenticatedAppGoalsRoute,
+  AuthenticatedAppMoreRoute: AuthenticatedAppMoreRoute,
   AuthenticatedAppNotificationsRoute: AuthenticatedAppNotificationsRoute,
+  AuthenticatedAppPrivacyRoute: AuthenticatedAppPrivacyRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppSettingsRoute: AuthenticatedAppSettingsRoute,
   AuthenticatedAppShopRoute: AuthenticatedAppShopRoute,
@@ -327,11 +450,13 @@ const AuthenticatedAppRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppRoute: typeof AuthenticatedAppRouteWithChildren
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedUsernameRoute: typeof AuthenticatedUsernameRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAppRoute: AuthenticatedAppRouteWithChildren,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedUsernameRoute: AuthenticatedUsernameRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -341,6 +466,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  ConviteUsernameRoute: ConviteUsernameRoute,
   ApiPublicJobsSendDueNotificationsRoute:
     ApiPublicJobsSendDueNotificationsRoute,
 }

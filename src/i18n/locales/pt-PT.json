@@ -22,7 +22,18 @@
     "bossTitle": "Boss semanal · Your Real Game",
     "bossDescription": "Enfrenta o Guardião da Procrastinação com as tuas missões da semana.",
     "notifTitle": "Notificações · Your Real Game",
-    "notifDescription": "Lembretes das tuas missões, alerta da noite e resumo da manhã."
+    "notifDescription": "Lembretes das tuas missões, alerta da noite e resumo da manhã.",
+    "usernameTitle": "Escolhe o teu username · Your Real Game",
+    "usernameDescription": "Escolhe o nome com que os teus amigos te encontram.",
+    "inviteTitle": "Convite para o Your Real Game",
+    "inviteDescription": "Um amigo convidou-te para jogar o teu jogo real: tarefas que dão XP, níveis e streaks.",
+    "friendsTitle": "Amigos · Your Real Game",
+    "friendsDescription": "Amigos, ranking semanal, atividade e parceiro de responsabilidade.",
+    "moreTitle": "Mais · Your Real Game",
+    "privacyTitle": "Privacidade · Your Real Game",
+    "privacyDescription": "Controla quem vê o teu perfil, os rankings e o coach.",
+    "coachTitle": "Coach · Your Real Game",
+    "coachDescription": "O teu coach de IA para organizar tarefas e perceber porque falhas."
   },
   "languages": {
     "pt": "Português",
@@ -37,7 +48,8 @@
     "retry": "Tentar de novo",
     "goHome": "Ir para o início",
     "cancel": "Cancelar",
-    "close": "Fechar"
+    "close": "Fechar",
+    "continue": "Continuar"
   },
   "errors": {
     "generic": "Algo correu mal. Tenta outra vez.",
@@ -88,7 +100,10 @@
     "settings": "Definições",
     "goals": "Objetivos",
     "shop": "Loja",
-    "statistics": "Estatísticas"
+    "statistics": "Estatísticas",
+    "friends": "Amigos",
+    "coach": "Coach",
+    "more": "Mais"
   },
   "titles": {
     "apprentice": "Aprendiz",
@@ -834,7 +849,13 @@
     "help3": "O modo silêncio, \"Não incomodar\" ou a poupança de bateria podem esconder ou atrasar notificações.",
     "help4": "Confirma que o horário de silêncio não cobre a hora do lembrete.",
     "nudge": "Os lembretes estão desligados. Queres que te lembre das missões?",
-    "activate": "Ativar"
+    "activate": "Ativar",
+    "friends": "Pedidos de amizade",
+    "friendsHint": "Novos pedidos e pedidos aceites.",
+    "nudges": "Empurrões do parceiro",
+    "nudgesHint": "Empurrões e high fives do teu parceiro.",
+    "review": "Revisão semanal pronta",
+    "reviewHint": "À segunda de manhã, quando a revisão do coach estiver disponível."
   },
   "push": {
     "task": {
@@ -868,6 +889,247 @@
     "test": {
       "title": "✅ Está tudo a funcionar",
       "body": "Vais receber aqui os lembretes das tuas missões."
+    },
+    "social": {
+      "requestTitle": "Novo pedido de amizade 🛡️",
+      "request1": "@{{name}} quer ser teu amigo.",
+      "request2": "@{{name}} enviou-te um pedido de amizade.",
+      "request3": "Tens um novo aliado à espera: @{{name}}.",
+      "request4": "@{{name}} quer juntar-se à tua equipa.",
+      "acceptedTitle": "Pedido aceite 🤝",
+      "accepted1": "@{{name}} aceitou o teu pedido.",
+      "accepted2": "Agora tu e @{{name}} são amigos!",
+      "accepted3": "@{{name}} juntou-se à tua equipa.",
+      "accepted4": "Novo aliado: @{{name}} aceitou.",
+      "nudgeTitle": "Empurrão do teu parceiro 💪",
+      "nudge1": "@{{name}} acredita em ti. Bora fazer as missões de hoje?",
+      "nudge2": "@{{name}} deu-te um empurrão: falta pouco!",
+      "nudge3": "O teu parceiro @{{name}} está à tua espera. Vamos!",
+      "nudge4": "@{{name}}: «Tu consegues!» 💪",
+      "highFiveTitle": "High five! ✋",
+      "highFive1": "@{{name}} deu-te um high five!",
+      "highFive2": "Bom trabalho! @{{name}} está orgulhoso de ti.",
+      "highFive3": "@{{name}} celebra contigo ✋",
+      "highFive4": "High five de @{{name}}. Continua assim!",
+      "reviewTitle": "A tua revisão semanal está pronta 🧭",
+      "review1": "Vê o que correu bem e um ajuste para esta semana.",
+      "review2": "O teu coach preparou a revisão da semana.",
+      "review3": "Nova semana, novo plano. Abre a revisão do coach.",
+      "review4": "Descobre o teu padrão da semana passada."
+    }
+  },
+  "social": {
+    "subtitle": "Disciplina é mais forte em equipa.",
+    "privateProfile": "Perfil privado",
+    "weekXp": "XP esta semana",
+    "weekDays": "Dias cumpridos",
+    "badges": "Conquistas",
+    "pendingBadge": "Pendente",
+    "tabs": {
+      "friends": "Amigos",
+      "ranking": "Ranking",
+      "feed": "Atividade",
+      "partner": "Parceiro"
+    },
+    "username": {
+      "title": "Escolhe o teu username",
+      "hint": "É assim que os teus amigos te encontram. Nunca mostramos o teu email.",
+      "label": "Username",
+      "rules": "3 a 20 caracteres: letras, números e _",
+      "taken": "Este username já está ocupado.",
+      "free": "Disponível!",
+      "saved": "Username guardado.",
+      "change": "Mudar"
+    },
+    "invite": {
+      "title": "@{{name}} convidou-te!",
+      "body": "Junta-te ao Your Real Game: tarefas viram missões, ganhas XP e treinas disciplina — tu contra ti.",
+      "join": "Criar conta e aceitar",
+      "missing": "Este convite já não é válido.",
+      "self": "Este é o teu próprio convite.",
+      "learnMore": "Saber mais",
+      "yourUsername": "O teu username",
+      "share": "Partilhar convite",
+      "copy": "Copiar ligação",
+      "copied": "Ligação copiada!",
+      "shareText": "Joga comigo o teu jogo real ⚔️"
+    },
+    "friends": {
+      "searchPlaceholder": "Pesquisar username",
+      "noResults": "Ninguém encontrado.",
+      "requestsLeft_one": "Podes enviar mais {{count}} pedido hoje.",
+      "requestsLeft_other": "Podes enviar mais {{count}} pedidos hoje.",
+      "add": "Adicionar",
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "cancel": "Cancelar",
+      "remove": "Remover amigo",
+      "block": "Bloquear",
+      "isFriend": "Amigo",
+      "incoming": "Pedidos recebidos",
+      "outgoing": "Pedidos enviados",
+      "list": "Amigos ({{count}})",
+      "emptyTitle": "Ainda sem amigos",
+      "emptyBody": "Partilha o teu convite ou pesquisa um username.",
+      "profile": "Perfil do amigo",
+      "profileHint": "Dados resumidos, sem tarefas.",
+      "confirmRemove": "Remover este amigo? A parceria também termina.",
+      "confirmBlock": "Bloquear? Deixam de ser amigos e esta pessoa não te encontra nem envia pedidos.",
+      "status": {
+        "sent": "Pedido enviado!",
+        "accepted": "Agora são amigos!",
+        "already_friends": "Já são amigos.",
+        "already_sent": "Pedido enviado"
+      }
+    },
+    "ranking": {
+      "metric": "Classificação por",
+      "week": "Semana",
+      "metrics": {
+        "xp": "XP da semana",
+        "dias": "Dias cumpridos",
+        "streak": "Streak"
+      },
+      "thisWeek": "Esta semana",
+      "lastWeek": "Semana passada",
+      "podium": "Pódio",
+      "you": "tu",
+      "hidden": "Não apareces nos rankings.",
+      "emptyTitle": "O ranking precisa de rivais",
+      "emptyBody": "Convida amigos para competirem contigo esta semana.",
+      "reward": "Ficaste em {{place}}.º lugar e ganhaste {{coins}} moedas 🪙",
+      "rewardTitle": "Recompensa do ranking",
+      "rewardRule": "No fim da semana, o top 3 de XP ganha 50/30/20 moedas (mínimo 3 participantes com pelo menos 1 dia cumprido)."
+    },
+    "feed": {
+      "level": "subiu para o nível {{level}}",
+      "streak": "chegou a uma streak de {{days}} dias",
+      "goal": "concluiu um objetivo {{size}}",
+      "duo": "conseguiu o desafio a dois da semana",
+      "you": "Tu",
+      "react": "Reagir",
+      "emptyTitle": "Ainda não há atividade",
+      "emptyBody": "Quando tu ou os teus amigos subirem de nível ou baterem marcos, aparece aqui."
+    },
+    "partner": {
+      "free": "Dia livre",
+      "ring": "{{done}} de {{total}} feitas hoje",
+      "metToday": "Mínimo cumprido",
+      "streak": "Streak",
+      "level": "Nível",
+      "xp": "XP sem.",
+      "you": "Tu",
+      "partner": "Parceiro",
+      "nudge": "Dar um empurrão",
+      "highFive": "High five",
+      "nudgeDone": "O teu parceiro já cumpriu hoje",
+      "nudgesLeft": "{{count}}/{{total}} envios restantes hoje",
+      "sent_empurrao": "Empurrão enviado 💪",
+      "sent_high_five": "High five enviado ✋",
+      "duoTitle": "Desafio da semana a dois",
+      "duoRule": "Se ambos cumprirem o mínimo em pelo menos {{days}} dos 7 dias, ganham +100 XP cada.",
+      "duoReached": "Objetivo atingido! O prémio chega no fecho da semana.",
+      "lastDuoOk": "Semana passada: desafio conseguido 🎉",
+      "lastDuoMiss": "Semana passada: ficou por pouco. Esta é nova!",
+      "emptyTitle": "Sem parceiro de responsabilidade",
+      "emptyBody": "Abre o perfil de um amigo e convida-o para ser teu parceiro.",
+      "invite": "Convidar para parceiro",
+      "invited": "Convite de parceria enviado.",
+      "incoming": "@{{name}} quer ser teu parceiro de responsabilidade.",
+      "waiting": "À espera de @{{name}}…",
+      "end": "Terminar parceria",
+      "confirmEnd": "Terminar a parceria?"
+    },
+    "privacy": {
+      "title": "Privacidade",
+      "settingsHint": "Username, quem vê o teu perfil, rankings, bloqueios e coach.",
+      "visibility": "Quem vê o meu perfil",
+      "amigos": "Amigos",
+      "amigosHint": "Amigos veem nível, streak e progresso do dia (nunca as tarefas).",
+      "privado": "Privado",
+      "privadoHint": "Amigos veem apenas o teu username e avatar.",
+      "rankings": "Aparecer nos rankings",
+      "rankingsHint": "Entra na classificação semanal dos teus amigos.",
+      "never": "Nunca partilhamos o teu email, nomes de tarefas ou objetivos com ninguém.",
+      "blocked": "Utilizadores bloqueados",
+      "noBlocked": "Não bloqueaste ninguém.",
+      "unblock": "Desbloquear"
+    },
+    "profile": {
+      "friends": "Amigos",
+      "partner": "Parceiro",
+      "noPartner": "—",
+      "openFriends": "Ver amigos e ranking"
+    },
+    "errors": {
+      "daily_limit": "Atingiste o limite de hoje. Tenta amanhã.",
+      "user_not_found": "Utilizador não encontrado.",
+      "username_required": "Escolhe primeiro o teu username.",
+      "already_partnered": "Um de vocês já tem parceiro.",
+      "already_invited": "Já existe um convite pendente.",
+      "not_friends": "Só podes convidar amigos.",
+      "partner_done": "O teu parceiro já cumpriu o dia 🎉",
+      "no_partner": "Ainda não tens parceiro.",
+      "not_found": "Já não está disponível."
+    }
+  },
+  "coach": {
+    "subtitle": "Conselhos práticos a partir das tuas tarefas e objetivos.",
+    "consentTitle": "Antes de começar",
+    "consentBody": "O coach usa os teus dados de tarefas e objetivos para te dar conselhos. Estes dados são enviados a um serviço de IA. Não enviamos o teu email nem dados de amigos.",
+    "consentPoints": {
+      "p1": "Podes retirar o consentimento quando quiseres, em Definições > Privacidade.",
+      "p2": "Podes apagar o histórico do coach a qualquer momento.",
+      "p3": "A IA nunca cria nem altera nada sem a tua confirmação."
+    },
+    "accept": "Aceitar",
+    "notNow": "Agora não",
+    "chatTitle": "Chat do coach",
+    "left": "{{left}}/{{total}} hoje",
+    "welcome": "Olá! Pergunta-me o que priorizar, porque falhaste ou como dividir um objetivo em tarefas.",
+    "placeholder": "Escreve uma pergunta…",
+    "send": "Enviar",
+    "thinking": "A pensar…",
+    "shortcuts": {
+      "priority": "O que devo priorizar hoje?",
+      "whyFail": "Porque falhei esta semana?",
+      "goalTasks": "Ajuda-me a criar tarefas para um objetivo",
+      "comeback": "Plano de regresso depois de falhar"
+    },
+    "suggestTitle": "Sugerir tarefas",
+    "goalPlaceholder": "Escreve um objetivo (ex.: correr 5 km em junho)",
+    "suggestCta": "Sugerir tarefas",
+    "createTask": "Criar esta tarefa",
+    "milestones": "Marcos sugeridos",
+    "milestonesHint": "Podes adicioná-los ao editar o objetivo.",
+    "comebackHint": "A tua streak partiu — acontece. Queres 3 tarefas fáceis para recomeçar?",
+    "comebackCta": "Plano de regresso",
+    "reviewTitle": "Revisão semanal do coach",
+    "reviewHint": "Uma leitura curta da semana passada: o que correu bem, onde falhas mais e um ajuste concreto.",
+    "reviewCta": "Gerar revisão",
+    "reviewLink": "Ver a revisão semanal do coach",
+    "review": {
+      "bem": "O que correu bem",
+      "falhas": "Onde há mais falhas",
+      "ajuste": "Um ajuste para esta semana"
+    },
+    "todayTitle": "Fala com o teu coach",
+    "todayHint": "Um plano simples para recomeçar.",
+    "disclaimer": "O coach não dá conselhos médicos nem psicológicos. Se estiveres a passar por um momento difícil, fala com um profissional ou alguém de confiança.",
+    "privacyTitle": "Coach de IA",
+    "consentLabel": "Permitir o coach usar os meus dados",
+    "consentHint": "Tarefas e objetivos são enviados a um serviço de IA quando usas o coach.",
+    "consentOn": "Coach ativado.",
+    "consentOff": "Consentimento retirado.",
+    "deleteHistory": "Apagar histórico do coach",
+    "confirmDelete": "Apagar todo o histórico do coach?",
+    "historyDeleted": "Histórico apagado.",
+    "errors": {
+      "ai_limit": "Usaste todos os pedidos de hoje. Amanhã há mais 🙂",
+      "ai_consent": "Precisas de aceitar o consentimento do coach.",
+      "ai_rate": "O coach está muito ocupado. Tenta daqui a pouco.",
+      "ai_payment": "O coach está temporariamente indisponível.",
+      "ai_failed": "Algo correu mal com o coach. Tenta de novo."
     }
   }
 }

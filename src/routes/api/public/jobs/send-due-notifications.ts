@@ -11,11 +11,14 @@ export const Route = createFileRoute("/api/public/jobs/send-due-notifications")(
         const { compose, deliver } = await import("@/lib/push-send.server");
         type Due = import("@/lib/push-send.server").Due;
         const call = supabaseAdmin.rpc.bind(supabaseAdmin) as unknown as (n: string, a?: object) => Promise<{ data: unknown; error: { message: string } | null }>;
-        const { data, error } = await call("notifications_due");
+        const [daily, social] = await Promise.all([call("notifications_due"), call("social_notifications_due")]);
+        const error = daily.error ?? social.error;
         if (error) return Response.json({ error: error.message }, { status: 500 });
+        const data = [...((daily.data ?? []) as Due[]), ...((social.data ?? []) as Due[])];
         const groups = new Map<string, Due[]>();
-        for (const d of (data ?? []) as Due[]) {
-          const k = `${d.user_id}|${d.tipo}`;
+        for (const d of data) {
+          // Task reminders are grouped per window; social items are one notification each.
+          const k = d.tipo === "tarefa" ? `${d.user_id}|${d.tipo}` : `${d.user_id}|${d.tipo}|${d.referencia}`;
           groups.set(k, [...(groups.get(k) ?? []), d]);
         }
         let sent = 0;
@@ -27,7 +30,7 @@ export const Route = createFileRoute("/api/public/jobs/send-due-notifications")(
           }
           const first = claimed[0];
           if (!first) continue;
-          sent += await deliver(supabaseAdmin, first.user_id, compose(first.idioma, first.tipo, claimed, `${first.user_id}${first.tipo}${first.dia}`));
+          sent += await deliver(supabaseAdmin, first.user_id, compose(first.idioma, first.tipo, claimed, `${first.user_id}${first.tipo}${first.dia}${first.referencia}`));
         }
         return Response.json({ success: true, groups: groups.size, sent });
       },

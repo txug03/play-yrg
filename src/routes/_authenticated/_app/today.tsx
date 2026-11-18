@@ -101,6 +101,15 @@ function TodayPage() {
           <div className="space-y-4 lg:sticky lg:top-8">
             <LevelCard profile={profile} />
             <ComebackCard profile={profile} />
+            {profile.streak_atual === 0 && profile.streak_recorde > 0 && (
+              <Link to="/coach" search={{ plan: "comeback" }} className="flex items-center gap-3 rounded-3xl border border-border bg-card p-4 transition-colors hover:bg-surface-raised">
+                <span className="text-2xl" aria-hidden>🧭</span>
+                <span className="flex-1">
+                  <span className="block font-semibold">{t("coach.todayTitle")}</span>
+                  <span className="block text-xs text-muted-foreground">{t("coach.todayHint")}</span>
+                </span>
+              </Link>
+            )}
             <DailyChest profile={profile} due={todays.length} done={doneCount} />
             <FreezeCard profile={profile} />
             <FocusGoal today={today} />
@@ -135,7 +144,7 @@ function TodayPage() {
               <p className="mt-1 text-muted-foreground">
                 {tasks.length === 0 ? t("today.emptyText") : t("today.restText")}
               </p>
-              <Button variant="neon" className="mt-5" onClick={openNew}>
+              <Button variant="neon" className="mt-5" onClick={() => openNew()}>
                 <Plus /> {t("tasks.new")}
               </Button>
             </div>

@@ -1,8 +1,8 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Pencil, Archive, ArchiveRestore } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Pencil, Archive, ArchiveRestore, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import i18n from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -468,6 +468,11 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
 
       <div className="flex flex-wrap gap-2 pt-2">
         {active && <Button variant="outline" onClick={() => openEditGoal(goal)}><Pencil /> {t("goals.detail.edit")}</Button>}
+        {active && (
+          <Button asChild variant="outline">
+            <Link to="/coach" search={{ goal: goal.titulo }}><Sparkles /> {t("coach.suggestCta")}</Link>
+          </Button>
+        )}
         <Button variant="ghost" onClick={() => archive.mutate({ id: goal.id, archived: goal.estado !== "arquivado" })}>
           {goal.estado === "arquivado" ? <><ArchiveRestore /> {t("goals.detail.unarchive")}</> : <><Archive /> {t("goals.detail.archive")}</>}
         </Button>

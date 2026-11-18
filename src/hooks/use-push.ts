@@ -16,10 +16,14 @@ export type NotifSettings = {
   hora_resumo_manha: string;
   silencio_inicio: string;
   silencio_fim: string;
+  amizades: boolean;
+  empurroes: boolean;
+  revisao_semanal: boolean;
 };
 export const DEFAULT_NOTIF: NotifSettings = {
   ativo: false, lembrete_tarefas: true, alerta_noite: true, hora_alerta_noite: "21:00",
   resumo_manha: true, hora_resumo_manha: "08:00", silencio_inicio: "22:30", silencio_fim: "07:30",
+  amizades: true, empurroes: true, revisao_semanal: true,
 };
 export type Device = { id: string; endpoint: string; user_agent: string | null; criado_em: string; ultimo_sucesso: string | null };
 export type PushState = "unsupported" | "ios-install" | "preview" | "denied" | "active" | "inactive";

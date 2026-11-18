@@ -6,6 +6,9 @@ import { useCompletionsRange, usePeriodDays, useTasks, useUpdateProfile, type Pr
 import { useFormat } from "@/hooks/use-format";
 import { addDays, localToday, weekdayNames, weekStart } from "@/lib/game";
 import { fireConfetti } from "./Celebrations";
+import { Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 /** Shows last week's recap the first time the app is opened in a new week. */
 export function WeeklySummary({ profile }: { profile: Profile }) {
@@ -30,6 +33,15 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
   const { data: days = [] } = usePeriodDays(show ? prev : undefined, show ? addDays(prev, 6) : undefined);
   const { data: comps = [] } = useCompletionsRange(show ? prev : undefined, show ? addDays(prev, 6) : undefined);
   const { data: tasks = [] } = useTasks();
+  // Ranking reward for the previous (Lisbon) week, granted by the server.
+  const { data: reward } = useQuery({
+    queryKey: ["weekly-reward", prev],
+    enabled: show,
+    queryFn: async () => {
+      const { data } = await supabase.from("weekly_rewards").select("lugar, moedas, semana_inicio").order("semana_inicio", { ascending: false }).limit(1).maybeSingle();
+      return data && data.semana_inicio >= addDays(prev, -1) ? data : null;
+    },
+  });
 
   useEffect(() => {
     if (open) fireConfetti(false);
@@ -81,6 +93,17 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
               : t("weekly.noBest")}
           </p>
         </div>
+        {reward && (
+          <div className="rounded-2xl border border-primary/40 bg-surface p-4">
+            <p className="text-xs uppercase tracking-widest text-accent">🏆 {t("social.ranking.rewardTitle")}</p>
+            <p className="mt-1 font-semibold">{t("social.ranking.reward", { place: reward.lugar, coins: reward.moedas })}</p>
+          </div>
+        )}
+        {profile.ia_consentimento && (
+          <Link to="/coach" onClick={close} className="rounded-2xl border border-border bg-surface p-4 text-sm font-semibold hover:bg-surface-raised">
+            🧭 {t("coach.reviewLink")}
+          </Link>
+        )}
         <Button variant="neon" size="lg" onClick={close} autoFocus>{t("weekly.cta")}</Button>
       </DialogContent>
     </Dialog>

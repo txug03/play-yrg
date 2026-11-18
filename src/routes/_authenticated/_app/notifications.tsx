@@ -119,6 +119,15 @@ function NotificationsPage() {
           <Row label={t("notif.morning")} hint={t("notif.morningHint")}>
             <Switch checked={s.resumo_manha} disabled={!s.ativo} aria-label={t("notif.morning")} onCheckedChange={(v) => set({ resumo_manha: v })} />
           </Row>
+          <Row label={t("notif.friends")} hint={t("notif.friendsHint")}>
+            <Switch checked={s.amizades} disabled={!s.ativo} aria-label={t("notif.friends")} onCheckedChange={(v) => set({ amizades: v })} />
+          </Row>
+          <Row label={t("notif.nudges")} hint={t("notif.nudgesHint")}>
+            <Switch checked={s.empurroes} disabled={!s.ativo} aria-label={t("notif.nudges")} onCheckedChange={(v) => set({ empurroes: v })} />
+          </Row>
+          <Row label={t("notif.review")} hint={t("notif.reviewHint")}>
+            <Switch checked={s.revisao_semanal} disabled={!s.ativo} aria-label={t("notif.review")} onCheckedChange={(v) => set({ revisao_semanal: v })} />
+          </Row>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {time("hora_alerta_noite", t("notif.eveningTime"))}

@@ -1,16 +1,27 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { BarChart3, Plus, Settings, ShoppingBag, Sun, Target, User } from "lucide-react";
+import { BarChart3, Bot, Menu, Plus, Settings, ShoppingBag, Sun, Target, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 
 const ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
   { to: "/goals", icon: Target, key: "nav.goals" },
+  { to: "/friends", icon: Users, key: "nav.friends" },
+  { to: "/coach", icon: Bot, key: "nav.coach" },
   { to: "/shop", icon: ShoppingBag, key: "nav.shop" },
   { to: "/profile", icon: User, key: "nav.profile" },
   { to: "/statistics", icon: BarChart3, key: "nav.statistics" },
   { to: "/settings", icon: Settings, key: "nav.settings" },
+] as const;
+
+// Mobile keeps at most 5 items; Profile, Shop, Statistics and Settings live under "More".
+const MOBILE_ITEMS = [
+  { to: "/today", icon: Sun, key: "nav.today" },
+  { to: "/goals", icon: Target, key: "nav.goals" },
+  { to: "/friends", icon: Users, key: "nav.friends" },
+  { to: "/coach", icon: Bot, key: "nav.coach" },
+  { to: "/more", icon: Menu, key: "nav.more" },
 ] as const;
 
 export function SideNav({ onNewTask }: { onNewTask: () => void }) {
@@ -46,9 +57,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t("nav.main")}
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-sidebar-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      {ITEMS.map(({ to, icon: Icon, key }) => (
+      {MOBILE_ITEMS.map(({ to, icon: Icon, key }) => (
         <Link
           key={to}
           to={to}

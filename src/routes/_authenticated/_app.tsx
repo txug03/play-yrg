@@ -11,6 +11,10 @@ import { CelebrationProvider } from "@/components/game/Celebrations";
 import { WeeklySummary } from "@/components/game/WeeklySummary";
 import { ProgressionSync } from "@/components/progression/ProgressionSync";
 import { AppBadge } from "@/components/pwa/AppBadge";
+import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
+import { call, PENDING_INVITE_KEY } from "@/hooks/use-social";
+import { friendErrorKey } from "@/components/social/errors";
 
 export const Route = createFileRoute("/_authenticated/_app")({
   component: AppLayout,
@@ -37,6 +41,7 @@ function Shell() {
   useEffect(() => {
     if (!profile) return;
     if (!profile.onboarded) navigate({ to: "/onboarding", replace: true });
+    else if (!profile.username) navigate({ to: "/username", replace: true });
     if (isLang(profile.idioma)) applyLanguage(profile.idioma);
   }, [profile, navigate]);
 
@@ -59,6 +64,33 @@ function Shell() {
       qc.invalidateQueries({ queryKey: ["profile"] });
     });
   }, [qc]);
+
+  // Phase 6: invite link opened before sign-up -> send the friend request once a username exists.
+  const { t } = useTranslation();
+  useEffect(() => {
+    const pending = profile?.username ? localStorage.getItem(PENDING_INVITE_KEY) : null;
+    if (!pending) return;
+    localStorage.removeItem(PENDING_INVITE_KEY);
+    call<{ status: string }>("send_friend_request", { _username: pending })
+      .then((r) => {
+        toast.success(t(`social.friends.status.${r.status}`));
+        navigate({ to: "/friends" });
+      })
+      .catch((e: Error) => toast.error(t(friendErrorKey(e.message))));
+  }, [profile?.username, navigate, t]);
+
+  // Settles last week's duo challenge and ranking rewards (idempotent on the server).
+  const socialSynced = useRef(false);
+  useEffect(() => {
+    if (!profile?.username || socialSynced.current) return;
+    socialSynced.current = true;
+    void call("social_sync")
+      .then(() => {
+        qc.invalidateQueries({ queryKey: ["profile"] });
+        qc.invalidateQueries({ queryKey: ["weekly-reward"] });
+      })
+      .catch(() => undefined);
+  }, [profile?.username, qc]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
-import { Bell, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
+import { Bell, ChevronRight, Lock, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import i18n, { applyLanguage, type Lang } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
@@ -146,6 +146,15 @@ function SettingsPage() {
         <ChevronRight className="text-muted-foreground" />
       </Link>
 
+      <Link to="/privacy" className="flex items-center gap-4 rounded-3xl border border-border bg-card p-5 transition-colors hover:bg-surface-raised sm:p-6">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-surface text-accent"><Lock /></span>
+        <span className="flex-1">
+          <span className="block font-display text-xl font-semibold">{t("social.privacy.title")}</span>
+          <span className="block text-sm text-muted-foreground">{t("social.privacy.settingsHint")}</span>
+        </span>
+        <ChevronRight className="text-muted-foreground" />
+      </Link>
+
       <Section title={t("settings.streakMin")}>
         <p className="mb-4 text-sm text-muted-foreground">{t("settings.streakMinHint")}</p>
         <div className="flex items-center gap-4">
@@ -157,7 +166,7 @@ function SettingsPage() {
       </Section>
 
       <Section title={t("settings.tasks")} action={
-        <Button size="sm" variant="outline" onClick={openNew}><Plus /> {t("tasks.new")}</Button>
+        <Button size="sm" variant="outline" onClick={() => openNew()}><Plus /> {t("tasks.new")}</Button>
       }>
         {tasks.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("settings.noTasks")}</p>

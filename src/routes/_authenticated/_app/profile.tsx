@@ -7,6 +7,8 @@ import { levelProgress } from "@/lib/game";
 import { AvatarFrame, CoinHistory, useDisplayTitle } from "@/components/game/Economy";
 import { XpBar } from "@/components/game/XpBar";
 import { Achievements } from "@/components/progression/Achievements";
+import { Link } from "@tanstack/react-router";
+import { useFriends, usePartner } from "@/hooks/use-social";
 
 export const Route = createFileRoute("/_authenticated/_app/profile")({
   head: () => ({
@@ -29,6 +31,8 @@ function ProfilePage() {
   const { data: total = 0 } = useCompletionCount();
   const { data: bonus = 0 } = useBonusTotal();
   const goalsDone = useGoalsCompletedCount();
+  const { data: friends } = useFriends();
+  const { data: partner } = usePartner();
   const level = profile ? levelProgress(profile.xp_total).level : 1;
   const title = useDisplayTitle(profile, level);
   if (!profile) return <div className="h-64 animate-pulse rounded-3xl bg-card" />;
@@ -42,6 +46,8 @@ function ProfilePage() {
     { k: "profile.completed", v: num(total), icon: "✅" },
     { k: "profile.goalsDone", v: num(goalsDone), icon: "🎯" },
     { k: "profile.periodBonus", v: `${num(bonus)} XP`, icon: "🎁" },
+    { k: "social.profile.friends", v: num(friends?.friends.length ?? 0), icon: "🛡️" },
+    { k: "social.profile.partner", v: partner?.partner ? `@${partner.partner.username}` : t("social.profile.noPartner"), icon: "🤝" },
   ];
 
   return (
@@ -50,6 +56,7 @@ function ProfilePage() {
       <section className="rounded-3xl border border-border bg-card p-6 text-center bg-gradient-hero">
         <AvatarFrame profile={profile} className="mx-auto h-24 w-24 rounded-3xl text-6xl animate-glow" />
         <h2 className="mt-4 text-2xl font-bold">{profile.nome}</h2>
+        {profile.username && <p className="text-sm text-muted-foreground">@{profile.username}</p>}
         <p className="text-accent">{title}</p>
         <p className="mt-4 font-display text-6xl font-bold text-gradient">
           {t("level.short", { level: num(level) })}
@@ -62,11 +69,14 @@ function ProfilePage() {
         {stats.map((s) => (
           <div key={s.k} className="rounded-2xl border border-border bg-card p-4">
             <p className="text-2xl" aria-hidden>{s.icon}</p>
-            <p className="mt-1 font-display text-2xl font-bold">{s.v}</p>
+            <p className="mt-1 truncate font-display text-2xl font-bold">{s.v}</p>
             <p className="text-xs text-muted-foreground">{t(s.k)}</p>
           </div>
         ))}
       </section>
+      <Link to="/friends" className="block rounded-2xl border border-border bg-card p-4 text-center text-sm font-semibold hover:bg-surface-raised">
+        {t("social.profile.openFriends")}
+      </Link>
       <section className="space-y-3">
         <h2 className="font-display text-lg font-semibold">{t("coins.history")}</h2>
         <CoinHistory />

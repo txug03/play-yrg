@@ -19,7 +19,7 @@ import { TaskForm, emptyTask } from "./TaskForm";
 import { GoalForm, emptyGoal, type GoalFormValue } from "./GoalForm";
 
 type Ctx = {
-  openNew: () => void;
+  openNew: (prefill?: Partial<TaskInput>) => void;
   openEdit: (task: Task) => void;
   openNewGoal: () => void;
   openEditGoal: (goal: Goal) => void;
@@ -36,6 +36,7 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null);
+  const [prefill, setPrefill] = useState<Partial<TaskInput> | null>(null);
   const [goalOpen, setGoalOpen] = useState(false);
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
   const [formKey, setFormKey] = useState(0);
@@ -47,8 +48,9 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
   const del = useDeleteTask();
   const saveGoal = useSaveGoal();
 
-  const openNew = useCallback(() => {
+  const openNew = useCallback((p?: Partial<TaskInput>) => {
     setEditing(null);
+    setPrefill(p && typeof p === "object" && "titulo" in p ? p : null);
     setFormKey((k) => k + 1);
     setOpen(true);
   }, []);
@@ -82,7 +84,7 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
         dias_do_mes: editing.dias_do_mes,
         goal_id: editing.goal_id,
       }
-    : emptyTask(categories[0]?.id ?? null);
+    : { ...emptyTask(categories[0]?.id ?? null), ...(prefill ?? {}) };
 
   const goalInitial: GoalFormValue = editingGoal
     ? {
