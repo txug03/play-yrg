@@ -29,6 +29,20 @@
       "when": 1795001130840,
       "tag": "0003_phase4_period_xp",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795005919724,
+      "tag": "0004_phase5_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795006088320,
+      "tag": "0005_phase6_social_ai",
+      "breakpoints": true
     }
   ]
 }

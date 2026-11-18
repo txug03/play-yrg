@@ -86,6 +86,104 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_conversations: {
+        Row: {
+          criado_em: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ai_messages: {
+        Row: {
+          conteudo: string
+          conversation_id: string
+          criado_em: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          conteudo: string
+          conversation_id: string
+          criado_em?: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          conteudo?: string
+          conversation_id?: string
+          criado_em?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "ai_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_usage: {
+        Row: {
+          acao: string
+          contagem: number
+          data: string
+          user_id: string
+        }
+        Insert: {
+          acao: string
+          contagem?: number
+          data: string
+          user_id: string
+        }
+        Update: {
+          acao?: string
+          contagem?: number
+          data?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      ai_weekly_reviews: {
+        Row: {
+          conteudo: Json
+          criado_em: string
+          idioma: string
+          semana_inicio: string
+          user_id: string
+        }
+        Insert: {
+          conteudo: Json
+          criado_em?: string
+          idioma?: string
+          semana_inicio: string
+          user_id: string
+        }
+        Update: {
+          conteudo?: Json
+          criado_em?: string
+          idioma?: string
+          semana_inicio?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       boss_catalog: {
         Row: {
           active: boolean
@@ -293,6 +391,133 @@ export type Database = {
         }
         Relationships: []
       }
+      duo_results: {
+        Row: {
+          conseguido: boolean
+          criado_em: string
+          dias_a: number
+          dias_b: number
+          id: string
+          partnership_id: string
+          semana_inicio: string
+          user_a: string
+          user_b: string
+        }
+        Insert: {
+          conseguido: boolean
+          criado_em?: string
+          dias_a: number
+          dias_b: number
+          id?: string
+          partnership_id: string
+          semana_inicio: string
+          user_a: string
+          user_b: string
+        }
+        Update: {
+          conseguido?: boolean
+          criado_em?: string
+          dias_a?: number
+          dias_b?: number
+          id?: string
+          partnership_id?: string
+          semana_inicio?: string
+          user_a?: string
+          user_b?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "duo_results_partnership_id_fkey"
+            columns: ["partnership_id"]
+            isOneToOne: false
+            referencedRelation: "partnerships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feed_events: {
+        Row: {
+          criado_em: string
+          dados: Json
+          id: string
+          ref: string | null
+          tipo: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          dados?: Json
+          id?: string
+          ref?: string | null
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          dados?: Json
+          id?: string
+          ref?: string | null
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      feed_reactions: {
+        Row: {
+          criado_em: string
+          emoji: string
+          event_id: string
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          emoji: string
+          event_id: string
+          user_id?: string
+        }
+        Update: {
+          criado_em?: string
+          emoji?: string
+          event_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_reactions_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "feed_events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      friendships: {
+        Row: {
+          addressee_id: string
+          criado_em: string
+          estado: string
+          id: string
+          requester_id: string
+          respondido_em: string | null
+        }
+        Insert: {
+          addressee_id: string
+          criado_em?: string
+          estado?: string
+          id?: string
+          requester_id: string
+          respondido_em?: string | null
+        }
+        Update: {
+          addressee_id?: string
+          criado_em?: string
+          estado?: string
+          id?: string
+          requester_id?: string
+          respondido_em?: string | null
+        }
+        Relationships: []
+      }
       goal_milestones: {
         Row: {
           concluido: boolean
@@ -435,6 +660,135 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_log: {
+        Row: {
+          data: string
+          enviada_em: string
+          id: string
+          referencia: string
+          tipo: string
+          user_id: string
+        }
+        Insert: {
+          data: string
+          enviada_em?: string
+          id?: string
+          referencia?: string
+          tipo: string
+          user_id: string
+        }
+        Update: {
+          data?: string
+          enviada_em?: string
+          id?: string
+          referencia?: string
+          tipo?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notification_settings: {
+        Row: {
+          alerta_noite: boolean
+          amizades: boolean
+          ativo: boolean
+          atualizado_em: string
+          empurroes: boolean
+          hora_alerta_noite: string
+          hora_resumo_manha: string
+          lembrete_tarefas: boolean
+          resumo_manha: boolean
+          revisao_semanal: boolean
+          silencio_fim: string
+          silencio_inicio: string
+          user_id: string
+        }
+        Insert: {
+          alerta_noite?: boolean
+          amizades?: boolean
+          ativo?: boolean
+          atualizado_em?: string
+          empurroes?: boolean
+          hora_alerta_noite?: string
+          hora_resumo_manha?: string
+          lembrete_tarefas?: boolean
+          resumo_manha?: boolean
+          revisao_semanal?: boolean
+          silencio_fim?: string
+          silencio_inicio?: string
+          user_id?: string
+        }
+        Update: {
+          alerta_noite?: boolean
+          amizades?: boolean
+          ativo?: boolean
+          atualizado_em?: string
+          empurroes?: boolean
+          hora_alerta_noite?: string
+          hora_resumo_manha?: string
+          lembrete_tarefas?: boolean
+          resumo_manha?: boolean
+          revisao_semanal?: boolean
+          silencio_fim?: string
+          silencio_inicio?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      nudges: {
+        Row: {
+          criado_em: string
+          from_user: string
+          id: string
+          tipo: string
+          to_user: string
+        }
+        Insert: {
+          criado_em?: string
+          from_user: string
+          id?: string
+          tipo: string
+          to_user: string
+        }
+        Update: {
+          criado_em?: string
+          from_user?: string
+          id?: string
+          tipo?: string
+          to_user?: string
+        }
+        Relationships: []
+      }
+      partnerships: {
+        Row: {
+          aceite_em: string | null
+          criado_em: string
+          estado: string
+          id: string
+          terminada_em: string | null
+          user_a: string
+          user_b: string
+        }
+        Insert: {
+          aceite_em?: string | null
+          criado_em?: string
+          estado?: string
+          id?: string
+          terminada_em?: string | null
+          user_a: string
+          user_b: string
+        }
+        Update: {
+          aceite_em?: string | null
+          criado_em?: string
+          estado?: string
+          id?: string
+          terminada_em?: string | null
+          user_a?: string
+          user_b?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar: string
@@ -445,10 +799,13 @@ export type Database = {
           freeze_dia: string | null
           freeze_streak: number
           fuso_horario: string
+          ia_consentimento: boolean
+          ia_consentimento_em: string | null
           id: string
           idioma: string
           minimo_streak: number
           moedas: number
+          mostrar_nos_rankings: boolean
           nivel: number
           nome: string
           onboarded: boolean
@@ -457,6 +814,8 @@ export type Database = {
           ultima_semana_vista: string | null
           ultimo_dia_avaliado: string | null
           ultimo_dia_completo: string | null
+          username: string | null
+          visibilidade_perfil: string
           xp_total: number
         }
         Insert: {
@@ -468,10 +827,13 @@ export type Database = {
           freeze_dia?: string | null
           freeze_streak?: number
           fuso_horario?: string
+          ia_consentimento?: boolean
+          ia_consentimento_em?: string | null
           id: string
           idioma?: string
           minimo_streak?: number
           moedas?: number
+          mostrar_nos_rankings?: boolean
           nivel?: number
           nome?: string
           onboarded?: boolean
@@ -480,6 +842,8 @@ export type Database = {
           ultima_semana_vista?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
+          username?: string | null
+          visibilidade_perfil?: string
           xp_total?: number
         }
         Update: {
@@ -491,10 +855,13 @@ export type Database = {
           freeze_dia?: string | null
           freeze_streak?: number
           fuso_horario?: string
+          ia_consentimento?: boolean
+          ia_consentimento_em?: string | null
           id?: string
           idioma?: string
           minimo_streak?: number
           moedas?: number
+          mostrar_nos_rankings?: boolean
           nivel?: number
           nome?: string
           onboarded?: boolean
@@ -503,7 +870,42 @@ export type Database = {
           ultima_semana_vista?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
+          username?: string | null
+          visibilidade_perfil?: string
           xp_total?: number
+        }
+        Relationships: []
+      }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          criado_em: string
+          endpoint: string
+          id: string
+          p256dh: string
+          ultimo_sucesso: string | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          auth: string
+          criado_em?: string
+          endpoint: string
+          id?: string
+          p256dh: string
+          ultimo_sucesso?: string | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Update: {
+          auth?: string
+          criado_em?: string
+          endpoint?: string
+          id?: string
+          p256dh?: string
+          ultimo_sucesso?: string | null
+          user_agent?: string | null
+          user_id?: string
         }
         Relationships: []
       }
@@ -794,6 +1196,36 @@ export type Database = {
         }
         Relationships: []
       }
+      weekly_rewards: {
+        Row: {
+          criado_em: string
+          lugar: number
+          moedas: number
+          participantes: number
+          semana_inicio: string
+          user_id: string
+          visto_em: string | null
+        }
+        Insert: {
+          criado_em?: string
+          lugar: number
+          moedas: number
+          participantes: number
+          semana_inicio: string
+          user_id: string
+          visto_em?: string | null
+        }
+        Update: {
+          criado_em?: string
+          lugar?: number
+          moedas?: number
+          participantes?: number
+          semana_inicio?: string
+          user_id?: string
+          visto_em?: string | null
+        }
+        Relationships: []
+      }
       xp_activity: {
         Row: {
           day: string
@@ -826,6 +1258,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ack_weekly_reward: { Args: { _week: string }; Returns: undefined }
       add_coins: {
         Args: {
           _delta: number
@@ -838,24 +1271,73 @@ export type Database = {
         }
         Returns: number
       }
+      ai_consume: { Args: { _acao: string; _uid: string }; Returns: number }
+      ai_context: { Args: { _uid: string }; Returns: Json }
+      ai_limits: { Args: never; Returns: Json }
+      ai_period: { Args: { _acao: string }; Returns: string }
+      ai_refund: { Args: { _acao: string; _uid: string }; Returns: undefined }
+      ai_status: { Args: never; Returns: Json }
       apply_xp: { Args: { _delta: number; _uid: string }; Returns: Json }
+      block_user: { Args: { _user: string }; Returns: undefined }
+      blocked_between: { Args: { _a: string; _b: string }; Returns: boolean }
       buy_item: { Args: { _item: string }; Returns: Json }
+      cancel_friend_request: { Args: { _id: string }; Returns: undefined }
+      claim_notification: {
+        Args: { _dia: string; _ref: string; _tipo: string; _uid: string }
+        Returns: boolean
+      }
       coins_for: {
         Args: { _d: Database["public"]["Enums"]["dificuldade"] }
         Returns: number
       }
       complete_comeback_mission: { Args: { _id: string }; Returns: Json }
+      duo_settle: { Args: { _uid: string }; Returns: undefined }
+      end_partnership: { Args: { _id: string }; Returns: undefined }
+      end_partnerships_between: {
+        Args: { _a: string; _b: string }
+        Returns: undefined
+      }
       equip_item: { Args: { _item: string; _on: boolean }; Returns: Json }
+      friend_profile: { Args: { _user: string }; Returns: Json }
+      friends_between: { Args: { _a: string; _b: string }; Returns: boolean }
+      get_feed: { Args: never; Returns: Json }
       goal_check_completion: { Args: { _goal: string }; Returns: number }
       goal_recalc_milestones: { Args: { _goal: string }; Returns: undefined }
       goal_xp_for: {
         Args: { _t: Database["public"]["Enums"]["goal_tamanho"] }
         Returns: number
       }
+      in_quiet_hours: {
+        Args: { _end: string; _start: string; _t: string }
+        Returns: boolean
+      }
+      invite_partner: { Args: { _user: string }; Returns: undefined }
       is_month_day: { Args: { _d: string; _days: number[] }; Returns: boolean }
+      is_my_friend: { Args: { _other: string }; Returns: boolean }
+      leaderboard: {
+        Args: { _metric?: string; _offset?: number }
+        Returns: Json
+      }
       level_from_xp: { Args: { _xp: number }; Returns: number }
+      lisbon_day_start: { Args: never; Returns: string }
+      lisbon_week: { Args: { _offset?: number }; Returns: string }
       local_today: { Args: { _tz: string }; Returns: string }
+      mini_card: { Args: { _uid: string }; Returns: Json }
+      my_friends: { Args: never; Returns: Json }
+      my_partner: { Args: { _uid: string }; Returns: string }
+      notifications_due: {
+        Args: { _now?: string }
+        Returns: {
+          dia: string
+          idioma: string
+          payload: Json
+          referencia: string
+          tipo: string
+          user_id: string
+        }[]
+      }
       open_daily_chest: { Args: never; Returns: Json }
+      partner_status: { Args: never; Returns: Json }
       period_days: {
         Args: { _from: string; _to: string }
         Returns: {
@@ -881,11 +1363,43 @@ export type Database = {
         Args: { _id: string; _redeemed?: boolean }
         Returns: undefined
       }
+      relation_with: { Args: { _other: string; _uid: string }; Returns: string }
+      remove_friend: { Args: { _user: string }; Returns: undefined }
+      respond_friend_request: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
+      }
+      respond_partner: {
+        Args: { _accept: boolean; _id: string }
+        Returns: undefined
+      }
+      search_users: { Args: { _q: string }; Returns: Json }
+      send_friend_request: { Args: { _username: string }; Returns: Json }
+      send_nudge: { Args: { _tipo: string }; Returns: Json }
+      set_ai_consent: {
+        Args: { _delete_history?: boolean; _on: boolean }
+        Returns: undefined
+      }
       set_goal_archived: {
         Args: { _archived: boolean; _goal: string }
         Returns: undefined
       }
       set_goal_value: { Args: { _goal: string; _valor: number }; Returns: Json }
+      set_username: { Args: { _u: string }; Returns: Json }
+      settle_weekly_reward: { Args: { _uid: string }; Returns: undefined }
+      social_card: { Args: { _uid: string }; Returns: Json }
+      social_notifications_due: {
+        Args: { _now?: string }
+        Returns: {
+          dia: string
+          idioma: string
+          payload: Json
+          referencia: string
+          tipo: string
+          user_id: string
+        }[]
+      }
+      social_sync: { Args: never; Returns: Json }
       start_comeback: { Args: never; Returns: string }
       sync_streak: { Args: never; Returns: Json }
       tasks_due_count: {
@@ -894,7 +1408,10 @@ export type Database = {
       }
       toggle_milestone: { Args: { _id: string }; Returns: Json }
       toggle_task: { Args: { _task_id: string }; Returns: Json }
+      unblock_user: { Args: { _user: string }; Returns: undefined }
       use_streak_freeze: { Args: never; Returns: Json }
+      user_by_username: { Args: { _u: string }; Returns: Json }
+      username_available: { Args: { _u: string }; Returns: boolean }
       week_start: { Args: { _d: string }; Returns: string }
       xp_for: {
         Args: { _d: Database["public"]["Enums"]["dificuldade"] }

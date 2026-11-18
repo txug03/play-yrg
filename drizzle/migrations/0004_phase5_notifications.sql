@@ -95,8 +95,8 @@ BEGIN
            AND NOT coalesce((SELECT cumprido FROM daily_summaries d WHERE d.user_id = r.user_id AND d.data = ld), false)
            AND NOT EXISTS (SELECT 1 FROM notification_log l WHERE l.user_id = r.user_id AND l.tipo = 'noite' AND l.data = ld) THEN
           need := greatest(ceil(due * r.minimo_streak / 100.0)::int - done, 1);
-          RETURN NEXT (r.user_id, r.lang, 'noite'::text, ''::text, ld,
-            jsonb_build_object('faltam', need, 'streak', r.streak_atual, 'congelamentos', r.congelamentos, 'badge', greatest(due - done, 0)));
+          RETURN QUERY SELECT r.user_id, r.lang, 'noite'::text, ''::text, ld,
+            jsonb_build_object('faltam', need, 'streak', r.streak_atual, 'congelamentos', r.congelamentos, 'badge', greatest(due - done, 0));
         END IF;
         IF r.resumo_manha AND tm >= r.hora_resumo_manha AND tm < r.hora_resumo_manha + interval '30 minutes'
            AND NOT EXISTS (SELECT 1 FROM notification_log l WHERE l.user_id = r.user_id AND l.tipo = 'manha' AND l.data = ld) THEN
@@ -105,8 +105,8 @@ BEGIN
               AND extract(dow FROM ld)::smallint = ANY(t.dias_da_semana)
               AND NOT EXISTS (SELECT 1 FROM task_completions c WHERE c.task_id = t.id AND c.data = ld)
             ORDER BY t.dificuldade DESC, t.criado_em LIMIT 1;
-          RETURN NEXT (r.user_id, r.lang, 'manha'::text, ''::text, ld,
-            jsonb_build_object('total', due, 'principal', hard.titulo, 'badge', greatest(due - done, 0)));
+          RETURN QUERY SELECT r.user_id, r.lang, 'manha'::text, ''::text, ld,
+            jsonb_build_object('total', due, 'principal', hard.titulo, 'badge', greatest(due - done, 0));
         END IF;
       END IF;
     END IF;
