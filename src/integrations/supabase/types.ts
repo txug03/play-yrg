@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      achievement_catalog: {
+        Row: {
+          category: string
+          icon: string
+          id: string
+          metric: string
+          sort_order: number
+          target: number
+        }
+        Insert: {
+          category: string
+          icon?: string
+          id: string
+          metric: string
+          sort_order?: number
+          target: number
+        }
+        Update: {
+          category?: string
+          icon?: string
+          id?: string
+          metric?: string
+          sort_order?: number
+          target?: number
+        }
+        Relationships: []
+      }
+      activity_schedule: {
+        Row: {
+          category_id: string | null
+          category_name: string | null
+          day: string
+          expected: number
+          period: string
+          task_id: string
+          user_id: string
+        }
+        Insert: {
+          category_id?: string | null
+          category_name?: string | null
+          day: string
+          expected?: number
+          period: string
+          task_id: string
+          user_id: string
+        }
+        Update: {
+          category_id?: string | null
+          category_name?: string | null
+          day?: string
+          expected?: number
+          period?: string
+          task_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      activity_visits: {
+        Row: {
+          day: string
+          user_id: string
+        }
+        Insert: {
+          day: string
+          user_id: string
+        }
+        Update: {
+          day?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      boss_catalog: {
+        Row: {
+          active: boolean
+          id: string
+          target: number
+        }
+        Insert: {
+          active?: boolean
+          id: string
+          target?: number
+        }
+        Update: {
+          active?: boolean
+          id?: string
+          target?: number
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           cor: string
@@ -581,6 +671,35 @@ export type Database = {
           },
         ]
       }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          seen_at: string | null
+          unlocked_at: string
+          user_id: string
+        }
+        Insert: {
+          achievement_id: string
+          seen_at?: string | null
+          unlocked_at?: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          seen_at?: string | null
+          unlocked_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_achievements_achievement_id_fkey"
+            columns: ["achievement_id"]
+            isOneToOne: false
+            referencedRelation: "achievement_catalog"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_items: {
         Row: {
           criado_em: string
@@ -606,6 +725,101 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      weekly_boss_runs: {
+        Row: {
+          boss_id: string
+          defeated_at: string | null
+          reward_coins: number
+          reward_xp: number
+          seen_at: string | null
+          target: number
+          user_id: string
+          week: string
+        }
+        Insert: {
+          boss_id: string
+          defeated_at?: string | null
+          reward_coins?: number
+          reward_xp?: number
+          seen_at?: string | null
+          target?: number
+          user_id: string
+          week: string
+        }
+        Update: {
+          boss_id?: string
+          defeated_at?: string | null
+          reward_coins?: number
+          reward_xp?: number
+          seen_at?: string | null
+          target?: number
+          user_id?: string
+          week?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "weekly_boss_runs_boss_id_fkey"
+            columns: ["boss_id"]
+            isOneToOne: false
+            referencedRelation: "boss_catalog"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      weekly_reviews: {
+        Row: {
+          obstacle: string
+          priority: string
+          updated_at: string
+          user_id: string
+          victory: string
+          week: string
+        }
+        Insert: {
+          obstacle?: string
+          priority?: string
+          updated_at?: string
+          user_id?: string
+          victory?: string
+          week: string
+        }
+        Update: {
+          obstacle?: string
+          priority?: string
+          updated_at?: string
+          user_id?: string
+          victory?: string
+          week?: string
+        }
+        Relationships: []
+      }
+      xp_activity: {
+        Row: {
+          day: string
+          delta: number
+          historical: boolean
+          id: string
+          recorded_at: string
+          user_id: string
+        }
+        Insert: {
+          day: string
+          delta: number
+          historical?: boolean
+          id?: string
+          recorded_at?: string
+          user_id: string
+        }
+        Update: {
+          day?: string
+          delta?: number
+          historical?: boolean
+          id?: string
+          recorded_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
@@ -652,6 +866,17 @@ export type Database = {
           xp: number
         }[]
       }
+      phase4_achievements: { Args: never; Returns: Json }
+      phase4_ack: {
+        Args: { _achievements: string[]; _bosses: string[] }
+        Returns: undefined
+      }
+      phase4_boss: { Args: { _uid: string }; Returns: undefined }
+      phase4_boss_history: { Args: never; Returns: Json }
+      phase4_metrics: { Args: { _uid: string }; Returns: Json }
+      phase4_stats: { Args: { _from: string; _to: string }; Returns: Json }
+      phase4_sync: { Args: never; Returns: Json }
+      phase4_unlock: { Args: { _uid: string }; Returns: undefined }
       redeem_life_reward: {
         Args: { _id: string; _redeemed?: boolean }
         Returns: undefined

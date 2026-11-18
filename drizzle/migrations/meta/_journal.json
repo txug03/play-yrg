@@ -15,6 +15,20 @@
       "when": 1792744631342,
       "tag": "0001_phase4_progression",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795001120430,
+      "tag": "0002_phase4_statistics",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795001130840,
+      "tag": "0003_phase4_period_xp",
+      "breakpoints": true
     }
   ]
 }
