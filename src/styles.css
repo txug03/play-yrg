@@ -220,9 +220,6 @@
 }
 
 /* ---------- Phase 3: shop colour themes (equipped via profile) ---------- */
-[data-theme="emerald"] { --accent: oklch(0.68 0.1 160); }
-[data-theme="sunset"] { --accent: oklch(0.68 0.11 40); }
-[data-theme="ice"] { --accent: oklch(0.7 0.09 235); }
 @keyframes chest-shake {
   0%, 100% { transform: rotate(0); }
   25% { transform: rotate(-4deg); }
@@ -280,3 +277,107 @@
   45% { transform: rotate(360deg); opacity: 0; }
   100% { transform: rotate(360deg); opacity: 0; }
 }
+
+/* ---------- Cosmetics part 2: shop themes as token sets (data-cosmetic-theme on any element) ---------- */
+[data-cosmetic-theme="ocean"] {
+  --accent: #1F7AB0; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #1F7AB0); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #1F7AB0); --card: color-mix(in oklab, oklch(1 0 0) 97%, #1F7AB0); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #1F7AB0); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #1F7AB0);
+}
+.dark[data-cosmetic-theme="ocean"], .dark [data-cosmetic-theme="ocean"] {
+  --accent: #4FA8D8; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #4FA8D8); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #4FA8D8); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #4FA8D8); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #4FA8D8); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #4FA8D8);
+}
+[data-cosmetic-theme="forest"] {
+  --accent: #287A4C; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #287A4C); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #287A4C); --card: color-mix(in oklab, oklch(1 0 0) 97%, #287A4C); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #287A4C); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #287A4C);
+}
+.dark[data-cosmetic-theme="forest"], .dark [data-cosmetic-theme="forest"] {
+  --accent: #6BBF8A; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #6BBF8A); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #6BBF8A); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #6BBF8A); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #6BBF8A); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #6BBF8A);
+}
+[data-cosmetic-theme="sunset"] {
+  --accent: #B85A1A; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #B85A1A); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #B85A1A); --card: color-mix(in oklab, oklch(1 0 0) 97%, #B85A1A); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #B85A1A); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #B85A1A);
+}
+.dark[data-cosmetic-theme="sunset"], .dark [data-cosmetic-theme="sunset"] {
+  --accent: #F2994A; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #F2994A); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F2994A); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F2994A); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F2994A); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F2994A);
+}
+[data-cosmetic-theme="sakura"] {
+  --accent: #B84D72; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #B84D72); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #B84D72); --card: color-mix(in oklab, oklch(1 0 0) 97%, #B84D72); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #B84D72); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #B84D72);
+}
+.dark[data-cosmetic-theme="sakura"], .dark [data-cosmetic-theme="sakura"] {
+  --accent: #F29BB8; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #F29BB8); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F29BB8); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F29BB8); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F29BB8); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F29BB8);
+}
+[data-cosmetic-theme="midnight"] {
+  --accent: #4456D6; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #4456D6); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #4456D6); --card: color-mix(in oklab, oklch(1 0 0) 97%, #4456D6); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #4456D6); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #4456D6);
+}
+.dark[data-cosmetic-theme="midnight"], .dark [data-cosmetic-theme="midnight"] {
+  --accent: #7C8CFF; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #7C8CFF); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #7C8CFF); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #7C8CFF); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #7C8CFF); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #7C8CFF);
+}
+[data-cosmetic-theme="amber"] {
+  --accent: #8F6A08; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #8F6A08); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #8F6A08); --card: color-mix(in oklab, oklch(1 0 0) 97%, #8F6A08); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #8F6A08); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #8F6A08);
+}
+.dark[data-cosmetic-theme="amber"], .dark [data-cosmetic-theme="amber"] {
+  --accent: #E8B84B; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #E8B84B); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #E8B84B); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #E8B84B); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #E8B84B); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #E8B84B);
+}
+[data-cosmetic-theme="lava"] {
+  --accent: #CC3F30; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #CC3F30); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #CC3F30); --card: color-mix(in oklab, oklch(1 0 0) 97%, #CC3F30); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #CC3F30); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #CC3F30);
+}
+.dark[data-cosmetic-theme="lava"], .dark [data-cosmetic-theme="lava"] {
+  --accent: #F26B5B; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #F26B5B); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F26B5B); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #F26B5B); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F26B5B); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #F26B5B);
+}
+[data-cosmetic-theme="mint"] {
+  --accent: #177F72; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #177F72); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #177F72); --card: color-mix(in oklab, oklch(1 0 0) 97%, #177F72); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #177F72); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #177F72);
+}
+.dark[data-cosmetic-theme="mint"], .dark [data-cosmetic-theme="mint"] {
+  --accent: #5ED1C1; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #5ED1C1); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #5ED1C1); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #5ED1C1); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #5ED1C1); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #5ED1C1);
+}
+[data-cosmetic-theme="terminal"] {
+  --accent: #15803D; --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, #15803D); --surface: color-mix(in oklab, oklch(1 0 0) 97%, #15803D); --card: color-mix(in oklab, oklch(1 0 0) 97%, #15803D); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #15803D); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, #15803D);
+}
+.dark[data-cosmetic-theme="terminal"], .dark [data-cosmetic-theme="terminal"] {
+  --accent: #4ADE80; --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, #4ADE80); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #4ADE80); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, #4ADE80); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #4ADE80); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, #4ADE80);
+}
+[data-cosmetic-theme="emerald"] {
+  --accent: oklch(0.5 0.1 160); --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, oklch(0.5 0.1 160)); --surface: color-mix(in oklab, oklch(1 0 0) 97%, oklch(0.5 0.1 160)); --card: color-mix(in oklab, oklch(1 0 0) 97%, oklch(0.5 0.1 160)); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, oklch(0.5 0.1 160)); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, oklch(0.5 0.1 160));
+}
+.dark[data-cosmetic-theme="emerald"], .dark [data-cosmetic-theme="emerald"] {
+  --accent: oklch(0.68 0.1 160); --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, oklch(0.68 0.1 160)); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, oklch(0.68 0.1 160)); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, oklch(0.68 0.1 160)); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, oklch(0.68 0.1 160)); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, oklch(0.68 0.1 160));
+}
+[data-cosmetic-theme="ice"] {
+  --accent: oklch(0.5 0.1 235); --accent-foreground: #ffffff;
+  --background: color-mix(in oklab, oklch(0.985 0 0) 97%, oklch(0.5 0.1 235)); --surface: color-mix(in oklab, oklch(1 0 0) 97%, oklch(0.5 0.1 235)); --card: color-mix(in oklab, oklch(1 0 0) 97%, oklch(0.5 0.1 235)); --popover: color-mix(in oklab, oklch(0.97 0.002 286) 97%, oklch(0.5 0.1 235)); --surface-raised: color-mix(in oklab, oklch(0.97 0.002 286) 97%, oklch(0.5 0.1 235));
+}
+.dark[data-cosmetic-theme="ice"], .dark [data-cosmetic-theme="ice"] {
+  --accent: oklch(0.7 0.09 235); --accent-foreground: #111113;
+  --background: color-mix(in oklab, oklch(0.155 0.004 286) 96%, oklch(0.7 0.09 235)); --surface: color-mix(in oklab, oklch(0.185 0.004 286) 96%, oklch(0.7 0.09 235)); --card: color-mix(in oklab, oklch(0.185 0.004 286) 96%, oklch(0.7 0.09 235)); --popover: color-mix(in oklab, oklch(0.215 0.005 286) 96%, oklch(0.7 0.09 235)); --surface-raised: color-mix(in oklab, oklch(0.215 0.005 286) 96%, oklch(0.7 0.09 235));
+}
+[data-cosmetic-theme="graphite"] { --accent: #111113; --accent-foreground: #fafafa; }
+.dark[data-cosmetic-theme="graphite"], .dark [data-cosmetic-theme="graphite"] { --accent: #EDEDEF; --accent-foreground: #111113; }
+[data-cosmetic-theme="terminal"] { --font-display: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace; }
+[data-cosmetic-theme="terminal"] h1, [data-cosmetic-theme="terminal"] h2, [data-cosmetic-theme="terminal"] h3, [data-cosmetic-theme="terminal"] .font-display { font-family: var(--font-display); }
+
+/* Effect thumbnails in the shop: short looping dots */
+.fx-dot { position: absolute; width: 5px; height: 5px; border-radius: 9999px; opacity: 0; animation: 1.6s ease-out infinite; }
+.fx-up { bottom: 6px; animation-name: fx-up; }
+.fx-down { top: 6px; animation-name: fx-down; }
+.fx-burst { top: 50%; animation-name: fx-burst; }
+@keyframes fx-up { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-44px); opacity: 0; } }
+@keyframes fx-down { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(44px); opacity: 0; } }
+@keyframes fx-burst { 0% { transform: scale(0.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-dot { animation: none; opacity: 0.8; } }

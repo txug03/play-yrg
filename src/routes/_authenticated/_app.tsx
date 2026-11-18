@@ -1,3 +1,6 @@
+import { COSMETIC_THEME_KEY, setEquipped, stopPreview, themeKeyOf, useCosmeticRuntime } from "@/lib/cosmetic-runtime";
+import { applyTheme, getThemePref } from "@/lib/theme";
+import { PreviewBar } from "@/components/cosmetics/PreviewBar";
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -30,6 +33,7 @@ function AppLayout() {
   );
 }
 
+
 function Shell() {
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -45,15 +49,35 @@ function Shell() {
     if (isLang(profile.idioma)) applyLanguage(profile.idioma);
   }, [profile, navigate]);
 
-  const theme = equippedOf(profile).tema?.replace("theme_", "");
+  const eqp = equippedOf(profile);
+  const rt = useCosmeticRuntime();
+  useEffect(() => {
+    if (profile) setEquipped({ tema: eqp.tema, efeito: eqp.efeito, som: eqp.som });
+  }, [profile, eqp.tema, eqp.efeito, eqp.som]);
+  // Applies the previewed or equipped theme token set; only the equipped one is remembered for a flash-free boot.
+  const activeTheme = themeKeyOf(rt.preview?.categoria === "tema" ? rt.preview.id : rt.equipped.tema);
   useEffect(() => {
     const root = document.documentElement;
-    if (theme) root.dataset["theme"] = theme;
-    else delete root.dataset["theme"];
-    return () => {
-      delete root.dataset["theme"];
-    };
-  }, [theme]);
+    if (activeTheme) root.dataset["cosmeticTheme"] = activeTheme;
+    else delete root.dataset["cosmeticTheme"];
+  }, [activeTheme]);
+  useEffect(() => {
+    if (!profile) return;
+    const k = themeKeyOf(eqp.tema);
+    if (k) localStorage.setItem(COSMETIC_THEME_KEY, k);
+    else localStorage.removeItem(COSMETIC_THEME_KEY);
+  }, [profile, eqp.tema]);
+  useEffect(() => {
+    if (rt.previewDark === null) applyTheme(getThemePref());
+    else document.documentElement.classList.toggle("dark", rt.previewDark);
+  }, [rt.previewDark]);
+  useEffect(
+    () => () => {
+      stopPreview();
+      delete document.documentElement.dataset["cosmeticTheme"];
+    },
+    [],
+  );
 
   useEffect(() => {
     if (synced.current) return;
@@ -116,6 +140,7 @@ function Shell() {
   return (
     <div className="min-h-screen">
       <ProgressionSync />
+      <PreviewBar />
       <AppBadge />
       <SideNav onNewTask={openNew} />
       <main className="pb-28 md:pb-10 md:pl-20 lg:pl-64">

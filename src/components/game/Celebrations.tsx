@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { LevelUpOverlay } from "./LevelUpOverlay";
 import { useFormat } from "@/hooks/use-format";
+import { playEffect } from "@/lib/effects";
+import { playSound } from "@/lib/sounds";
 
 type Result = { leveled_up?: boolean; nivel?: number; goal_completed?: boolean; goal_xp?: number };
 type Ctx = { celebrate: (r: Result, goalTitle?: string) => void };
@@ -15,15 +17,9 @@ export function useCelebrate() {
   return ctx.celebrate;
 }
 
+/** Plays the equipped (or previewed) celebration effect; classic confetti by default. */
 export function fireConfetti(big = false) {
-  void import("canvas-confetti").then(({ default: confetti }) => {
-    const colors = ["#8b7cf6", "#a1a1a8", "#ededef"];
-    confetti({ particleCount: big ? 60 : 23, spread: big ? 110 : 70, origin: { y: 0.6 }, colors });
-    if (big) {
-      setTimeout(() => confetti({ particleCount: 33, angle: 60, spread: 80, origin: { x: 0 }, colors }), 250);
-      setTimeout(() => confetti({ particleCount: 33, angle: 120, spread: 80, origin: { x: 1 }, colors }), 450);
-    }
-  });
+  playEffect(big ? "big" : "small");
 }
 
 export function CelebrationProvider({ children }: { children: ReactNode }) {
@@ -62,6 +58,7 @@ function GoalCompleteOverlay({ title, xp, onClose }: { title: string; xp: number
   const { num } = useFormat();
   useEffect(() => {
     fireConfetti(true);
+    playSound("achievement");
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

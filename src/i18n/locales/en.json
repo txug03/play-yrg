@@ -278,7 +278,24 @@
     "themeDark": "Dark",
     "themeLight": "Light",
     "themeSystem": "System",
-    "toggleTheme": "Switch theme"
+    "toggleTheme": "Switch theme",
+    "sound": {
+      "title": "Sound",
+      "mute": "Mute sounds",
+      "volume": "Volume"
+    },
+    "equipped": {
+      "title": "Equipped",
+      "current": "(current)",
+      "toShop": "Go to shop",
+      "default": {
+        "tema": "Default (free)",
+        "efeito": "Classic confetti (free)",
+        "som": "Minimal (free)",
+        "moldura": "No frame",
+        "titulo": "Level title"
+      }
+    }
   },
   "onboarding": {
     "step": "Step {{n}} of {{total}}",
@@ -955,6 +972,98 @@
       "title_you_vs_you": {
         "name": "Me vs Me",
         "desc": "Special title shown under your name."
+      },
+      "theme_ocean": {
+        "name": "Ocean",
+        "desc": "Deep, calm blue."
+      },
+      "theme_forest": {
+        "name": "Forest",
+        "desc": "Fresh forest green."
+      },
+      "theme_sakura": {
+        "name": "Sakura",
+        "desc": "Soft cherry-blossom pink."
+      },
+      "theme_mint": {
+        "name": "Mint",
+        "desc": "Cool aqua green."
+      },
+      "theme_amber": {
+        "name": "Amber",
+        "desc": "Warm gold."
+      },
+      "theme_midnight": {
+        "name": "Midnight",
+        "desc": "Night-time indigo."
+      },
+      "theme_lava": {
+        "name": "Lava",
+        "desc": "Intense red."
+      },
+      "theme_graphite": {
+        "name": "Graphite",
+        "desc": "Monochrome, no accent colour."
+      },
+      "theme_terminal": {
+        "name": "Terminal",
+        "desc": "Console green with monospaced numbers."
+      },
+      "effect_sparks": {
+        "name": "Sparks",
+        "desc": "Golden sparks that pop and fade."
+      },
+      "effect_coins": {
+        "name": "Coin rain",
+        "desc": "Coins falling with a gentle sway."
+      },
+      "effect_snow": {
+        "name": "Snow",
+        "desc": "Flakes drifting gently down."
+      },
+      "effect_petals": {
+        "name": "Petals",
+        "desc": "Floating pink petals."
+      },
+      "effect_fireworks": {
+        "name": "Fireworks",
+        "desc": "Bursts of colourful particles."
+      },
+      "effect_shooting_stars": {
+        "name": "Shooting stars",
+        "desc": "Bright streaks across the screen."
+      },
+      "effect_lightning": {
+        "name": "Lightning",
+        "desc": "Brief electric flashes at the edges."
+      },
+      "effect_bubbles": {
+        "name": "Bubbles",
+        "desc": "Bubbles that rise and pop."
+      },
+      "effect_shockwave": {
+        "name": "Shockwave",
+        "desc": "Rings of light expanding outward."
+      },
+      "sound_crystal": {
+        "name": "Crystal",
+        "desc": "Bright, high bells."
+      },
+      "sound_wood": {
+        "name": "Wood",
+        "desc": "Short marimba-like notes."
+      },
+      "sound_zen": {
+        "name": "Zen",
+        "desc": "Singing bowl and soft bells."
+      },
+      "sound_space": {
+        "name": "Space",
+        "desc": "Futuristic sweeps and pulses."
+      },
+      "sound_soft": {
+        "name": "Soft",
+        "desc": "Minimal, discreet taps."
       }
     },
     "tabOthers": "Others",
@@ -999,7 +1108,25 @@
     "equipNowText": "Do you want to equip «{{name}}» now?",
     "later": "Later",
     "errLevel": "You don't have the required level yet.",
-    "empty": "Nothing to show here."
+    "empty": "Nothing to show here.",
+    "pv": {
+      "region": "Preview",
+      "previewing": "Previewing:",
+      "exit": "Exit preview",
+      "back": "Back to shop",
+      "buy": "Buy · {{price}} 🪙",
+      "seeLight": "See light",
+      "seeDark": "See dark",
+      "replay": "Replay effect:",
+      "onCheck": "Check task",
+      "onLevel": "Level up",
+      "onGoal": "Goal completed",
+      "readOnly": "Preview: your tasks are read-only.",
+      "sampleTask": "Sample task",
+      "noXp": "no XP",
+      "listen": "Listen",
+      "stop": "Stop"
+    }
   },
   "lifeRewards": {
     "title": "Real-life rewards",

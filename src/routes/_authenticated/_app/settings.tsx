@@ -22,6 +22,7 @@ import {
 } from "@/hooks/use-game";
 import { AvatarPicker } from "@/components/game/AvatarPicker";
 import { ThemeSelect } from "@/components/game/ThemeControls";
+import { EquippedSummary, SoundControls } from "@/components/cosmetics/AppearanceSummary";
 import { LanguageSelect } from "@/components/game/LanguageSelect";
 import { CategoryDialog } from "@/components/game/CategoryDialog";
 import { useTaskDialog } from "@/components/game/TaskDialog";
@@ -137,6 +138,14 @@ function SettingsPage() {
       <Section title={t("settings.appearance")}>
         <Label className="mb-2 block text-[13px] text-muted-foreground">{t("settings.theme")}</Label>
         <ThemeSelect />
+        <div className="mt-5 border-t border-border pt-4">
+          <Label className="mb-3 block text-[13px] text-muted-foreground">{t("settings.sound.title")}</Label>
+          <SoundControls />
+        </div>
+        <div className="mt-5 border-t border-border pt-4">
+          <Label className="mb-3 block text-[13px] text-muted-foreground">{t("settings.equipped.title")}</Label>
+          <EquippedSummary profile={profile} />
+        </div>
       </Section>
 
       <Section title={t("settings.language")}>

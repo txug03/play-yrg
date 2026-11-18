@@ -8,7 +8,15 @@ export const RARITY_DOT: Record<Rarity, string> = {
   lendario: "#f59e0b",
 };
 export const AVATAR_COLLECTIONS = ["animals", "fantasy", "space", "nature", "energy", "fun"] as const;
-export const SHOP_TABS = ["avatar", "moldura", "titulo", "outros"] as const;
+export const SHOP_TABS = ["avatar", "moldura", "titulo", "tema", "efeito", "som"] as const;
 export type ShopTab = (typeof SHOP_TABS)[number];
 export const LEGACY_CATEGORIES = ["tema", "efeito", "som"];
 export const rarityRank = (r: string) => Math.max(0, RARITIES.indexOf(r as Rarity));
+export const RUNTIME_CATEGORIES = ["tema", "efeito", "som"] as const;
+/** Thumbnail hints for effect cards (colour + loop motion). */
+export const EFFECT_THUMB: Record<string, { color: string; motion: "up" | "down" | "burst" }> = {
+  sparks: { color: "#FFD66B", motion: "burst" }, coins: { color: "#E8B84B", motion: "down" }, snow: { color: "#FFFFFF", motion: "down" },
+  petals: { color: "#F29BB8", motion: "down" }, fireworks: { color: "#B58BFF", motion: "burst" }, shooting_stars: { color: "#FFFFFF", motion: "burst" },
+  lightning: { color: "#BFE3FF", motion: "burst" }, bubbles: { color: "#9FE7FF", motion: "up" }, shockwave: { color: "var(--accent)", motion: "burst" },
+  stars: { color: "#FFD66B", motion: "burst" }, hearts: { color: "#F29BB8", motion: "up" }, fire: { color: "#F2994A", motion: "up" },
+};

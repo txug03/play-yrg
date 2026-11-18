@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Lock } from "lucide-react";
+import { Lock, Square, Volume2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,7 +26,10 @@ import {
 } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
 import { economyError } from "@/components/game/Economy";
-import { AVATAR_COLLECTIONS, LEGACY_CATEGORIES, RARITY_DOT, SHOP_TABS, rarityRank, type Rarity, type ShopTab } from "@/lib/cosmetics";
+import { AVATAR_COLLECTIONS, EFFECT_THUMB, RARITY_DOT, RUNTIME_CATEGORIES, SHOP_TABS, rarityRank, type Rarity, type ShopTab } from "@/lib/cosmetics";
+import { shopReturn, startPreview, themeKeyOf, type RuntimeSlot } from "@/lib/cosmetic-runtime";
+import { effectKeyOf } from "@/lib/effects";
+import { playSample, playSound, stopSample } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { AvatarFrame } from "./AvatarFrame";
 import { PreviewPanel } from "./PreviewPanel";
@@ -45,8 +49,33 @@ function Thumb({ item, profile }: { item: ShopItem; profile: Profile }) {
         <span className="line-clamp-2 text-[10px] font-semibold leading-tight text-accent">{t(`shop.items.${item.id}.name`)}</span>
       </div>
     );
-  const icon = item.categoria === "tema" ? "🎨" : item.categoria === "som" ? (item.preview === "arcade" ? "👾" : "🔔") : item.preview;
-  return <div className={cn(box, "text-3xl")} data-theme={item.categoria === "tema" ? item.preview : undefined} aria-hidden>{icon}</div>;
+  if (item.categoria === "tema") return <ThemeMock themeKey={themeKeyOf(item.id)} />;
+  if (item.categoria === "efeito") {
+    const fx = EFFECT_THUMB[effectKeyOf(item.id) ?? ""] ?? { color: "var(--accent)", motion: "burst" as const };
+    return (
+      <div className={cn(box, "relative overflow-hidden")} aria-hidden>
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span key={i} className={`fx-dot fx-${fx.motion}`} style={{ backgroundColor: fx.color, left: `${12 + i * 14}%`, animationDelay: `${i * 0.18}s` }} />
+        ))}
+      </div>
+    );
+  }
+  return <div className={cn(box, "text-accent")} aria-hidden><Volume2 className="size-7" /></div>;
+}
+
+/** Mini mockup of the Today screen tinted with a theme's tokens. */
+export function ThemeMock({ themeKey, className }: { themeKey?: string | undefined; className?: string }) {
+  return (
+    <div data-cosmetic-theme={themeKey} className={cn("flex h-16 w-16 shrink-0 flex-col gap-1 rounded-lg border border-border bg-background p-1.5", className)} aria-hidden>
+      <div className="h-1 w-full rounded-full bg-muted"><div className="h-1 w-2/3 rounded-full bg-accent" /></div>
+      {[true, false, false].map((d, i) => (
+        <div key={i} className="flex items-center gap-1 rounded bg-card px-1 py-0.5">
+          <span className={cn("size-2 rounded-full border border-accent", d && "bg-accent")} />
+          <span className="h-1 flex-1 rounded bg-muted-foreground/40" />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export function ShopCatalog({ profile }: { profile: Profile }) {
@@ -56,7 +85,28 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
   const { data: owned = new Set<string>() } = useOwnedItems();
   const buy = usePurchaseCosmetic();
   const equip = useEquipCosmetic();
-  const [tab, setTab] = useState<ShopTab>("avatar");
+  const [tab, setTab] = useState<ShopTab>(() => {
+    const r = shopReturn.tab;
+    shopReturn.tab = null;
+    return r ?? "avatar";
+  });
+  const navigate = useNavigate();
+  const [playing, setPlaying] = useState<string | null>(null);
+  useEffect(() => () => stopSample(), []);
+  const listen = (it: ShopItem) => {
+    if (playing === it.id) {
+      stopSample();
+      setPlaying(null);
+      return;
+    }
+    const secs = playSample(it.id) ?? 0;
+    setPlaying(it.id);
+    setTimeout(() => setPlaying((p) => (p === it.id ? null : p)), secs * 1000);
+  };
+  const previewGlobal = (it: ShopItem) => {
+    startPreview({ id: it.id, categoria: it.categoria as RuntimeSlot, preco: it.preco });
+    navigate({ to: "/today" });
+  };
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("default");
   const [preview, setPreview] = useState<ShopItem | null>(null);
@@ -67,10 +117,9 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
 
   const isEquipped = (it: ShopItem) => (it.categoria === "avatar" ? profile.avatar === it.preview : eq[it.categoria] === it.id);
   const locked = (it: ShopItem) => !owned.has(it.id) && it.nivel_minimo != null && profile.nivel < it.nivel_minimo;
-  const hasLegacy = items.some((i) => LEGACY_CATEGORIES.includes(i.categoria));
 
   const list = useMemo(() => {
-    let l = items.filter((i) => (tab === "outros" ? LEGACY_CATEGORIES.includes(i.categoria) : i.categoria === tab));
+    let l = items.filter((i) => i.categoria === tab);
     if (filter === "tobuy") l = l.filter((i) => !owned.has(i.id));
     if (filter === "mine") l = l.filter((i) => owned.has(i.id));
     if (sort === "price") l = [...l].sort((a, b) => a.preco - b.preco);
@@ -84,6 +133,7 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
   async function onBuy(it: ShopItem) {
     try {
       await buy.mutateAsync(it.id);
+      playSound("purchase");
       setJustBought(it.id);
       setTimeout(() => setJustBought(null), 900);
       toast.success(t("shop.bought", { name: t(`shop.items.${it.id}.name`) }));
@@ -145,8 +195,14 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
             {it.animada && <> · {t("shop.animated")}</>}
           </p>
           <div className="mt-auto flex flex-wrap items-center justify-end gap-2 pt-1">
-            {!LEGACY_CATEGORIES.includes(it.categoria) && (
-              <Button size="sm" variant="ghost" onClick={() => setPreview(it)}>{t("shop.previewBtn")}</Button>
+            {it.categoria === "som" ? (
+              <Button size="sm" variant="ghost" aria-pressed={playing === it.id} onClick={() => listen(it)}>
+                {playing === it.id ? <><Square /> {t("shop.pv.stop")}</> : <><Volume2 /> {t("shop.pv.listen")}</>}
+              </Button>
+            ) : (
+              <Button size="sm" variant="ghost" onClick={() => ((RUNTIME_CATEGORIES as readonly string[]).includes(it.categoria) ? previewGlobal(it) : setPreview(it))}>
+                {t("shop.previewBtn")}
+              </Button>
             )}
             {actionFor(it)}
           </div>
@@ -162,8 +218,8 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
     <div className="space-y-5">
       <Tabs value={tab} onValueChange={(v) => setTab(v as ShopTab)}>
         <TabsList className="w-full justify-start overflow-x-auto sm:w-auto">
-          {SHOP_TABS.filter((s) => s !== "outros" || hasLegacy).map((s) => (
-            <TabsTrigger key={s} value={s}>{t(s === "outros" ? "shop.tabOthers" : `shop.categories.${s}`)}</TabsTrigger>
+          {SHOP_TABS.map((s) => (
+            <TabsTrigger key={s} value={s}>{t(`shop.categories.${s}`)}</TabsTrigger>
           ))}
         </TabsList>
       </Tabs>

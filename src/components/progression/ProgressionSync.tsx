@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { progressionRpc, type Notices } from "@/hooks/use-progression";
 import { useUserId } from "@/hooks/use-game";
 import { fireConfetti } from "@/components/game/Celebrations";
+import { playSound } from "@/lib/sounds";
 export function ProgressionSync() {
   const uid = useUserId();
   const qc = useQueryClient();
@@ -33,6 +34,7 @@ export function ProgressionSync() {
             { duration: 5000 },
           );
         }
+        if (achievements.length) playSound("achievement");
         if (achievements.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
           fireConfetti();
         for (const week of bosses) {

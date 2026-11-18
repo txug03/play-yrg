@@ -3,24 +3,19 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { titleKey } from "@/lib/game";
 import { useFormat } from "@/hooks/use-format";
+import { playEffect } from "@/lib/effects";
+import { playSound } from "@/lib/sounds";
 
 export function LevelUpOverlay({ level, onClose }: { level: number; onClose: () => void }) {
   const { t } = useTranslation();
   const { num } = useFormat();
 
   useEffect(() => {
-    let cancelled = false;
-    void import("canvas-confetti").then(({ default: confetti }) => {
-      if (cancelled) return;
-      const colors = ["#8b7cf6", "#a1a1a8", "#ededef"];
-      confetti({ particleCount: 46, spread: 90, origin: { y: 0.6 }, colors });
-      setTimeout(() => confetti({ particleCount: 26, angle: 60, spread: 70, origin: { x: 0 }, colors }), 250);
-      setTimeout(() => confetti({ particleCount: 26, angle: 120, spread: 70, origin: { x: 1 }, colors }), 400);
-    });
+    playEffect("big");
+    playSound("levelUp");
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
-      cancelled = true;
       window.removeEventListener("keydown", onKey);
     };
   }, [onClose]);

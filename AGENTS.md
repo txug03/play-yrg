@@ -27,3 +27,4 @@
 - Social push notifications reuse the 5-minute job: social_notifications_due() feeds the same claim/deliver path as reminders. Why: one quiet-hours and dedup path.
 
 - Cosmetics extend shop_items (id = slug; raridade/nivel_minimo/animada/config), bought via purchase_cosmetic and equipped via equip_cosmetic/unequip_cosmetic; every avatar renders through components/cosmetics/AvatarFrame (SVG frames, CSS transform/opacity animations paused off-screen). Why: one catalogue, server-owned prices, consistent frames everywhere.
+- Themes/effects/sounds are shop_items equipped via equip_cosmetic; the client applies them through src/lib/cosmetic-runtime (in-memory preview, data-cosmetic-theme token sets in styles.css), src/lib/effects (one canvas registry by slug) and src/lib/sounds (Web Audio packs, local volume/mute). Why: one catalogue, no media files, previews never persist.

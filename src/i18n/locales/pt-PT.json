@@ -278,7 +278,24 @@
     "themeDark": "Escuro",
     "themeLight": "Claro",
     "themeSystem": "Sistema",
-    "toggleTheme": "Mudar tema"
+    "toggleTheme": "Mudar tema",
+    "sound": {
+      "title": "Som",
+      "mute": "Silenciar sons",
+      "volume": "Volume"
+    },
+    "equipped": {
+      "title": "Equipado",
+      "current": "(atual)",
+      "toShop": "Ir à loja",
+      "default": {
+        "tema": "Padrão (gratuito)",
+        "efeito": "Confetti clássico (gratuito)",
+        "som": "Mínimo (gratuito)",
+        "moldura": "Sem moldura",
+        "titulo": "Título do nível"
+      }
+    }
   },
   "onboarding": {
     "step": "Passo {{n}} de {{total}}",
@@ -955,6 +972,98 @@
       "title_you_vs_you": {
         "name": "Eu contra Eu",
         "desc": "Título especial mostrado por baixo do teu nome."
+      },
+      "theme_ocean": {
+        "name": "Oceano",
+        "desc": "Azul profundo e calmo."
+      },
+      "theme_forest": {
+        "name": "Floresta",
+        "desc": "Verde fresco de floresta."
+      },
+      "theme_sakura": {
+        "name": "Sakura",
+        "desc": "Rosa suave de cerejeira."
+      },
+      "theme_mint": {
+        "name": "Menta",
+        "desc": "Verde-água fresco."
+      },
+      "theme_amber": {
+        "name": "Âmbar",
+        "desc": "Dourado quente."
+      },
+      "theme_midnight": {
+        "name": "Meia-noite",
+        "desc": "Azul-índigo noturno."
+      },
+      "theme_lava": {
+        "name": "Lava",
+        "desc": "Vermelho intenso."
+      },
+      "theme_graphite": {
+        "name": "Grafite",
+        "desc": "Monocromático, sem cor de destaque."
+      },
+      "theme_terminal": {
+        "name": "Terminal",
+        "desc": "Verde de consola com números monoespaçados."
+      },
+      "effect_sparks": {
+        "name": "Faíscas",
+        "desc": "Faíscas douradas que saltam e desvanecem."
+      },
+      "effect_coins": {
+        "name": "Chuva de moedas",
+        "desc": "Moedas que caem com um ligeiro balanço."
+      },
+      "effect_snow": {
+        "name": "Neve",
+        "desc": "Flocos que descem suavemente."
+      },
+      "effect_petals": {
+        "name": "Pétalas",
+        "desc": "Pétalas rosa que flutuam."
+      },
+      "effect_fireworks": {
+        "name": "Fogo de artifício",
+        "desc": "Explosões de partículas coloridas."
+      },
+      "effect_shooting_stars": {
+        "name": "Estrelas cadentes",
+        "desc": "Riscos luminosos que atravessam o ecrã."
+      },
+      "effect_lightning": {
+        "name": "Relâmpago",
+        "desc": "Flashes elétricos breves nas margens."
+      },
+      "effect_bubbles": {
+        "name": "Bolhas",
+        "desc": "Bolhas que sobem e rebentam."
+      },
+      "effect_shockwave": {
+        "name": "Onda de choque",
+        "desc": "Anéis de luz que se expandem."
+      },
+      "sound_crystal": {
+        "name": "Cristal",
+        "desc": "Sinos agudos e brilhantes."
+      },
+      "sound_wood": {
+        "name": "Madeira",
+        "desc": "Notas curtas tipo marimba."
+      },
+      "sound_zen": {
+        "name": "Zen",
+        "desc": "Taça tibetana e sinos suaves."
+      },
+      "sound_space": {
+        "name": "Espaço",
+        "desc": "Varrimentos e pulsos futuristas."
+      },
+      "sound_soft": {
+        "name": "Suave",
+        "desc": "Toques mínimos e discretos."
       }
     },
     "tabOthers": "Outros",
@@ -999,7 +1108,25 @@
     "equipNowText": "Queres equipar «{{name}}» agora?",
     "later": "Mais tarde",
     "errLevel": "Ainda não tens o nível necessário.",
-    "empty": "Nada para mostrar aqui."
+    "empty": "Nada para mostrar aqui.",
+    "pv": {
+      "region": "Pré-visualização",
+      "previewing": "A pré-visualizar:",
+      "exit": "Sair da pré-visualização",
+      "back": "Voltar à loja",
+      "buy": "Comprar · {{price}} 🪙",
+      "seeLight": "Ver claro",
+      "seeDark": "Ver escuro",
+      "replay": "Repetir efeito:",
+      "onCheck": "Marcar tarefa",
+      "onLevel": "Subir de nível",
+      "onGoal": "Objetivo concluído",
+      "readOnly": "Pré-visualização: as tuas tarefas estão só de leitura.",
+      "sampleTask": "Tarefa de exemplo",
+      "noXp": "sem XP",
+      "listen": "Ouvir",
+      "stop": "Parar"
+    }
   },
   "lifeRewards": {
     "title": "Recompensas da vida real",

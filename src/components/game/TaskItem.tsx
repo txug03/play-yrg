@@ -1,10 +1,14 @@
 import { useState, type ReactNode } from "react";
+import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Clock, Pencil } from "lucide-react";
 import type { Category, Task, ToggleResult } from "@/hooks/use-game";
 import { cn } from "@/lib/utils";
 import { equippedOf, useProfile } from "@/hooks/use-game";
-import { EFFECT_EMOJI, playCheckSound } from "./Economy";
+import { EFFECT_EMOJI } from "./Economy";
+import { playEffect } from "@/lib/effects";
+import { playSound } from "@/lib/sounds";
+import { isPreviewing } from "@/lib/cosmetic-runtime";
 
 type Props = {
   task: Task;
@@ -26,14 +30,17 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
   const { data: profile } = useProfile();
   const eq = equippedOf(profile);
 
-  async function handle() {
-    if (pending || locked) return;
+  async function handle(e: React.MouseEvent<HTMLButtonElement>) {
+    if (pending || locked || isPreviewing()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const origin = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     setPending(true);
     try {
       const res = await onToggle();
       if (res?.completed) {
         setFloat({ id: Date.now(), xp: res.xp_gained, coins: (res.coins ?? 0) + (res.bonus_coins ?? 0) });
-        playCheckSound(eq.som);
+        playSound(task.dificuldade === "dificil" || task.dificuldade === "epica" ? "checkEpic" : "check");
+        playEffect("small", origin);
       }
     } finally {
       setPending(false);
