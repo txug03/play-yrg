@@ -92,7 +92,11 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
   });
   const navigate = useNavigate();
   const [playing, setPlaying] = useState<string | null>(null);
-  useEffect(() => () => stopSample(), []);
+  useEffect(() => {
+    return () => {
+      stopSample();
+    };
+  }, []);
   const listen = (it: ShopItem) => {
     if (playing === it.id) {
       stopSample();

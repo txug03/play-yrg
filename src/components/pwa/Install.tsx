@@ -33,7 +33,9 @@ export function InstallCard({ inline = false, onDone }: { inline?: boolean; onDo
   const { t } = useTranslation();
   const canPrompt = useCanPrompt();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   if (!mounted) return null;
   if (isStandalone()) return inline ? <p className="text-sm text-success">{t("pwa.installed")}</p> : null;
   const ios = isIOS();

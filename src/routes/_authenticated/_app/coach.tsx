@@ -80,7 +80,9 @@ function Chat() {
   const left = Math.max((status?.limits["chat"] ?? AI_LIMITS.chat) - (status?.used["chat"] ?? 0), 0);
   const limit = status?.limits["chat"] ?? AI_LIMITS.chat;
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [messages.length, pending]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages.length, pending]);
 
   async function send(msg: string) {
     const m = msg.trim().slice(0, CHAT_MAX_INPUT);
