@@ -1086,6 +1086,7 @@
       "lendario": "Legendary"
     },
     "animated": "Animated",
+    "effectThumb": "Preview of the {{name}} effect",
     "collections": {
       "animals": "Animals",
       "fantasy": "Fantasy",

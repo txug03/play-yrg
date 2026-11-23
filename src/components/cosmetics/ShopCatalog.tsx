@@ -26,13 +26,13 @@ import {
 } from "@/hooks/use-game";
 import { useFormat } from "@/hooks/use-format";
 import { economyError } from "@/components/game/Economy";
-import { AVATAR_COLLECTIONS, EFFECT_THUMB, RARITY_DOT, RUNTIME_CATEGORIES, SHOP_TABS, rarityRank, type Rarity, type ShopTab } from "@/lib/cosmetics";
+import { AVATAR_COLLECTIONS, RARITY_DOT, RUNTIME_CATEGORIES, SHOP_TABS, rarityRank, type Rarity, type ShopTab } from "@/lib/cosmetics";
 import { shopReturn, startPreview, themeKeyOf, type RuntimeSlot } from "@/lib/cosmetic-runtime";
-import { effectKeyOf } from "@/lib/effects";
 import { playSample, playSound, stopSample } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 import { AvatarFrame } from "./AvatarFrame";
 import { PreviewPanel } from "./PreviewPanel";
+import { EffectThumbnail } from "./EffectThumbnail";
 
 type Filter = "all" | "tobuy" | "mine";
 type Sort = "default" | "price" | "rarity";
@@ -50,16 +50,7 @@ function Thumb({ item, profile }: { item: ShopItem; profile: Profile }) {
       </div>
     );
   if (item.categoria === "tema") return <ThemeMock themeKey={themeKeyOf(item.id)} />;
-  if (item.categoria === "efeito") {
-    const fx = EFFECT_THUMB[effectKeyOf(item.id) ?? ""] ?? { color: "var(--accent)", motion: "burst" as const };
-    return (
-      <div className={cn(box, "relative overflow-hidden")} aria-hidden>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={`fx-dot fx-${fx.motion}`} style={{ backgroundColor: fx.color, left: `${12 + i * 14}%`, animationDelay: `${i * 0.18}s` }} />
-        ))}
-      </div>
-    );
-  }
+  if (item.categoria === "efeito") return <EffectThumbnail effect={item.id} />;
   return <div className={cn(box, "text-accent")} aria-hidden><Volume2 className="size-7" /></div>;
 }
 
@@ -182,7 +173,7 @@ export function ShopCatalog({ profile }: { profile: Profile }) {
     const has = owned.has(it.id);
     const on = has && isEquipped(it);
     return (
-      <li key={it.id} className={cn("flex gap-3 rounded-lg border bg-card p-3 transition-colors", on ? "border-accent" : "border-border", justBought === it.id && "animate-pop", locked(it) && "opacity-70")}>
+      <li key={it.id} className={cn("flex gap-3 rounded-lg", it.categoria === "efeito" && "flex-col", " border bg-card p-3 transition-colors", on ? "border-accent" : "border-border", justBought === it.id && "animate-pop", locked(it) && "opacity-70")}>
         <Thumb item={it} profile={profile} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex items-start justify-between gap-2">
