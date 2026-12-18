@@ -8,13 +8,18 @@ import { playEffect } from "@/lib/effects";
 import { playSound } from "@/lib/sounds";
 
 type Result = { leveled_up?: boolean; nivel?: number; goal_completed?: boolean; goal_xp?: number };
-type Ctx = { celebrate: (r: Result, goalTitle?: string) => void };
+type Ctx = { celebrate: (r: Result, goalTitle?: string) => void; busy: boolean };
 const CelebrationContext = createContext<Ctx | null>(null);
 
 export function useCelebrate() {
   const ctx = useContext(CelebrationContext);
   if (!ctx) throw new Error("useCelebrate must be used inside CelebrationProvider");
   return ctx.celebrate;
+}
+
+/** True while a level-up or goal celebration is on screen (other pop-ups wait their turn). */
+export function useCelebrationBusy() {
+  return useContext(CelebrationContext)?.busy ?? false;
 }
 
 /** Plays the equipped (or previewed) celebration effect; classic confetti by default. */
@@ -45,7 +50,7 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   }, [pendingLevel]);
 
   return (
-    <CelebrationContext.Provider value={{ celebrate }}>
+    <CelebrationContext.Provider value={{ celebrate, busy: goal !== null || level !== null || pendingLevel !== null }}>
       {children}
       {goal && <GoalCompleteOverlay title={goal.title} xp={goal.xp} onClose={closeGoal} />}
       {level !== null && <LevelUpOverlay level={level} onClose={() => setLevel(null)} />}

@@ -155,7 +155,14 @@
     "allWeekDone": "Tarefas semanais todas cumpridas. 🎉",
     "allMonthDone": "Nada pendente este mês, por agora.",
     "focusGoal": "Objetivo em foco",
-    "noFocus": "Sem objetivos ativos. Cria um para dar propósito às tuas missões."
+    "noFocus": "Sem objetivos ativos. Cria um para dar propósito às tuas missões.",
+    "lvShort": "Nv {{level}}",
+    "statusLabel": "Nível {{level}}, streak de {{streak}} dias, {{freezes}} congelamentos. Ver detalhes",
+    "statusTitle": "O teu progresso",
+    "statusText": "Nível, XP, moedas, streak e congelamentos.",
+    "nothingWeek": "Nada pendente esta semana.",
+    "nothingMonth": "Nada pendente este mês.",
+    "createGoal": "Criar objetivo"
   },
   "tasks": {
     "new": "Nova tarefa",
@@ -1167,7 +1174,9 @@
     "used": "Streak protegida! 🔥 {{streak}} dias",
     "canProtect": "Ontem não cumpriste o dia. Podes proteger a tua streak de {{n}} dias.",
     "info": "Um congelamento protege um único dia falhado (só o de ontem). Recebes 1 por mês, até 2.",
-    "error": "Já não é possível proteger esse dia."
+    "error": "Já não é possível proteger esse dia.",
+    "noticeShort": "Ontem falhaste o dia. Proteger a streak de {{n}} dias?",
+    "protect": "Proteger"
   },
   "comeback": {
     "title": "Modo Regresso",
@@ -1196,7 +1205,15 @@
     "balance": "Saldo: {{n}} 🪙",
     "opened": "Já abriste o baú de hoje: {{n}} moedas.",
     "noTasks": "Sem missões diárias hoje, o baú volta amanhã.",
-    "odds": "Hipóteses: 5 (50%), 10 (30%), 20 (15%), 50 (5%) moedas."
+    "odds": "Hipóteses: 5 (50%), 10 (30%), 20 (15%), 50 (5%) moedas.",
+    "ready": "O teu baú está pronto!",
+    "readyText": "Cumpriste o dia. Abre-o para veres quantas moedas ganhaste.",
+    "openNow": "Abrir agora",
+    "later": "Mais tarde",
+    "need_one": "Cumpre {{count}} missão hoje para abrir o baú.",
+    "need_other": "Cumpre {{count}} missões hoje para abrir o baú.",
+    "count": "{{done}}/{{need}}",
+    "widgetLabel": "Baú diário: {{done}} de {{need}} missões"
   },
   "insights": {
     "loading": "A carregar…",
@@ -1373,7 +1390,12 @@
     "ios2": "Escolhe \"Adicionar ao ecrã principal\".",
     "ios3": "Abre o Your Real Game a partir do novo ícone.",
     "updateAvailable": "Nova versão disponível",
-    "update": "Atualizar"
+    "update": "Atualizar",
+    "installedState": "App instalada",
+    "compactText": "Instala a app para a abrires num toque.",
+    "compactIos": "Instala a app no iPhone para receberes lembretes.",
+    "howTo": "Ver como",
+    "installShort": "Instalar"
   },
   "notif": {
     "title": "Notificações",

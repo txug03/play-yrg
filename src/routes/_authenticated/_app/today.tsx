@@ -1,32 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import i18n from "@/i18n";
-import { Button } from "@/components/ui/button";
-import {
-  useCategories,
-  useCompletionsOn,
-  useGoals,
-  useMilestones,
-  useProfile,
-  useTasks,
-  useToggleTask,
-  type Category,
-  type Task,
-  type ToggleResult,
-} from "@/hooks/use-game";
-import { usePeriodTasks, type PeriodTaskView } from "@/hooks/use-period-tasks";
+import { useCategories, useCompletionsOn, useProfile, useTasks, useToggleTask } from "@/hooks/use-game";
+import { usePeriodTasks } from "@/hooks/use-period-tasks";
+import { useIsPhone } from "@/hooks/use-mobile";
 import { useCelebrate, usePeriodBonusToast } from "@/components/game/Celebrations";
 import { NewMenu } from "@/components/game/NewMenu";
-import { useGoalInfo } from "@/components/game/GoalBits";
 import { useFormat } from "@/hooks/use-format";
-import { dowOf, localToday, MONTH_DAY_MULT, PERFECT_DAY_BONUS } from "@/lib/game";
+import { dowOf, localToday, PERFECT_DAY_BONUS } from "@/lib/game";
 import { LevelCard } from "@/components/game/LevelCard";
 import { ComebackCard, DailyChest, FreezeCard, economyError } from "@/components/game/Economy";
-import { TaskItem } from "@/components/game/TaskItem";
+import { ComebackCoachLink, EmptyMissions, FocusGoal, MissionList, PeriodSection } from "@/components/game/TodayBits";
+import { TodayMobile } from "@/components/game/TodayMobile";
 import { ProgressBar } from "@/components/game/XpBar";
 import { useTaskDialog } from "@/components/game/TaskDialog";
 import { BossCard } from "@/components/progression/Boss";
@@ -89,7 +76,26 @@ function TodayPage() {
     }
   }
 
-  if (!profile) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
+  const isPhone = useIsPhone();
+  if (!profile || isPhone === undefined) return <div className="h-64 animate-pulse rounded-xl bg-card" />;
+
+  const weekItems = weekly.filter((x) => !x.status.reached || x.status.doneToday);
+  const monthItems = monthly.filter((x) => (x.task.modo_recorrencia === "dia_do_mes" ? x.status.dueNow || x.status.doneToday : !x.status.reached || x.status.doneToday));
+  const fab = <NewMenu fab className="fixed bottom-20 right-5 z-30 h-16 w-16 rounded-full md:hidden" />;
+
+  // Phone only: same data and actions, reorganised layout. Tablet and desktop keep the layout below.
+  if (isPhone) {
+    return (
+      <>
+        <TodayMobile
+          profile={profile} tz={tz} today={today} hasTasks={tasks.length > 0} todays={todays} doneIds={doneIds} doneCount={doneCount}
+          catById={catById} weekItems={weekItems} weekAll={weekly.length} monthItems={monthItems} monthAll={monthly.length}
+          onToggle={onToggle} onEdit={openEdit} onNew={() => openNew()}
+        />
+        {fab}
+      </>
+    );
+  }
 
   return (
     <>
@@ -106,15 +112,7 @@ function TodayPage() {
           <div className="space-y-4 lg:sticky lg:top-8">
             <LevelCard profile={profile} />
             <ComebackCard profile={profile} />
-            {profile.streak_atual === 0 && profile.streak_recorde > 0 && (
-              <Link to="/coach" search={{ plan: "comeback" }} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-surface-raised">
-                <span className="text-2xl" aria-hidden>🧭</span>
-                <span className="flex-1">
-                  <span className="block font-semibold">{t("coach.todayTitle")}</span>
-                  <span className="block text-xs text-muted-foreground">{t("coach.todayHint")}</span>
-                </span>
-              </Link>
-            )}
+            {profile.streak_atual === 0 && profile.streak_recorde > 0 && <ComebackCoachLink />}
             <DailyChest profile={profile} due={todays.length} done={doneCount} />
             <FreezeCard profile={profile} />
             <FocusGoal today={today} />
@@ -142,117 +140,19 @@ function TodayPage() {
           </div>
 
           {todays.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-border bg-surface p-10 text-center">
-              <p className="text-5xl" aria-hidden>🗺️</p>
-              <h3 className="mt-3 text-xl font-semibold">
-                {tasks.length === 0 ? t("today.emptyTitle") : t("today.restTitle")}
-              </h3>
-              <p className="mt-1 text-muted-foreground">
-                {tasks.length === 0 ? t("today.emptyText") : t("today.restText")}
-              </p>
-              <Button variant="neon" className="mt-5" onClick={() => openNew()}>
-                <Plus /> {t("tasks.new")}
-              </Button>
-            </div>
+            <EmptyMissions hasTasks={tasks.length > 0} onNew={() => openNew()} />
           ) : (
-            <ul className="space-y-3">
-              {todays.map((task) => (
-                <TaskItem
-                  key={task.id}
-                  task={task}
-                  category={task.category_id ? catById.get(task.category_id) : undefined}
-                  done={doneIds.has(task.id)}
-                  onToggle={() => onToggle(task.id)}
-                  onEdit={() => openEdit(task)}
-                />
-              ))}
-            </ul>
+            <MissionList items={todays} catById={catById} doneIds={doneIds} onToggle={onToggle} onEdit={openEdit} />
           )}
 
-          <PeriodSection title={t("today.thisWeek")} items={weekly.filter((x) => !x.status.reached || x.status.doneToday)}
+          <PeriodSection title={t("today.thisWeek")} items={weekItems}
             all={weekly.length} emptyText={t("today.allWeekDone")} catById={catById} onToggle={onToggle} onEdit={openEdit} period="week" />
-          <PeriodSection title={t("today.thisMonth")} items={monthly.filter((x) => (x.task.modo_recorrencia === "dia_do_mes" ? x.status.dueNow || x.status.doneToday : !x.status.reached || x.status.doneToday))}
+          <PeriodSection title={t("today.thisMonth")} items={monthItems}
             all={monthly.length} emptyText={t("today.allMonthDone")} catById={catById} onToggle={onToggle} onEdit={openEdit} period="month" />
         </section>
       </div>
 
-      <NewMenu fab className="fixed bottom-20 right-5 z-30 h-16 w-16 rounded-full md:hidden" />
+      {fab}
     </>
-  );
-}
-
-function PeriodSection({ title, items, all, emptyText, catById, onToggle, onEdit, period }: {
-  title: string; items: PeriodTaskView[]; all: number; emptyText: string; catById: Map<string, Category>;
-  onToggle: (id: string) => Promise<ToggleResult | undefined>;
-  onEdit: (t: Task) => void; period: "week" | "month";
-}) {
-  const { t } = useTranslation();
-  const { num } = useFormat();
-  if (all === 0) return null;
-  return (
-    <div className="space-y-3 pt-2">
-      <h2 className="font-display text-lg font-semibold">{title}</h2>
-      {items.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">{emptyText}</p>
-      ) : (
-        <ul className="space-y-3">
-          {items.map(({ task, status }) => (
-            <TaskItem
-              key={task.id}
-              task={task}
-              category={task.category_id ? catById.get(task.category_id) : undefined}
-              done={status.doneToday}
-              locked={!status.canCheck}
-              xp={task.modo_recorrencia === "dia_do_mes" ? task.xp * MONTH_DAY_MULT : task.xp}
-              onToggle={() => onToggle(task.id)}
-              onEdit={() => onEdit(task)}
-              extra={
-                <span className="font-semibold text-foreground">
-                  {t(period === "week" ? "today.weekProgress" : "today.monthProgress", { done: num(status.done), total: num(status.total) })}
-                </span>
-              }
-            />
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function FocusGoal({ today }: { today: string | undefined }) {
-  const { t } = useTranslation();
-  const { num } = useFormat();
-  const { data: goals = [] } = useGoals();
-  const { data: milestones = [] } = useMilestones();
-  const active = goals
-    .filter((g) => g.estado === "ativo")
-    .sort((a, b) => (a.prazo ?? "9999").localeCompare(b.prazo ?? "9999"))[0];
-  if (!active) {
-    return (
-      <Link to="/goals" className="block rounded-lg border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground hover:border-accent">
-        🎯 {t("today.noFocus")}
-      </Link>
-    );
-  }
-  return <FocusGoalCard goal={active} milestones={milestones} today={today} num={num} />;
-}
-
-function FocusGoalCard({ goal, milestones, today, num }: { goal: NonNullable<ReturnType<typeof useGoals>["data"]>[number]; milestones: NonNullable<ReturnType<typeof useMilestones>["data"]>; today: string | undefined; num: (n: number) => string }) {
-  const { t } = useTranslation();
-  const { progress, left, warn } = useGoalInfo(goal, milestones, today);
-  return (
-    <Link to="/goals" search={{ tab: "goals", goal: goal.id }} className={"block rounded-lg border bg-card p-4 transition-colors hover:border-accent " + (warn ? "border-destructive/60" : "border-border")}>
-      <p className="text-xs uppercase tracking-normal text-accent">🎯 {t("today.focusGoal")}</p>
-      <div className="mt-1 flex items-center justify-between gap-2">
-        <p className="truncate font-semibold">{goal.titulo}</p>
-        <span className="font-display font-semibold text-accent">{num(Math.round(progress))}%</span>
-      </div>
-      <ProgressBar value={progress} label={t("goals.progress")} className="mt-2 h-2" />
-      {left !== null && (
-        <p className={"mt-2 text-xs " + (warn ? "font-semibold text-destructive" : "text-muted-foreground")}>
-          ⏳ {left < 0 ? t("goals.overdue") : t("goals.daysLeft", { count: left })}
-        </p>
-      )}
-    </Link>
   );
 }

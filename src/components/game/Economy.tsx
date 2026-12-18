@@ -99,12 +99,14 @@ export function playCheckSound(sound: string | undefined) {
 export const EFFECT_EMOJI: Record<string, string> = { effect_stars: "✨", effect_hearts: "💖", effect_fire: "🔥" };
 
 // ---------- Daily chest ----------
-export function DailyChest({ profile, due, done }: { profile: Profile; due: number; done: number }) {
+/** Chest state and open flow shared by the card and the phone widget. */
+export function useDailyChest(profile: Profile, due: number) {
   const { t } = useTranslation();
-  const { num } = useFormat();
   const today = localToday(profile.fuso_horario);
-  const { data: chest } = useChest(today);
-  const { data: cumprido = false } = useTodaySummary(today);
+  const chestQ = useChest(today);
+  const summaryQ = useTodaySummary(today);
+  const chest = chestQ.data;
+  const cumprido = summaryQ.data ?? false;
   const open = useOpenChest();
   const [won, setWon] = useState<number | null>(null);
   const need = Math.ceil((due * profile.minimo_streak) / 100);
@@ -114,10 +116,19 @@ export function DailyChest({ profile, due, done }: { profile: Profile; due: numb
       const r = await open.mutateAsync();
       setWon(r.moedas);
       if (!r.already) fireConfetti();
+      return r;
     } catch (e) {
       toast.error(economyError(t, e));
+      return undefined;
     }
   }
+  return { chest, cumprido, loaded: chestQ.isSuccess && summaryQ.isSuccess, open, won, need, onOpen };
+}
+
+export function DailyChest({ profile, due, done }: { profile: Profile; due: number; done: number }) {
+  const { t } = useTranslation();
+  const { num } = useFormat();
+  const { chest, cumprido, open, won, need, onOpen } = useDailyChest(profile, due);
 
   return (
     <section aria-labelledby="chest-title" className="rounded-lg border border-border bg-card p-4">
@@ -157,16 +168,13 @@ export function DailyChest({ profile, due, done }: { profile: Profile; due: numb
 }
 
 // ---------- Streak freeze ----------
-export function FreezeCard({ profile }: { profile: Profile }) {
+/** Freeze state and the use action shared by the card and the phone notice. */
+function useFreezeAction(profile: Profile) {
   const { t } = useTranslation();
-  const { num, lang } = useFormat();
+  const { num } = useFormat();
   const use = useUseFreeze();
   const [confirm, setConfirm] = useState(false);
-  const today = localToday(profile.fuso_horario);
   const canProtect = !!profile.freeze_dia && profile.freeze_streak > 0;
-  const refill = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(
-    new Date(`${nextMonthStart(today)}T12:00:00Z`),
-  );
 
   async function onUse() {
     try {
@@ -178,6 +186,55 @@ export function FreezeCard({ profile }: { profile: Profile }) {
       setConfirm(false);
     }
   }
+  return { use, confirm, setConfirm, canProtect, onUse };
+}
+
+function FreezeConfirm({ profile, fz }: { profile: Profile; fz: ReturnType<typeof useFreezeAction> }) {
+  const { t } = useTranslation();
+  const { num } = useFormat();
+  return (
+    <AlertDialog open={fz.confirm} onOpenChange={fz.setConfirm}>
+      <AlertDialogContent className="rounded-xl">
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t("freeze.confirmTitle")}</AlertDialogTitle>
+          <AlertDialogDescription>{t("freeze.confirmText", { n: num(profile.freeze_streak) })}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+          <AlertDialogAction onClick={fz.onUse}>{t("freeze.confirm")}</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+/** Phone only: one discreet line while a missed day can still be protected. */
+export function FreezeNotice({ profile }: { profile: Profile }) {
+  const { t } = useTranslation();
+  const { num } = useFormat();
+  const fz = useFreezeAction(profile);
+  if (!fz.canProtect || profile.congelamentos <= 0) return null;
+  return (
+    <div role="status" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-accent/60 py-1 pl-3 pr-1 text-sm">
+      <Snowflake className="size-4 text-accent" aria-hidden />
+      <p className="min-w-0">{t("freeze.noticeShort", { n: num(profile.freeze_streak) })}</p>
+      <Button size="sm" variant="outline" className="h-11 shrink-0" onClick={() => fz.setConfirm(true)} disabled={fz.use.isPending}>
+        {t("freeze.protect")}
+      </Button>
+      <FreezeConfirm profile={profile} fz={fz} />
+    </div>
+  );
+}
+
+export function FreezeCard({ profile }: { profile: Profile }) {
+  const { t } = useTranslation();
+  const { num, lang } = useFormat();
+  const fz = useFreezeAction(profile);
+  const { use, setConfirm, canProtect } = fz;
+  const today = localToday(profile.fuso_horario);
+  const refill = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(
+    new Date(`${nextMonthStart(today)}T12:00:00Z`),
+  );
 
   return (
     <section aria-labelledby="freeze-title" className={cn("rounded-lg border bg-card p-4", canProtect ? "border-accent" : "border-border")}>
@@ -205,18 +262,7 @@ export function FreezeCard({ profile }: { profile: Profile }) {
           )}
         </div>
       )}
-      <AlertDialog open={confirm} onOpenChange={setConfirm}>
-        <AlertDialogContent className="rounded-xl">
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t("freeze.confirmTitle")}</AlertDialogTitle>
-            <AlertDialogDescription>{t("freeze.confirmText", { n: num(profile.freeze_streak) })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={onUse}>{t("freeze.confirm")}</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <FreezeConfirm profile={profile} fz={fz} />
     </section>
   );
 }

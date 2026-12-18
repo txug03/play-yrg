@@ -155,7 +155,14 @@
     "allWeekDone": "All weekly tasks done. 🎉",
     "allMonthDone": "Nothing pending this month right now.",
     "focusGoal": "Goal in focus",
-    "noFocus": "No active goal. Create one to give your missions a purpose."
+    "noFocus": "No active goal. Create one to give your missions a purpose.",
+    "lvShort": "Lv {{level}}",
+    "statusLabel": "Level {{level}}, {{streak}}-day streak, {{freezes}} freezes. See details",
+    "statusTitle": "Your progress",
+    "statusText": "Level, XP, coins, streak and freezes.",
+    "nothingWeek": "Nothing pending this week.",
+    "nothingMonth": "Nothing pending this month.",
+    "createGoal": "Create goal"
   },
   "tasks": {
     "new": "New task",
@@ -1167,7 +1174,9 @@
     "used": "Streak protected! 🔥 {{streak}} days",
     "canProtect": "You missed yesterday. You can protect your {{n}}-day streak.",
     "info": "A freeze protects a single missed day (yesterday only). You get 1 per month, up to 2.",
-    "error": "That day can no longer be protected."
+    "error": "That day can no longer be protected.",
+    "noticeShort": "You missed yesterday. Protect your {{n}}-day streak?",
+    "protect": "Protect"
   },
   "comeback": {
     "title": "Comeback mode",
@@ -1196,7 +1205,15 @@
     "balance": "Balance: {{n}} 🪙",
     "opened": "You already opened today's chest: {{n}} coins.",
     "noTasks": "No daily missions today, the chest is back tomorrow.",
-    "odds": "Odds: 5 (50%), 10 (30%), 20 (15%), 50 (5%) coins."
+    "odds": "Odds: 5 (50%), 10 (30%), 20 (15%), 50 (5%) coins.",
+    "ready": "Your chest is ready!",
+    "readyText": "You met today's goal. Open it to see how many coins you won.",
+    "openNow": "Open now",
+    "later": "Later",
+    "need_one": "Complete {{count}} mission today to open the chest.",
+    "need_other": "Complete {{count}} missions today to open the chest.",
+    "count": "{{done}}/{{need}}",
+    "widgetLabel": "Daily chest: {{done}} of {{need}} missions"
   },
   "insights": {
     "loading": "Loading…",
@@ -1373,7 +1390,12 @@
     "ios2": "Choose \"Add to Home Screen\".",
     "ios3": "Open Your Real Game from the new icon.",
     "updateAvailable": "New version available",
-    "update": "Update"
+    "update": "Update",
+    "installedState": "App installed",
+    "compactText": "Install the app to open it in one tap.",
+    "compactIos": "Install the app on iPhone to get reminders.",
+    "howTo": "See how",
+    "installShort": "Install"
   },
   "notif": {
     "title": "Notifications",

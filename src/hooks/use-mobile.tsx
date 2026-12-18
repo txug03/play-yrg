@@ -17,3 +17,14 @@ export function useIsMobile() {
 
   return !!isMobile;
 }
+
+const PHONE_QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`;
+function subscribePhone(l: () => void) {
+  const mql = window.matchMedia(PHONE_QUERY);
+  mql.addEventListener("change", l);
+  return () => mql.removeEventListener("change", l);
+}
+/** Phone vs tablet/desktop; undefined until the browser can answer (server render). */
+export function useIsPhone(): boolean | undefined {
+  return React.useSyncExternalStore<boolean | undefined>(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => undefined);
+}

@@ -1,10 +1,36 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Download, Share, SquarePlus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCompletionCount } from "@/hooks/use-game";
-import { isSnoozed, snoozeUntil } from "@/lib/notify-rules";
-import { canPromptInstall, getInstallSnooze, isIOS, isStandalone, promptInstall, setInstallSnooze, subscribeInstall } from "@/lib/pwa";
+import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
+import { isSnoozed, showInstallNotice, snoozeUntil } from "@/lib/notify-rules";
+import { canPromptInstall, getInstallSnooze, isIOS, isInstalled, promptInstall, setInstallSnooze, subscribeInstall } from "@/lib/pwa";
+
+export type InstallState = "checking" | "installed" | "available";
+const installSnapshot = (): InstallState => (isInstalled() ? "installed" : "available");
+const installServerSnapshot = (): InstallState => "checking";
+/** "checking" until the browser can tell whether the app runs installed. */
+export function useInstallState(): InstallState {
+  return useSyncExternalStore(subscribeInstall, installSnapshot, installServerSnapshot);
+}
+
+/** Phone variant of a Today notice: one line of text, one main action and "Not now". */
+export function CompactNotice({ icon, text, action, onSnooze }: { icon: ReactNode; text: string; action?: ReactNode; onSnooze: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-lg border border-border px-3 py-2">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <span className="shrink-0 text-accent" aria-hidden>{icon}</span>
+        <span className="min-w-0">{text}</span>
+      </p>
+      <div className="mt-1 flex items-center justify-end gap-1">
+        <Button variant="ghost" size="sm" className="h-11" onClick={onSnooze}>{t("pwa.notNow")}</Button>
+        {action}
+      </div>
+    </div>
+  );
+}
 
 function useCanPrompt() {
   return useSyncExternalStore(subscribeInstall, canPromptInstall, () => false);
@@ -32,12 +58,16 @@ export function IosSteps() {
 export function InstallCard({ inline = false, onDone }: { inline?: boolean; onDone?: () => void }) {
   const { t } = useTranslation();
   const canPrompt = useCanPrompt();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-  if (!mounted) return null;
-  if (isStandalone()) return inline ? <p className="text-sm text-success">{t("pwa.installed")}</p> : null;
+  const state = useInstallState();
+  if (state === "checking") return null;
+  if (state === "installed") {
+    return inline ? (
+      <div role="status" className="space-y-1">
+        <p className="font-semibold text-success">{t("pwa.installedState")}</p>
+        <p className="text-sm text-muted-foreground">{t("pwa.installed")}</p>
+      </div>
+    ) : null;
+  }
   const ios = isIOS();
   const snooze = () => { setInstallSnooze(snoozeUntil()); onDone?.(); };
   return (
@@ -66,13 +96,48 @@ export function InstallCard({ inline = false, onDone }: { inline?: boolean; onDo
   );
 }
 
-/** Shown on Today only after the first completed task, never on first open. */
-export function TodayInstallInvite() {
-  const { data: count = 0 } = useCompletionCount();
-  const [show, setShow] = useState(false);
+function InstallCompact({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation();
+  const canPrompt = useCanPrompt();
+  const [steps, setSteps] = useState(false);
+  const ios = isIOS();
+  const snooze = () => { setInstallSnooze(snoozeUntil()); onDone(); };
+  return (
+    <>
+      <CompactNotice
+        icon={<Download className="size-4" />}
+        text={ios ? t("pwa.compactIos") : canPrompt ? t("pwa.compactText") : t("pwa.installManual")}
+        onSnooze={snooze}
+        action={
+          ios ? (
+            <Button size="sm" className="h-11" onClick={() => setSteps(true)}>{t("pwa.howTo")}</Button>
+          ) : canPrompt ? (
+            <Button size="sm" className="h-11" onClick={async () => { if (await promptInstall()) onDone(); }}>{t("pwa.installShort")}</Button>
+          ) : undefined
+        }
+      />
+      <Drawer open={steps} onOpenChange={setSteps} shouldScaleBackground={false}>
+        <DrawerContent className="px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <DrawerHeader className="px-0 text-left">
+            <DrawerTitle>{t("pwa.installTitle")}</DrawerTitle>
+            <DrawerDescription>{t("pwa.installIosText")}</DrawerDescription>
+          </DrawerHeader>
+          <IosSteps />
+        </DrawerContent>
+      </Drawer>
+    </>
+  );
+}
+
+/** Shown on Today only after the first completed task, never on first open, never once installed. */
+export function TodayInstallInvite({ compact = false }: { compact?: boolean }) {
+  const { data: count } = useCompletionCount();
+  const install = useInstallState();
+  const [snoozed, setSnoozed] = useState<boolean | null>(null);
   useEffect(() => {
-    setShow(count > 0 && !isStandalone() && !isSnoozed(getInstallSnooze()));
-  }, [count]);
-  if (!show) return null;
-  return <InstallCard onDone={() => setShow(false)} />;
+    setSnoozed(isSnoozed(getInstallSnooze()));
+  }, []);
+  if (!showInstallNotice({ completions: count, install, snoozed })) return null;
+  const done = () => { setSnoozed(true); };
+  return compact ? <InstallCompact onDone={done} /> : <InstallCard onDone={done} />;
 }

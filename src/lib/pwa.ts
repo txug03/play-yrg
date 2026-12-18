@@ -5,6 +5,14 @@ let deferred: BIPEvent | null = null;
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 let updater: ((reload?: boolean) => Promise<void>) | null = null;
+const INSTALLED_KEY = "yrg-installed";
+let installedEvent = false;
+function storeInstalled(on: boolean) {
+  try {
+    if (on) window.localStorage.setItem(INSTALLED_KEY, "1");
+    else window.localStorage.removeItem(INSTALLED_KEY);
+  } catch { /* storage unavailable */ }
+}
 
 export function swBlockedReason(): string | null {
   if (typeof window === "undefined") return "ssr";
@@ -34,9 +42,13 @@ export async function initPwa(onNeedRefresh: () => void) {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferred = e as BIPEvent;
+    // The browser only offers the prompt while the app is not installed.
+    installedEvent = false;
+    storeInstalled(false);
     emit();
   });
-  window.addEventListener("appinstalled", () => { deferred = null; emit(); });
+  window.addEventListener("appinstalled", () => { deferred = null; installedEvent = true; storeInstalled(true); emit(); });
+  window.matchMedia("(display-mode: standalone)").addEventListener("change", emit);
   if (swBlockedReason()) {
     await unregisterAppSw().catch(() => {});
     return;
@@ -60,6 +72,12 @@ export async function promptInstall() {
 export function isStandalone() {
   if (typeof window === "undefined") return false;
   return window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+}
+/** Running as an installed app, or installed from this browser (appinstalled seen). */
+export function isInstalled() {
+  if (typeof window === "undefined") return false;
+  if (isStandalone() || installedEvent) return true;
+  try { return window.localStorage.getItem(INSTALLED_KEY) === "1"; } catch { return false; }
 }
 export function isIOS() {
   if (typeof navigator === "undefined") return false;

@@ -32,3 +32,25 @@ export function pickVariant(seed: string): number {
 export function badgeCount(due: number, done: number): number {
   return Math.max(due - done, 0);
 }
+
+/** Notifications count as on only with the master switch, an active subscription on this device and that subscription saved for the user. */
+export function notificationsOn(o: { master: boolean; deviceActive: boolean; saved: boolean }): boolean {
+  return o.master && o.deviceActive && o.saved;
+}
+
+/** Notices stay hidden while any check is still running, so they never flash. */
+export function showNotifNotice(o: { checking: boolean; snoozed: boolean; on: boolean; supported: boolean }): boolean {
+  return !o.checking && !o.snoozed && !o.on && o.supported;
+}
+
+export function showInstallNotice(o: { completions: number | undefined; install: "checking" | "installed" | "available"; snoozed: boolean | null }): boolean {
+  return (o.completions ?? 0) > 0 && o.install === "available" && o.snoozed === false;
+}
+
+export type ChestWidget = "hidden" | "progress" | "ready";
+/** Phone chest widget: nothing before the first mission or once opened; ready when the server says the day is met. */
+export function chestWidgetState(o: { loaded: boolean; opened: boolean; met: boolean; done: number }): ChestWidget {
+  if (!o.loaded || o.opened) return "hidden";
+  if (o.met) return "ready";
+  return o.done > 0 ? "progress" : "hidden";
+}

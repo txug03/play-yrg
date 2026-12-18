@@ -108,13 +108,19 @@ export function usePush() {
   const save = useSaveNotifSettings();
   const [state, setState] = useState<PushState>("unsupported");
   const [endpoint, setEndpoint] = useState<string | null>(null);
+  /** False until this device's state has been checked once. */
+  const [ready, setReady] = useState(false);
 
   const refresh = useCallback(async () => {
     const s = baseState();
-    if (s !== "inactive") { setState(s); return; }
-    const sub = await (await currentRegistration())?.pushManager.getSubscription();
-    setEndpoint(sub?.endpoint ?? null);
-    setState(sub && Notification.permission === "granted" ? "active" : "inactive");
+    if (s !== "inactive") { setState(s); setReady(true); return; }
+    try {
+      const sub = await (await currentRegistration())?.pushManager.getSubscription();
+      setEndpoint(sub?.endpoint ?? null);
+      setState(sub && Notification.permission === "granted" ? "active" : "inactive");
+    } finally {
+      setReady(true);
+    }
   }, []);
 
   useEffect(() => { void refresh(); }, [refresh]);
@@ -141,5 +147,5 @@ export function usePush() {
     return "active";
   }, [getKey, qc, refresh, save, uid]);
 
-  return { state, endpoint, refresh, enable, sendTest: () => sendTest() };
+  return { state, endpoint, ready, refresh, enable, sendTest: () => sendTest() };
 }
