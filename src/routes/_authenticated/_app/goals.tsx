@@ -331,7 +331,7 @@ function GoalsTab({ today, selected, onSelect }: { today: string; selected?: str
         </div>
       </div>
       {current && (
-        <div className="fixed inset-0 z-40 overflow-y-auto bg-background p-4 pb-28 lg:hidden">
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-background p-4 pt-[calc(env(safe-area-inset-top)+1rem)] pb-[calc(env(safe-area-inset-bottom)+7rem)] lg:hidden">
           <GoalDetail goal={current} milestones={milestones} today={today} onBack={() => onSelect(undefined)} />
         </div>
       )}

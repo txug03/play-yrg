@@ -28,7 +28,7 @@ function Landing() {
   }, []);
 
   return (
-    <main className="relative flex min-h-screen flex-col">
+    <main className="relative flex min-h-dvh flex-col pt-[env(safe-area-inset-top)]">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between p-5">
         <Logo />
         <Button asChild variant="ghost">

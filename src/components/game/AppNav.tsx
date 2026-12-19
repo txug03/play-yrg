@@ -28,7 +28,7 @@ const MOBILE_ITEMS = [
 export function SideNav({ onNewTask }: { onNewTask: () => void }) {
   const { t } = useTranslation();
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-sidebar-border bg-sidebar p-3 md:flex lg:w-[232px] lg:p-4">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-20 flex-col border-r border-sidebar-border bg-sidebar p-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] md:flex lg:w-[232px] lg:p-4 lg:pt-[calc(env(safe-area-inset-top)+1rem)]">
       <Logo className="mb-8 justify-center lg:justify-start" compact />
       <nav aria-label={t("nav.main")} className="flex flex-1 flex-col gap-0.5">
         {ITEMS.map(({ to, icon: Icon, key }) => (

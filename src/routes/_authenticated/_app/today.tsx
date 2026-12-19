@@ -81,7 +81,13 @@ function TodayPage() {
 
   const weekItems = weekly.filter((x) => !x.status.reached || x.status.doneToday);
   const monthItems = monthly.filter((x) => (x.task.modo_recorrencia === "dia_do_mes" ? x.status.dueNow || x.status.doneToday : !x.status.reached || x.status.doneToday));
-  const fab = <NewMenu fab className="fixed bottom-20 right-5 z-30 h-16 w-16 rounded-full md:hidden" />;
+  // Sits above the bottom bar (plus the home-indicator area); the spacer keeps the last block clear of it.
+  const fab = (
+    <>
+      <div aria-hidden className="h-10 md:hidden" />
+      <NewMenu fab className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] right-5 z-30 h-16 w-16 rounded-full md:hidden" />
+    </>
+  );
 
   // Phone only: same data and actions, reorganised layout. Tablet and desktop keep the layout below.
   if (isPhone) {

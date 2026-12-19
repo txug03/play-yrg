@@ -23,7 +23,7 @@ import { PwaBootstrap } from "@/components/pwa/PwaBootstrap";
 function NotFoundComponent() {
   const { t } = useTranslation();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-semibold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">{t("errors.notFoundTitle")}</h2>
@@ -47,7 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("errors.pageTitle")}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{t("errors.pageText")}</p>
@@ -140,7 +140,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <PwaBootstrap />
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        offset={{ top: "calc(env(safe-area-inset-top) + 24px)" }}
+        mobileOffset={{ top: "calc(env(safe-area-inset-top) + 16px)" }}
+      />
     </QueryClientProvider>
   );
 }

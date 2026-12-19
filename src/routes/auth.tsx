@@ -60,7 +60,7 @@ function AuthPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-5">
+    <main className="flex min-h-dvh items-center justify-center p-5 pt-[calc(env(safe-area-inset-top)+1.25rem)]">
       <div className="w-full max-w-md space-y-6 rounded-xl border border-border bg-card p-6 sm:p-8">
         <Logo />
         {sent ? (

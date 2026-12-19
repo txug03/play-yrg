@@ -15,9 +15,9 @@ function UsernamePage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: profile } = useProfile();
-  if (!profile) return <div className="min-h-screen" />;
+  if (!profile) return <div className="min-h-dvh" />;
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center gap-6 px-5 py-10">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 py-10 pt-[calc(env(safe-area-inset-top)+2.5rem)]">
       <Logo />
       <div className="rounded-xl border border-border bg-card p-6">
         <p className="text-5xl" aria-hidden>{profile.avatar}</p>

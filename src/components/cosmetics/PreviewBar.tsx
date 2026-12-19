@@ -57,7 +57,7 @@ export function PreviewBar() {
     <div
       role="region"
       aria-label={t("shop.pv.region")}
-      className="fixed inset-x-2 bottom-20 z-[60] mx-auto max-w-3xl rounded-xl border border-accent bg-popover p-3 shadow-lg md:bottom-auto md:top-3 md:left-[248px] md:right-4"
+      className="fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom)+5rem)] z-[60] mx-auto max-w-3xl rounded-xl border border-accent bg-popover p-3 shadow-lg md:bottom-auto md:top-3 md:left-[248px] md:right-4"
     >
       <div className="flex flex-wrap items-center gap-2">
         <Eye className="size-4 text-accent" aria-hidden />

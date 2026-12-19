@@ -205,7 +205,7 @@ function ChestWidget({ profile, due, done }: { profile: Profile; due: number; do
           disabled={c.open.isPending}
           aria-label={ready ? t("chest.open") : t("chest.widgetLabel", { done: num(shown), need: num(c.need) })}
           className={cn(
-            "fixed bottom-40 right-5 z-30 flex min-h-11 w-16 flex-col items-center gap-1 rounded-xl border bg-card px-2 py-2 shadow-sm",
+            "fixed bottom-[calc(env(safe-area-inset-bottom)+10rem)] right-5 z-30 flex min-h-11 w-16 flex-col items-center gap-1 rounded-xl border bg-card px-2 py-2 shadow-sm",
             "animate-in fade-in slide-in-from-right-4 duration-300 md:hidden",
             ready ? "border-accent" : "border-border",
           )}

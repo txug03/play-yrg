@@ -140,7 +140,7 @@ function Onboarding() {
   const suggestionAreas = (areas.length ? areas : DEFAULT_CATEGORIES.map((c) => c.key)).slice(0, 4);
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:py-10">
+    <main className="min-h-dvh px-4 py-6 pt-[calc(env(safe-area-inset-top)+1.5rem)] sm:py-10 sm:pt-[calc(env(safe-area-inset-top)+2.5rem)]">
       <div className="mx-auto w-full max-w-xl">
         <div className="mb-6 flex items-center justify-between">
           <Logo />

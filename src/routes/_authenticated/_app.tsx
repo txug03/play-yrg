@@ -138,13 +138,13 @@ function Shell() {
   }, [openNew]);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-dvh">
       <ProgressionSync />
       <PreviewBar />
       <AppBadge />
       <SideNav onNewTask={openNew} />
-      <main className="pb-28 md:pb-10 md:pl-20 lg:pl-64">
-        <div className="mx-auto w-full max-w-5xl px-4 pt-5 sm:px-6 md:pt-8">
+      <main className="pb-[calc(env(safe-area-inset-bottom)+7rem)] md:pb-10 md:pl-20 lg:pl-64">
+        <div className="mx-auto w-full max-w-5xl px-4 pt-[calc(env(safe-area-inset-top)+1.25rem)] sm:px-6 md:pt-[calc(env(safe-area-inset-top)+2rem)]">
           <Outlet />
         </div>
       </main>
