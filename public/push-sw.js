@@ -8,8 +8,8 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       tag: data.tag || "yrg",
       renotify: true,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/maskable-192.png",
+      icon: "/icons/icon-192.png?v=2",
+      badge: "/icons/icon-192.png?v=2",
       data: { url: data.url || "/today" },
     }),
   ];

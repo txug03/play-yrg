@@ -43,7 +43,7 @@ export function IosSteps() {
       {[
         { icon: <Share className="size-5" />, text: t("pwa.ios1") },
         { icon: <SquarePlus className="size-5" />, text: t("pwa.ios2") },
-        { icon: <span className="text-lg" aria-hidden>⚔</span>, text: t("pwa.ios3") },
+        { icon: <img src="/favicon.svg?v=2" alt="" aria-hidden width={24} height={24} className="size-6 rounded-md" />, text: t("pwa.ios3") },
       ].map((s, i) => (
         <li key={i} className="flex items-center gap-3 rounded-lg bg-surface p-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface-raised text-accent">{s.icon}</span>
@@ -78,7 +78,7 @@ export function InstallCard({ inline = false, onDone }: { inline?: boolean; onDo
         </button>
       )}
       <div className="flex items-center gap-3">
-        <span className="grid h-12 w-12 place-items-center rounded-lg bg-accent text-xl text-primary-foreground" aria-hidden>⚔</span>
+        <img src="/favicon.svg?v=2" alt="" aria-hidden width={48} height={48} className="h-12 w-12 rounded-lg" />
         <div>
           <p className="font-display text-lg font-semibold">{t("pwa.installTitle")}</p>
           <p className="text-sm text-muted-foreground">{ios ? t("pwa.installIosText") : t("pwa.installText")}</p>
