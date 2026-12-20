@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Snowflake } from "lucide-react";
@@ -24,11 +24,15 @@ import { ProgressBar } from "./XpBar";
 export type TodayViewProps = {
   profile: Profile;
   tz: string;
-  today: string | undefined;
+  today: string;
   hasTasks: boolean;
   todays: Task[];
   doneIds: Set<string>;
-  doneCount: number;
+  /** Missions that count today (daily + one-offs scheduled for today) and how many are done. */
+  total: number;
+  doneTotal: number;
+  /** "Scheduled for today" and "Overdue" sections. */
+  oneOff: ReactNode;
   catById: Map<string, Category>;
   weekItems: PeriodTaskView[];
   weekAll: number;
@@ -43,7 +47,7 @@ export type TodayViewProps = {
 export function TodayMobile(p: TodayViewProps) {
   const { t } = useTranslation();
   const { num, longDate } = useFormat();
-  const { profile, todays, doneCount } = p;
+  const { profile, todays, total, doneTotal } = p;
 
   return (
     <div className="space-y-5 pb-16">
@@ -69,22 +73,24 @@ export function TodayMobile(p: TodayViewProps) {
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="missions-title" className="font-display text-base font-semibold">{t("today.missions")}</h2>
             <span className="text-sm font-semibold tabular-nums text-accent">
-              {t("today.progress", { done: num(doneCount), total: num(todays.length) })}
+              {t("today.progress", { done: num(doneTotal), total: num(total) })}
             </span>
           </div>
-          <ProgressBar className="mt-2" value={todays.length ? (doneCount / todays.length) * 100 : 0} label={t("today.progressLabel")} />
+          <ProgressBar className="mt-2" value={total ? (doneTotal / total) * 100 : 0} label={t("today.progressLabel")} />
           <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
-            {todays.length > 0 && doneCount === todays.length
+            {total > 0 && doneTotal === total
               ? t("today.perfectDone")
               : t("today.perfectHint", { xp: PERFECT_DAY_BONUS, min: profile.minimo_streak })}
           </p>
         </div>
-        {todays.length === 0 ? (
-          <EmptyMissions compact hasTasks={p.hasTasks} onNew={p.onNew} />
-        ) : (
+        {todays.length > 0 ? (
           <MissionList items={todays} catById={p.catById} doneIds={p.doneIds} onToggle={p.onToggle} onEdit={p.onEdit} />
+        ) : (
+          total === 0 && <EmptyMissions compact hasTasks={p.hasTasks} onNew={p.onNew} />
         )}
       </section>
+
+      {p.oneOff}
 
       <PeriodSection compact title={t("today.thisWeek")} items={p.weekItems} all={p.weekAll} emptyText={t("today.allWeekDone")}
         noneText={t("today.nothingWeek")} catById={p.catById} onToggle={p.onToggle} onEdit={p.onEdit} period="week" />
@@ -103,7 +109,7 @@ export function TodayMobile(p: TodayViewProps) {
         <NotificationsNudge compact />
       </div>
 
-      <ChestWidget profile={profile} due={todays.length} done={doneCount} />
+      <ChestWidget profile={profile} due={total} done={doneTotal} />
     </div>
   );
 }

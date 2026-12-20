@@ -22,6 +22,9 @@ export type TaskInput = {
   meta_vezes: number;
   dias_do_mes: number[];
   goal_id: string | null;
+  /** One-off missions only. */
+  data_agendada?: string | null;
+  hora_agendada?: string | null;
 };
 
 export type ToggleResult = {
@@ -40,6 +43,8 @@ export type ToggleResult = {
   coins?: number;
   bonus_coins?: number;
   cumprido?: boolean;
+  /** One-off mission completed after its date (50% XP and coins). */
+  late?: boolean;
 };
 
 export type MilestoneResult = {
@@ -160,7 +165,48 @@ export function useSaveTask() {
         : await supabase.from("tasks").insert(values as never);
       if (error) throw error;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["tasks"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["tasks"] });
+      qc.invalidateQueries({ queryKey: ["period"] });
+    },
+  });
+}
+
+/** Moves a one-off mission to another date. Gives and removes no XP. */
+export function usePostponeTask() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, date }: { id: string; date: string }) => {
+      const { error } = await supabase.from("tasks").update({ data_agendada: date }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["tasks"] });
+      qc.invalidateQueries({ queryKey: ["period"] });
+    },
+  });
+}
+
+/** Every completion of a one-off mission (one per mission at most), whatever the day. */
+export function useOneOffCompletions() {
+  return useQuery({
+    queryKey: ["completions", "one-off"],
+    queryFn: async () => {
+      const out: { task_id: string; data: string }[] = [];
+      const page = 1000;
+      for (let from = 0; ; from += page) {
+        const { data, error } = await supabase
+          .from("task_completions")
+          .select("id, task_id, data, tasks!inner(tipo_periodo)")
+          .eq("tasks.tipo_periodo", "unica")
+          .order("id")
+          .range(from, from + page - 1);
+        if (error) throw error;
+        for (const r of data) out.push({ task_id: r.task_id, data: r.data });
+        if (data.length < page) break;
+      }
+      return out;
+    },
   });
 }
 

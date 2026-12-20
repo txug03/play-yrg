@@ -16,6 +16,7 @@ import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_a
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedUsernameRouteImport } from './routes/_authenticated/username'
 import { Route as ConviteUsernameRouteImport } from './routes/convite.$username'
+import { Route as AuthenticatedAppAgendaRouteImport } from './routes/_authenticated/_app/agenda'
 import { Route as AuthenticatedAppBossRouteImport } from './routes/_authenticated/_app/boss'
 import { Route as AuthenticatedAppCoachRouteImport } from './routes/_authenticated/_app/coach'
 import { Route as AuthenticatedAppFriendsRouteImport } from './routes/_authenticated/_app/friends'
@@ -62,6 +63,11 @@ const ConviteUsernameRoute = ConviteUsernameRouteImport.update({
   id: '/convite/$username',
   path: '/convite/$username',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAppAgendaRoute = AuthenticatedAppAgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 const AuthenticatedAppBossRoute = AuthenticatedAppBossRouteImport.update({
   id: '/boss',
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/username': typeof AuthenticatedUsernameRoute
   '/convite/$username': typeof ConviteUsernameRoute
+  '/agenda': typeof AuthenticatedAppAgendaRoute
   '/boss': typeof AuthenticatedAppBossRoute
   '/coach': typeof AuthenticatedAppCoachRoute
   '/friends': typeof AuthenticatedAppFriendsRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/username': typeof AuthenticatedUsernameRoute
   '/convite/$username': typeof ConviteUsernameRoute
+  '/agenda': typeof AuthenticatedAppAgendaRoute
   '/boss': typeof AuthenticatedAppBossRoute
   '/coach': typeof AuthenticatedAppCoachRoute
   '/friends': typeof AuthenticatedAppFriendsRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/username': typeof AuthenticatedUsernameRoute
   '/convite/$username': typeof ConviteUsernameRoute
+  '/_authenticated/_app/agenda': typeof AuthenticatedAppAgendaRoute
   '/_authenticated/_app/boss': typeof AuthenticatedAppBossRoute
   '/_authenticated/_app/coach': typeof AuthenticatedAppCoachRoute
   '/_authenticated/_app/friends': typeof AuthenticatedAppFriendsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/username'
     | '/convite/$username'
+    | '/agenda'
     | '/boss'
     | '/coach'
     | '/friends'
@@ -224,6 +234,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/username'
     | '/convite/$username'
+    | '/agenda'
     | '/boss'
     | '/coach'
     | '/friends'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/username'
     | '/convite/$username'
+    | '/_authenticated/_app/agenda'
     | '/_authenticated/_app/boss'
     | '/_authenticated/_app/coach'
     | '/_authenticated/_app/friends'
@@ -319,6 +331,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/convite/$username'
       preLoaderRoute: typeof ConviteUsernameRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_app/agenda': {
+      id: '/_authenticated/_app/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AuthenticatedAppAgendaRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/boss': {
       id: '/_authenticated/_app/boss'
@@ -415,6 +434,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAppRouteChildren {
+  AuthenticatedAppAgendaRoute: typeof AuthenticatedAppAgendaRoute
   AuthenticatedAppBossRoute: typeof AuthenticatedAppBossRoute
   AuthenticatedAppCoachRoute: typeof AuthenticatedAppCoachRoute
   AuthenticatedAppFriendsRoute: typeof AuthenticatedAppFriendsRoute
@@ -430,6 +450,7 @@ interface AuthenticatedAppRouteChildren {
 }
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
+  AuthenticatedAppAgendaRoute: AuthenticatedAppAgendaRoute,
   AuthenticatedAppBossRoute: AuthenticatedAppBossRoute,
   AuthenticatedAppCoachRoute: AuthenticatedAppCoachRoute,
   AuthenticatedAppFriendsRoute: AuthenticatedAppFriendsRoute,

@@ -33,7 +33,9 @@
     "privacyTitle": "Privacy · Your Real Game",
     "privacyDescription": "Control who sees your profile, rankings and the coach.",
     "coachTitle": "Coach · Your Real Game",
-    "coachDescription": "Your AI coach to organise tasks and understand why you miss them."
+    "coachDescription": "Your AI coach to organise tasks and understand why you miss them.",
+    "agendaTitle": "Agenda — Your Real Game",
+    "agendaDescription": "Everything you have planned by day, week and month."
   },
   "languages": {
     "pt": "Português",
@@ -103,7 +105,8 @@
     "statistics": "Statistics",
     "friends": "Friends",
     "coach": "Coach",
-    "more": "More"
+    "more": "More",
+    "agenda": "Agenda"
   },
   "titles": {
     "apprentice": "Apprentice",
@@ -162,7 +165,16 @@
     "statusText": "Level, XP, coins, streak and freezes.",
     "nothingWeek": "Nothing pending this week.",
     "nothingMonth": "Nothing pending this month.",
-    "createGoal": "Create goal"
+    "createGoal": "Create goal",
+    "scheduled": "Scheduled for today",
+    "nothingScheduled": "Nothing scheduled for today.",
+    "openAgenda": "Open agenda",
+    "overdue": "Overdue",
+    "overdueHint": "You can still complete them: they are worth 50% of the XP and coins.",
+    "daysLate_one": "{{count}} day late",
+    "daysLate_other": "{{count}} days late",
+    "halfXp": "worth 50% XP",
+    "lateDone": "Completed late: 50% XP."
   },
   "tasks": {
     "new": "New task",
@@ -180,7 +192,8 @@
     "newMenu": "Create",
     "periodReached": "Period target reached! +{{xp}} XP bonus 🎉",
     "missedCount_one": "{{count}} missed",
-    "missedCount_other": "{{count}} missed"
+    "missedCount_other": "{{count}} missed",
+    "schedule": "Schedule a one-off mission"
   },
   "taskForm": {
     "title": "Title",
@@ -200,7 +213,8 @@
     "types": {
       "diaria": "Daily",
       "semanal": "Weekly",
-      "mensal": "Monthly"
+      "mensal": "Monthly",
+      "unica": "One-off"
     },
     "timesPerWeek": "Times per week",
     "restrictDays": "Only on specific days",
@@ -216,7 +230,13 @@
     "createCategory": "Create category",
     "creatingCategory": "Creating…",
     "duplicateCategory": "You already have a category with this name.",
-    "categoryError": "Couldn't create the category. Please try again."
+    "categoryError": "Couldn't create the category. Please try again.",
+    "when": "When",
+    "date": "Date",
+    "time": "Time (optional)",
+    "remind": "Remind me",
+    "remindAt": "Reminder at {{time}}, on the day.",
+    "remindOff": "No reminder."
   },
   "difficulty": {
     "facil": "Easy",
@@ -278,7 +298,8 @@
     "groups": {
       "diaria": "Daily",
       "semanal": "Weekly",
-      "mensal": "Monthly"
+      "mensal": "Monthly",
+      "unica": "One-off"
     },
     "appearance": "Appearance",
     "theme": "Theme",
@@ -338,7 +359,8 @@
     "timesMonth_one": "{{count}} time a month",
     "timesMonth_other": "{{count}} times a month",
     "monthDays": "Every month on day {{days}}",
-    "lastDay": "last day"
+    "lastDay": "last day",
+    "once": "Once, on {{date}}"
   },
   "goals": {
     "title": "Goals",
@@ -1728,5 +1750,45 @@
       "ai_payment": "The coach is temporarily unavailable.",
       "ai_failed": "Something went wrong with the coach. Try again."
     }
+  },
+  "oneOff": {
+    "states": {
+      "agendada": "Scheduled",
+      "hoje": "Today",
+      "atrasada": "Overdue",
+      "concluida": "Done"
+    }
+  },
+  "postpone": {
+    "label": "Postpone",
+    "aria": "Postpone \"{{title}}\"",
+    "tomorrow": "Tomorrow",
+    "nextMonday": "Next Monday",
+    "pick": "Pick a date",
+    "title": "Postpone to…",
+    "done": "Postponed to {{date}}."
+  },
+  "agenda": {
+    "title": "Agenda",
+    "views": "Agenda views",
+    "tabs": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "Week",
+      "month": "Month"
+    },
+    "schedule": "Schedule",
+    "empty": "Nothing scheduled. How about planning your next move?",
+    "emptyShort": "Nothing scheduled.",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "backToday": "Back to today",
+    "flexible": "flexible",
+    "dayMet": "day met",
+    "scheduledCount_one": "{{count}} one-off mission",
+    "scheduledCount_other": "{{count}} one-off missions",
+    "more": "+{{n}}"
   }
 }

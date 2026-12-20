@@ -64,6 +64,20 @@
       "when": 1795011163282,
       "tag": "0008_cosmetics_part2_themes_effects_sounds",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797792365866,
+      "tag": "0009_phase7a_one_off_tasks",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797792527624,
+      "tag": "0010_phase7a_one_off_rules",
+      "breakpoints": true
     }
   ]
 }

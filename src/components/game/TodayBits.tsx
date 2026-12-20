@@ -6,6 +6,8 @@ import { useGoals, useMilestones, type Category, type Task, type ToggleResult } 
 import type { PeriodTaskView } from "@/hooks/use-period-tasks";
 import { useFormat } from "@/hooks/use-format";
 import { MONTH_DAY_MULT } from "@/lib/game";
+import type { AgendaItem } from "@/lib/agenda";
+import { AgendaRow } from "@/components/agenda/DayList";
 import { useGoalInfo } from "./GoalBits";
 import { useTaskDialog } from "./TaskDialog";
 import { TaskItem } from "./TaskItem";
@@ -30,6 +32,45 @@ export function MissionList({ items, catById, doneIds, onToggle, onEdit }: {
         />
       ))}
     </ul>
+  );
+}
+
+/** One-off missions on Today: "Scheduled for today" (timed first) and, only when there are any, "Overdue". */
+export function OneOffSections({ scheduled, overdue, today, catById, onToggle, onEdit, compact = false }: {
+  scheduled: AgendaItem<Task>[]; overdue: AgendaItem<Task>[]; today: string; catById: Map<string, Category>;
+  onToggle: Toggle; onEdit: (t: Task) => void; compact?: boolean;
+}) {
+  const { t } = useTranslation();
+  const h = "font-display font-semibold " + (compact ? "text-base" : "text-lg");
+  const rows = (items: AgendaItem<Task>[]) => (
+    <ul className="space-y-1">
+      {items.map((item) => (
+        <AgendaRow key={item.task.id} item={item} category={item.task.category_id ? catById.get(item.task.category_id) : undefined}
+          today={today} onToggle={onToggle} onEdit={onEdit} />
+      ))}
+    </ul>
+  );
+  return (
+    <>
+      <section className={compact ? "space-y-2" : "space-y-3 pt-2"} aria-labelledby="scheduled-title">
+        <h2 id="scheduled-title" className={h}>{t("today.scheduled")}</h2>
+        {scheduled.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            {t("today.nothingScheduled")}{" "}
+            <Link to="/agenda" className="inline-flex min-h-11 items-center text-accent underline-offset-4 hover:underline">{t("today.openAgenda")}</Link>
+          </p>
+        ) : rows(scheduled)}
+      </section>
+      {overdue.length > 0 && (
+        <section className={compact ? "space-y-2" : "space-y-3 pt-2"} aria-labelledby="overdue-title">
+          <div>
+            <h2 id="overdue-title" className={h + " text-flame"}>{t("today.overdue")} ({overdue.length})</h2>
+            <p className="text-xs text-muted-foreground">{t("today.overdueHint")}</p>
+          </div>
+          {rows(overdue)}
+        </section>
+      )}
+    </>
   );
 }
 

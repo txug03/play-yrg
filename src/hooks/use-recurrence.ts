@@ -5,7 +5,7 @@ import type { TaskInput } from "@/hooks/use-game";
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 const same = (a: number[], b: number[]) => a.length === b.length && b.every((x) => a.includes(x));
 
-type R = Pick<TaskInput, "tipo_periodo" | "modo_recorrencia" | "meta_vezes" | "dias_do_mes" | "dias_da_semana">;
+type R = Pick<TaskInput, "tipo_periodo" | "modo_recorrencia" | "meta_vezes" | "dias_do_mes" | "dias_da_semana" | "data_agendada">;
 
 /** Human-readable recurrence sentence, e.g. "3 times a week". */
 export function useRecurrenceText() {
@@ -15,6 +15,12 @@ export function useRecurrenceText() {
   const dayList = (days: number[]) => list(ORDER.filter((d) => days.includes(d)).map((d) => names[d] ?? ""));
 
   return (r: R) => {
+    if (r.tipo_periodo === "unica") {
+      const date = r.data_agendada
+        ? new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${r.data_agendada}T12:00:00Z`))
+        : "";
+      return t("recurrence.once", { date });
+    }
     const allWeek = r.dias_da_semana.length === 7;
     if (r.tipo_periodo === "diaria") {
       if (allWeek) return t("recurrence.everyday");

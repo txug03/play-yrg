@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { BarChart3, Bot, Menu, Plus, Settings, ShoppingBag, Sun, Target, User, Users } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Menu, Plus, Settings, ShoppingBag, Sun, Target, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeControls";
 
 const ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
+  { to: "/agenda", icon: CalendarDays, key: "nav.agenda" },
   { to: "/goals", icon: Target, key: "nav.goals" },
   { to: "/friends", icon: Users, key: "nav.friends" },
   { to: "/coach", icon: Bot, key: "nav.coach" },
@@ -16,12 +17,12 @@ const ITEMS = [
   { to: "/settings", icon: Settings, key: "nav.settings" },
 ] as const;
 
-// Mobile keeps at most 5 items; Profile, Shop, Statistics and Settings live under "More".
+// Mobile keeps at most 5 items; Coach, Profile, Shop, Statistics and Settings live under "More".
 const MOBILE_ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
+  { to: "/agenda", icon: CalendarDays, key: "nav.agenda" },
   { to: "/goals", icon: Target, key: "nav.goals" },
   { to: "/friends", icon: Users, key: "nav.friends" },
-  { to: "/coach", icon: Bot, key: "nav.coach" },
   { to: "/more", icon: Menu, key: "nav.more" },
 ] as const;
 

@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ThemeToggle } from "@/components/game/ThemeControls";
 import { useTranslation } from "react-i18next";
-import { BarChart3, Bell, ChevronRight, Lock, Settings, ShoppingBag, Skull, User } from "lucide-react";
+import { BarChart3, Bell, Bot, ChevronRight, Lock, Settings, ShoppingBag, Skull, User } from "lucide-react";
 import { pageHead } from "@/lib/head";
 
 const LINKS = [
+  { to: "/coach", icon: Bot, key: "nav.coach" },
   { to: "/profile", icon: User, key: "nav.profile" },
   { to: "/shop", icon: ShoppingBag, key: "nav.shop" },
   { to: "/statistics", icon: BarChart3, key: "nav.statistics" },

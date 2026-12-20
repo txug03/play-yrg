@@ -1051,11 +1051,13 @@ export type Database = {
           ativa: boolean
           category_id: string | null
           criado_em: string
+          data_agendada: string | null
           descricao: string | null
           dias_da_semana: number[]
           dias_do_mes: number[]
           dificuldade: Database["public"]["Enums"]["dificuldade"]
           goal_id: string | null
+          hora_agendada: string | null
           hora_lembrete: string | null
           id: string
           meta_vezes: number
@@ -1070,11 +1072,13 @@ export type Database = {
           ativa?: boolean
           category_id?: string | null
           criado_em?: string
+          data_agendada?: string | null
           descricao?: string | null
           dias_da_semana?: number[]
           dias_do_mes?: number[]
           dificuldade?: Database["public"]["Enums"]["dificuldade"]
           goal_id?: string | null
+          hora_agendada?: string | null
           hora_lembrete?: string | null
           id?: string
           meta_vezes?: number
@@ -1088,11 +1092,13 @@ export type Database = {
           ativa?: boolean
           category_id?: string | null
           criado_em?: string
+          data_agendada?: string | null
           descricao?: string | null
           dias_da_semana?: number[]
           dias_do_mes?: number[]
           dificuldade?: Database["public"]["Enums"]["dificuldade"]
           goal_id?: string | null
+          hora_agendada?: string | null
           hora_lembrete?: string | null
           id?: string
           meta_vezes?: number
@@ -1390,6 +1396,10 @@ export type Database = {
           user_id: string
         }[]
       }
+      one_off_day_met: {
+        Args: { _d: string; _min: number; _tz: string; _uid: string }
+        Returns: boolean
+      }
       open_daily_chest: { Args: Record<PropertyKey, never>; Returns: Json }
       partner_status: { Args: Record<PropertyKey, never>; Returns: Json }
       period_days: {
@@ -1457,6 +1467,7 @@ export type Database = {
       social_sync: { Args: Record<PropertyKey, never>; Returns: Json }
       start_comeback: { Args: Record<PropertyKey, never>; Returns: string }
       sync_streak: { Args: Record<PropertyKey, never>; Returns: Json }
+      tasks_done_count: { Args: { _d: string; _uid: string }; Returns: number }
       tasks_due_count: {
         Args: { _d: string; _tz: string; _uid: string }
         Returns: number
@@ -1480,7 +1491,7 @@ export type Database = {
       goal_modo: "marcos" | "numerico"
       goal_tamanho: "pequeno" | "medio" | "grande" | "epico"
       modo_recorrencia: "dias_fixos" | "x_por_periodo" | "dia_do_mes"
-      tipo_periodo: "diaria" | "semanal" | "mensal"
+      tipo_periodo: "diaria" | "semanal" | "mensal" | "unica"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1613,7 +1624,7 @@ export const Constants = {
       goal_modo: ["marcos", "numerico"],
       goal_tamanho: ["pequeno", "medio", "grande", "epico"],
       modo_recorrencia: ["dias_fixos", "x_por_periodo", "dia_do_mes"],
-      tipo_periodo: ["diaria", "semanal", "mensal"],
+      tipo_periodo: ["diaria", "semanal", "mensal", "unica"],
     },
   },
 } as const

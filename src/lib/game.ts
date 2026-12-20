@@ -36,6 +36,9 @@ export function localToday(tz: string) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date());
 }
 
+/** Today on this device, for form defaults before the profile time zone is known. */
+export const deviceToday = () => localToday(Intl.DateTimeFormat().resolvedOptions().timeZone);
+
 export function dowOf(isoDate: string) {
   return new Date(`${isoDate}T12:00:00Z`).getUTCDay();
 }
@@ -88,10 +91,10 @@ export const SUGGESTIONS: Record<DefaultCategoryKey, { key: string; dificuldade:
 };
 
 // ---------- Phase 2: periods, recurrences, goals (display mirrors only) ----------
-export type PeriodType = "diaria" | "semanal" | "mensal";
+export type PeriodType = "diaria" | "semanal" | "mensal" | "unica";
 export type RecurrenceMode = "dias_fixos" | "x_por_periodo" | "dia_do_mes";
 export type GoalSize = "pequeno" | "medio" | "grande" | "epico";
-export const PERIOD_TYPES: PeriodType[] = ["diaria", "semanal", "mensal"];
+export const PERIOD_TYPES: PeriodType[] = ["diaria", "semanal", "mensal", "unica"];
 export const GOAL_SIZES: GoalSize[] = ["pequeno", "medio", "grande", "epico"];
 export const GOAL_XP: Record<GoalSize, number> = { pequeno: 100, medio: 250, grande: 500, epico: 1000 };
 export const PERIOD_BONUS_MULT = { semanal: 2, mensal: 4 } as const;

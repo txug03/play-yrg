@@ -5,9 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CalendarDays } from "lucide-react";
+import { DateCalendar } from "@/components/game/DateCalendar";
+import { formatDay } from "@/lib/agenda";
 import type { Category, Goal, TaskInput } from "@/hooks/use-game";
 import { useRecurrenceText } from "@/hooks/use-recurrence";
-import { DIFFICULTIES, DIFFICULTY_XP, PERIOD_TYPES, weekdayNames } from "@/lib/game";
+import { deviceToday, DIFFICULTIES, DIFFICULTY_XP, PERIOD_TYPES, weekdayNames } from "@/lib/game";
 import { cn } from "@/lib/utils";
 import { QuickCategoryForm } from "@/components/game/QuickCategoryForm";
 
@@ -30,7 +34,12 @@ export const emptyTask = (categoryId: string | null = null): TaskInput => ({
   meta_vezes: 1,
   dias_do_mes: [],
   goal_id: null,
+  data_agendada: null,
+  hora_agendada: null,
 });
+
+/** Reminder time used when "Remind me" is on and the mission has no time. */
+export const DEFAULT_REMINDER = "09:00";
 
 type Props = {
   initial: TaskInput;
@@ -57,6 +66,10 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
   const { t, i18n } = useTranslation();
   const [v, setV] = useState<TaskInput>(initial);
   const [restrict, setRestrict] = useState(initial.tipo_periodo === "semanal" && initial.dias_da_semana.length < 7);
+  const [remind, setRemind] = useState(initial.tipo_periodo === "unica" && !!initial.hora_lembrete);
+  const [dateOpen, setDateOpen] = useState(false);
+  const unica = v.tipo_periodo === "unica";
+  const date = v.data_agendada ?? deviceToday();
   const days = weekdayNames(i18n.language, "short");
   const recurrence = useRecurrenceText();
   const set = <K extends keyof TaskInput>(k: K, val: TaskInput[K]) => setV((p) => ({ ...p, [k]: val }));
@@ -73,14 +86,15 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
     setV((p) => ({
       ...p,
       tipo_periodo: tp,
-      modo_recorrencia: tp === "diaria" ? "dias_fixos" : tp === "semanal" ? "x_por_periodo" : p.modo_recorrencia === "dia_do_mes" ? "dia_do_mes" : "x_por_periodo",
-      meta_vezes: tp === "diaria" ? 1 : tp === "semanal" ? Math.min(Math.max(p.meta_vezes, 3), 7) : Math.max(p.meta_vezes, 2),
+      modo_recorrencia: tp === "diaria" || tp === "unica" ? "dias_fixos" : tp === "semanal" ? "x_por_periodo" : p.modo_recorrencia === "dia_do_mes" ? "dia_do_mes" : "x_por_periodo",
+      meta_vezes: tp === "diaria" || tp === "unica" ? 1 : tp === "semanal" ? Math.min(Math.max(p.meta_vezes, 3), 7) : Math.max(p.meta_vezes, 2),
       dias_da_semana: ALL,
+      data_agendada: tp === "unica" ? (p.data_agendada ?? deviceToday()) : (p.data_agendada ?? null),
     }));
     setRestrict(false);
   }
 
-  const daysInvalid = v.tipo_periodo !== "mensal" && v.dias_da_semana.length === 0;
+  const daysInvalid = v.tipo_periodo !== "mensal" && !unica && v.dias_da_semana.length === 0;
   const monthInvalid = v.tipo_periodo === "mensal" && v.modo_recorrencia === "dia_do_mes" && v.dias_do_mes.length === 0;
 
   function submit(e: FormEvent) {
@@ -91,6 +105,9 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
       titulo: v.titulo.trim(),
       descricao: v.descricao?.trim() || null,
       dias_da_semana: v.tipo_periodo === "semanal" && !restrict ? ALL : v.dias_da_semana,
+      data_agendada: unica ? date : null,
+      hora_agendada: unica ? (v.hora_agendada ?? null) : null,
+      hora_lembrete: unica ? (remind ? (v.hora_agendada ?? DEFAULT_REMINDER) : null) : v.hora_lembrete,
     });
   }
 
@@ -118,9 +135,9 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
     <form onSubmit={submit} className="space-y-5">
       <fieldset className="space-y-2">
         <legend className="text-sm font-medium">{t("taskForm.type")}</legend>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           {PERIOD_TYPES.map((tp) => (
-            <Button key={tp} type="button" variant="chip" data-active={v.tipo_periodo === tp} onClick={() => setType(tp)}>
+            <Button key={tp} type="button" variant="chip" className="px-1" data-active={v.tipo_periodo === tp} onClick={() => setType(tp)}>
               {t(`taskForm.types.${tp}`)}
             </Button>
           ))}
@@ -133,7 +150,46 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
           onChange={(e) => set("titulo", e.target.value)} placeholder={t("taskForm.titlePlaceholder")} className="h-12 rounded-xl text-base" />
       </div>
 
-      <fieldset className="space-y-3 rounded-lg border border-border bg-surface p-4">
+      {unica && (
+        <fieldset className="space-y-4 rounded-lg border border-border bg-surface p-4">
+          <legend className="px-1 text-sm font-medium">{t("taskForm.when")}</legend>
+          <div className="space-y-2">
+            <Label htmlFor="task-date">{t("taskForm.date")}</Label>
+            <Popover open={dateOpen} onOpenChange={setDateOpen}>
+              <PopoverTrigger asChild>
+                <Button id="task-date" type="button" variant="outline" className="h-11 w-full justify-start gap-2 font-normal">
+                  <CalendarDays className="size-4" />
+                  <span className="first-letter:uppercase">{formatDay(i18n.language, date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent align="start" className="w-auto p-0">
+                <DateCalendar value={date} onChange={(d) => { set("data_agendada", d); setDateOpen(false); }} />
+              </PopoverContent>
+            </Popover>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="task-hour">{t("taskForm.time")}</Label>
+            <div className="flex gap-2">
+              <Input id="task-hour" type="time" value={v.hora_agendada?.slice(0, 5) ?? ""}
+                onChange={(e) => set("hora_agendada", e.target.value || null)} className="h-11 w-40 rounded-xl" />
+              {v.hora_agendada && (
+                <Button type="button" variant="ghost" onClick={() => set("hora_agendada", null)}>{t("common.clear")}</Button>
+              )}
+            </div>
+          </div>
+          <div>
+            <label className="flex min-h-11 items-center justify-between gap-3 text-sm">
+              {t("taskForm.remind")}
+              <Switch checked={remind} onCheckedChange={setRemind} />
+            </label>
+            <p className="text-xs text-muted-foreground">
+              {remind ? t("taskForm.remindAt", { time: (v.hora_agendada ?? DEFAULT_REMINDER).slice(0, 5) }) : t("taskForm.remindOff")}
+            </p>
+          </div>
+        </fieldset>
+      )}
+
+      {!unica && <fieldset className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <legend className="px-1 text-sm font-medium">{t("taskForm.repeat")}</legend>
         {v.tipo_periodo === "diaria" && (
           <>
@@ -200,7 +256,7 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
             <p className="rounded-lg bg-card px-3 py-2 text-sm font-semibold text-accent">🔁 {recurrence(effective)}</p>
           )
         )}
-      </fieldset>
+      </fieldset>}
 
       <div className="space-y-2">
         <Label htmlFor="task-desc">{t("taskForm.description")}</Label>
@@ -257,7 +313,7 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
         </div>
       )}
 
-      <div className="space-y-2">
+      {!unica && <div className="space-y-2">
         <Label htmlFor="task-time">{t("taskForm.reminder")}</Label>
         <div className="flex gap-2">
           <Input id="task-time" type="time" value={v.hora_lembrete?.slice(0, 5) ?? ""}
@@ -266,7 +322,7 @@ export function TaskForm({ initial, categories, goals = [], submitLabel, pending
             <Button type="button" variant="ghost" onClick={() => set("hora_lembrete", null)}>{t("common.clear")}</Button>
           )}
         </div>
-      </div>
+      </div>}
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <Button type="submit" variant="neon" size="lg" disabled={pending} className="flex-1 sm:flex-none">{submitLabel}</Button>

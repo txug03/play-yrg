@@ -21,9 +21,14 @@ type Props = {
   /** Can't be checked right now (period reached / not due). */
   locked?: boolean;
   xp?: number;
+  /** Warning look (overdue one-off mission). */
+  warn?: boolean;
+  /** Extra controls before the edit button (e.g. Postpone). */
+  actions?: ReactNode;
 };
 
-export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked, xp }: Props) {
+export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked, xp, warn, actions }: Props) {
+  const time = task.tipo_periodo === "unica" ? task.hora_agendada : task.hora_lembrete;
   const { t } = useTranslation();
   const [pending, setPending] = useState(false);
   const [float, setFloat] = useState<{ id: number; xp: number; coins: number } | null>(null);
@@ -51,6 +56,7 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
     <li
       className={cn(
         "group relative flex items-center gap-3 rounded-lg px-2 py-2 transition-colors duration-150 hover:bg-secondary/60",
+        warn && "bg-flame/5 ring-1 ring-flame/40",
       )}
     >
       <button
@@ -92,10 +98,11 @@ export function TaskItem({ task, category, done, onToggle, onEdit, extra, locked
           )}
           <span className="font-display text-tertiary">+{xp ?? task.xp} XP</span>
           {extra}
-          {task.hora_lembrete && <span className="inline-flex items-center gap-1"><Clock className="size-3" strokeWidth={1.5} />{task.hora_lembrete.slice(0, 5)}</span>}
+          {time && <span className="inline-flex items-center gap-1"><Clock className="size-3" strokeWidth={1.5} />{time.slice(0, 5)}</span>}
         </div>
       </div>
 
+      {actions}
       <button
         type="button"
         onClick={onEdit}

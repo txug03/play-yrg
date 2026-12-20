@@ -83,6 +83,8 @@ export function TaskDialogProvider({ children }: { children: ReactNode }) {
         meta_vezes: editing.meta_vezes,
         dias_do_mes: editing.dias_do_mes,
         goal_id: editing.goal_id,
+        data_agendada: editing.data_agendada,
+        hora_agendada: editing.hora_agendada,
       }
     : { ...emptyTask(categories[0]?.id ?? null), ...(prefill ?? {}) };
 

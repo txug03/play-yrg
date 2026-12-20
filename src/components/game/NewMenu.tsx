@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { ListPlus, Plus, Target } from "lucide-react";
+import { CalendarPlus, ListPlus, Plus, Target } from "lucide-react";
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { deviceToday } from "@/lib/game";
 import { useTaskDialog } from "./TaskDialog";
 
 /** "+" button offering New task / New goal. */
@@ -16,9 +17,12 @@ export function NewMenu({ fab, className, ...rest }: { fab?: boolean } & ButtonP
           {!fab && t("tasks.newMenu")}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-52 rounded-xl">
+      <DropdownMenuContent align="end" className="w-60 rounded-xl">
         <DropdownMenuItem onSelect={() => openNew()} className="h-11 gap-2">
           <ListPlus className="size-4" /> {t("tasks.new")}
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => openNew({ titulo: "", tipo_periodo: "unica", data_agendada: deviceToday() })} className="h-11 gap-2">
+          <CalendarPlus className="size-4" /> {t("tasks.schedule")}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={openNewGoal} className="h-11 gap-2">
           <Target className="size-4" /> {t("goals.new")}

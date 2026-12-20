@@ -187,7 +187,7 @@ function SettingsPage() {
           <p className="text-sm text-muted-foreground">{t("settings.noTasks")}</p>
         ) : (
           <div className="space-y-5">
-          {(["diaria", "semanal", "mensal"] as const).map((tp) => {
+          {(["diaria", "semanal", "mensal", "unica"] as const).map((tp) => {
             const group = tasks.filter((x) => x.tipo_periodo === tp);
             if (group.length === 0) return null;
             return (
