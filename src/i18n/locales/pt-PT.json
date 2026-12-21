@@ -1773,13 +1773,6 @@
   },
   "agenda": {
     "title": "Agenda",
-    "views": "Vistas da agenda",
-    "tabs": {
-      "today": "Hoje",
-      "tomorrow": "Amanhã",
-      "week": "Semana",
-      "month": "Mês"
-    },
     "schedule": "Agendar",
     "empty": "Nada agendado. Que tal planear o teu próximo movimento?",
     "emptyShort": "Nada agendado.",
@@ -1792,6 +1785,20 @@
     "dayMet": "dia cumprido",
     "scheduledCount_one": "{{count}} missão única",
     "scheduledCount_other": "{{count}} missões únicas",
-    "more": "+{{n}}"
+    "more": "+{{n}}",
+    "habitCount_one": "{{count}} hábito",
+    "habitCount_other": "{{count}} hábitos",
+    "sections": {
+      "scheduled": "Agendadas",
+      "habits": "Hábitos"
+    },
+    "legend": {
+      "title": "Legenda",
+      "scheduled": "Agendada",
+      "habit": "Hábito",
+      "late": "Atrasada",
+      "done": "Concluída",
+      "dayMet": "Dia cumprido"
+    }
   }
 }

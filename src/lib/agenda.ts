@@ -128,6 +128,16 @@ export function itemsForDay<T extends AgendaTask>(tasks: T[], completions: Agend
   return sortByTime(out);
 }
 
+/**
+ * Month calendar: an "X times per period" task with no fixed days is not a plan for any particular future day,
+ * so it stays only where itemsForDay already puts it in the past (days it was completed) and today (while still owed).
+ * One-offs come before habits.
+ */
+export function calendarItems<T extends AgendaTask>(items: AgendaItem<T>[], day: string, today: string): AgendaItem<T>[] {
+  const kept = items.filter((i) => !(i.flexible && day > today));
+  return [...kept.filter((i) => i.kind === "unica"), ...kept.filter((i) => i.kind === "recorrente")];
+}
+
 /** Unfinished one-offs whose date has passed, oldest first. */
 export function overdueItems<T extends AgendaTask>(tasks: T[], completions: AgendaCompletion[], today: string): AgendaItem<T>[] {
   const done = new Set(completions.map((c) => c.task_id));

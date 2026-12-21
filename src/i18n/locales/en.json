@@ -1773,13 +1773,6 @@
   },
   "agenda": {
     "title": "Agenda",
-    "views": "Agenda views",
-    "tabs": {
-      "today": "Today",
-      "tomorrow": "Tomorrow",
-      "week": "Week",
-      "month": "Month"
-    },
     "schedule": "Schedule",
     "empty": "Nothing scheduled. How about planning your next move?",
     "emptyShort": "Nothing scheduled.",
@@ -1792,6 +1785,20 @@
     "dayMet": "day met",
     "scheduledCount_one": "{{count}} one-off mission",
     "scheduledCount_other": "{{count}} one-off missions",
-    "more": "+{{n}}"
+    "more": "+{{n}}",
+    "habitCount_one": "{{count}} habit",
+    "habitCount_other": "{{count}} habits",
+    "sections": {
+      "scheduled": "Scheduled",
+      "habits": "Habits"
+    },
+    "legend": {
+      "title": "Legend",
+      "scheduled": "Scheduled",
+      "habit": "Habit",
+      "late": "Overdue",
+      "done": "Done",
+      "dayMet": "Day met"
+    }
   }
 }

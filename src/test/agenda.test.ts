@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { itemsForDay, sortByTime, type AgendaTask } from "@/lib/agenda";
+import { calendarItems, itemsForDay, sortByTime, type AgendaTask } from "@/lib/agenda";
 import { addDays } from "@/lib/game";
 
 const base: AgendaTask = {
@@ -52,5 +52,26 @@ describe("agenda order", () => {
   it("orders a day by time", () => {
     const one = (id: string, hora: string | null): AgendaTask => ({ ...base, id, tipo_periodo: "unica", data_agendada: MONDAY, hora_agendada: hora });
     expect(ids([one("none", null), one("late", "21:00:00"), one("early", "08:00:00")], [], MONDAY, MONDAY)).toEqual(["early", "late", "none"]);
+  });
+});
+
+describe("month calendar", () => {
+  const flex: AgendaTask = { ...base, id: "f", tipo_periodo: "semanal", modo_recorrencia: "x_por_periodo", meta_vezes: 3 };
+  const shownOn = (completions: { task_id: string; data: string }[], today: string) =>
+    week.filter((d) => calendarItems(itemsForDay([flex], completions, d, today), d, today).length > 0);
+  it("a 3x-per-week task with no fixed days shows only on days it was done and on today while still owed", () => {
+    const WED = "2026-12-16";
+    expect(shownOn([{ task_id: "f", data: MONDAY }], WED)).toEqual([MONDAY, WED]);
+  });
+  it("drops it from today once the week's target is reached", () => {
+    const THU = "2026-12-17";
+    const done = [MONDAY, "2026-12-15", "2026-12-16"].map((data) => ({ task_id: "f", data }));
+    expect(shownOn(done, THU)).toEqual([MONDAY, "2026-12-15", "2026-12-16"]);
+  });
+  it("keeps fixed-day habits on future days and lists one-offs first", () => {
+    const daily: AgendaTask = { ...base, id: "d" };
+    const single: AgendaTask = { ...base, id: "s", tipo_periodo: "unica", data_agendada: "2026-12-18" };
+    const items = calendarItems(itemsForDay([daily, flex, single], [], "2026-12-18", MONDAY), "2026-12-18", MONDAY);
+    expect(items.map((i) => i.task.id)).toEqual(["s", "d"]);
   });
 });
