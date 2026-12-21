@@ -32,6 +32,7 @@
     "moreTitle": "More · Your Real Game",
     "privacyTitle": "Privacy · Your Real Game",
     "privacyDescription": "Control who sees your profile, rankings and the coach.",
+    "privacyDescriptionBasic": "Control who sees your profile and rankings.",
     "coachTitle": "Coach · Your Real Game",
     "coachDescription": "Your AI coach to organise tasks and understand why you miss them.",
     "agendaTitle": "Agenda — Your Real Game",
@@ -504,7 +505,8 @@
       "compra": "Shop purchase",
       "regresso": "Comeback mode",
       "bau": "Daily chest",
-      "boss": "Boss defeated"
+      "boss": "Boss defeated",
+      "bonus": "Bonus"
     }
   },
   "shop": {
@@ -1662,6 +1664,7 @@
     "privacy": {
       "title": "Privacy",
       "settingsHint": "Username, who sees your profile, rankings, blocks and coach.",
+      "settingsHintBasic": "Username, who sees your profile, rankings and blocks.",
       "visibility": "Who sees my profile",
       "amigos": "Friends",
       "amigosHint": "Friends see level, streak and today's progress (never your tasks).",

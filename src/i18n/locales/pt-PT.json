@@ -32,6 +32,7 @@
     "moreTitle": "Mais · Your Real Game",
     "privacyTitle": "Privacidade · Your Real Game",
     "privacyDescription": "Controla quem vê o teu perfil, os rankings e o coach.",
+    "privacyDescriptionBasic": "Controla quem vê o teu perfil e os rankings.",
     "coachTitle": "Coach · Your Real Game",
     "coachDescription": "O teu coach de IA para organizar tarefas e perceber porque falhas.",
     "agendaTitle": "Agenda — Your Real Game",
@@ -504,7 +505,8 @@
       "compra": "Compra na loja",
       "regresso": "Modo Regresso",
       "bau": "Baú diário",
-      "boss": "Boss derrotado"
+      "boss": "Boss derrotado",
+      "bonus": "Bónus"
     }
   },
   "shop": {
@@ -1662,6 +1664,7 @@
     "privacy": {
       "title": "Privacidade",
       "settingsHint": "Username, quem vê o teu perfil, rankings, bloqueios e coach.",
+      "settingsHintBasic": "Username, quem vê o teu perfil, rankings e bloqueios.",
       "visibility": "Quem vê o meu perfil",
       "amigos": "Amigos",
       "amigosHint": "Amigos veem nível, streak e progresso do dia (nunca as tarefas).",

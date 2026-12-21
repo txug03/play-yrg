@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -125,9 +126,11 @@ function NotificationsPage() {
           <Row label={t("notif.nudges")} hint={t("notif.nudgesHint")}>
             <Switch checked={s.empurroes} disabled={!s.ativo} aria-label={t("notif.nudges")} onCheckedChange={(v) => set({ empurroes: v })} />
           </Row>
-          <Row label={t("notif.review")} hint={t("notif.reviewHint")}>
-            <Switch checked={s.revisao_semanal} disabled={!s.ativo} aria-label={t("notif.review")} onCheckedChange={(v) => set({ revisao_semanal: v })} />
-          </Row>
+          {FEATURES.coachIA && (
+            <Row label={t("notif.review")} hint={t("notif.reviewHint")}>
+              <Switch checked={s.revisao_semanal} disabled={!s.ativo} aria-label={t("notif.review")} onCheckedChange={(v) => set({ revisao_semanal: v })} />
+            </Row>
+          )}
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {time("hora_alerta_noite", t("notif.eveningTime"))}

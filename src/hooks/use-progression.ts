@@ -1,3 +1,4 @@
+import { FEATURES, isAchievementVisible } from "@/config/features";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserId } from "./use-game";
@@ -70,6 +71,7 @@ export function useAchievements() {
   return useQuery({
     queryKey: ["progression", "achievements", uid],
     queryFn: () => progressionRpc<Achievement[]>("phase4_achievements"),
+    select: (list) => list.filter((a) => isAchievementVisible(a.id)),
   });
 }
 export function useBossHistory() {
@@ -77,6 +79,7 @@ export function useBossHistory() {
   return useQuery({
     queryKey: ["progression", "boss", uid],
     queryFn: () => progressionRpc<BossRun[]>("phase4_boss_history"),
+    enabled: FEATURES.bossSemanal,
   });
 }
 export function useStats(from: string, to: string) {

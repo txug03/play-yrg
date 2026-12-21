@@ -6,6 +6,7 @@ import { progressionRpc, type Notices } from "@/hooks/use-progression";
 import { useUserId } from "@/hooks/use-game";
 import { fireConfetti } from "@/components/game/Celebrations";
 import { playSound } from "@/lib/sounds";
+import { FEATURES } from "@/config/features";
 export function ProgressionSync() {
   const uid = useUserId();
   const qc = useQueryClient();
@@ -21,7 +22,7 @@ export function ProgressionSync() {
         const notices = await progressionRpc<Notices>("phase4_sync");
         if (!alive) return;
         const achievements = notices.achievements.filter((x) => !seen.current.has(x.id));
-        const bosses = notices.boss.filter((x) => !seen.current.has(x));
+        const bosses = FEATURES.bossSemanal ? notices.boss.filter((x) => !seen.current.has(x)) : [];
         await progressionRpc("phase4_ack", {
           _achievements: achievements.map((x) => x.id),
           _bosses: bosses,

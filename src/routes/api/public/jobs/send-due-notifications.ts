@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { FEATURES, serverFeatureFlags } from "@/config/features";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 
 export const Route = createFileRoute("/api/public/jobs/send-due-notifications")({
@@ -11,10 +12,12 @@ export const Route = createFileRoute("/api/public/jobs/send-due-notifications")(
         const { compose, deliver } = await import("@/lib/push-send.server");
         type Due = import("@/lib/push-send.server").Due;
         const call = supabaseAdmin.rpc.bind(supabaseAdmin) as unknown as (n: string, a?: object) => Promise<{ data: unknown; error: { message: string } | null }>;
+        // Keeps the database switches in step with src/config/features.ts (stops boss rewards and coach use server-side).
+        await call("set_feature_flags", { _flags: serverFeatureFlags() });
         const [daily, social] = await Promise.all([call("notifications_due"), call("social_notifications_due")]);
         const error = daily.error ?? social.error;
         if (error) return Response.json({ error: error.message }, { status: 500 });
-        const data = [...((daily.data ?? []) as Due[]), ...((social.data ?? []) as Due[])];
+        const data = [...((daily.data ?? []) as Due[]), ...((social.data ?? []) as Due[])].filter((d) => FEATURES.coachIA || d.tipo !== "revisao");
         const groups = new Map<string, Due[]>();
         for (const d of data) {
           // Task reminders are grouped per window; social items are one notification each.

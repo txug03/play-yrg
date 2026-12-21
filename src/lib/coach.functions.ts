@@ -1,9 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { FEATURES } from "@/config/features";
 import { CHAT_MAX_INPUT, HISTORY_CONTEXT, type AiAction } from "@/lib/coach-limits";
 
 type Rpc = (n: string, a?: object) => Promise<{ data: unknown; error: { message: string } | null }>;
+
+/** The coach cannot be called while it is switched off, even from outside the interface. */
+function assertCoachOn() {
+  if (!FEATURES.coachIA) throw new Error("feature_disabled");
+}
 
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -32,6 +38,7 @@ export const coachChat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { message: string }) => z.object({ message: z.string().trim().min(1).max(CHAT_MAX_INPUT) }).parse(d))
   .handler(async ({ data, context: c }) => {
+    assertCoachOn();
     const { db, rpc } = await admin();
     const coach = await import("@/lib/coach.server");
     const left = await consume(rpc, c.userId, "chat");
@@ -78,6 +85,7 @@ export const coachSuggest = createServerFn({ method: "POST" })
     z.object({ mode: z.enum(["goal", "comeback"]), goal: z.string().trim().max(300).optional() }).parse(d),
   )
   .handler(async ({ data, context: c }) => {
+    assertCoachOn();
     if (data.mode === "goal" && !data.goal) throw new Error("invalid");
     const { rpc } = await admin();
     const coach = await import("@/lib/coach.server");
@@ -98,6 +106,7 @@ export const coachSuggest = createServerFn({ method: "POST" })
 export const coachWeeklyReview = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context: c }) => {
+    assertCoachOn();
     const { db, rpc } = await admin();
     const { data: week } = await rpc("lisbon_week", { _offset: 1 });
     const semana = String(week);

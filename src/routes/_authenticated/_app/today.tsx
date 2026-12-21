@@ -16,6 +16,7 @@ import { ComebackCoachLink, EmptyMissions, FocusGoal, MissionList, OneOffSection
 import { TodayMobile } from "@/components/game/TodayMobile";
 import { ProgressBar } from "@/components/game/XpBar";
 import { useTaskDialog } from "@/components/game/TaskDialog";
+import { FEATURES } from "@/config/features";
 import { BossCard } from "@/components/progression/Boss";
 import { TodayInstallInvite } from "@/components/pwa/Install";
 import { NotificationsNudge } from "@/components/pwa/Notifications";
@@ -108,11 +109,11 @@ function TodayPage() {
           <div className="space-y-4 lg:sticky lg:top-8">
             <LevelCard profile={profile} />
             <ComebackCard profile={profile} />
-            {profile.streak_atual === 0 && profile.streak_recorde > 0 && <ComebackCoachLink />}
+            {profile.streak_atual === 0 && profile.streak_recorde > 0 && FEATURES.coachIA && <ComebackCoachLink />}
             <DailyChest profile={profile} due={total} done={doneTotal} />
             <FreezeCard profile={profile} />
             <FocusGoal today={today} />
-            <BossCard />
+            {FEATURES.bossSemanal && <BossCard />}
           </div>
         </aside>
 

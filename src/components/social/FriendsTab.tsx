@@ -1,3 +1,4 @@
+import { isAchievementVisible } from "@/config/features";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Copy, Search, Share2, UserPlus } from "lucide-react";
@@ -167,7 +168,7 @@ function FriendDialog({ id, onClose }: { id: string | null; onClose: () => void 
               <div>
                 <p className="mb-2 text-xs uppercase tracking-normal text-muted-foreground">{t("social.badges")}</p>
                 <p className="flex flex-wrap justify-center gap-1 text-2xl">
-                  {p.badges.map((b) => <span key={b.id} title={t(`achievements.items.${b.id}.name`)}>{b.icon}</span>)}
+                  {p.badges.filter((b) => isAchievementVisible(b.id)).map((b) => <span key={b.id} title={t(`achievements.items.${b.id}.name`)}>{b.icon}</span>)}
                 </p>
               </div>
             )}

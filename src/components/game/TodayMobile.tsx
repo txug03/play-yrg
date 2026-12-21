@@ -11,6 +11,7 @@ import { useFormat } from "@/hooks/use-format";
 import { levelProgress, MAX_FREEZES, PERFECT_DAY_BONUS } from "@/lib/game";
 import { chestWidgetState } from "@/lib/notify-rules";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/config/features";
 import { BossCard } from "@/components/progression/Boss";
 import { TodayInstallInvite } from "@/components/pwa/Install";
 import { NotificationsNudge } from "@/components/pwa/Notifications";
@@ -64,7 +65,7 @@ export function TodayMobile(p: TodayViewProps) {
       <StatusLine profile={profile} />
 
       <ComebackCard profile={profile} />
-      {profile.streak_atual === 0 && profile.streak_recorde > 0 && <ComebackCoachLink />}
+      {profile.streak_atual === 0 && profile.streak_recorde > 0 && FEATURES.coachIA && <ComebackCoachLink />}
 
       <section className="space-y-3" aria-labelledby="missions-title">
         <FreezeNotice profile={profile} />
@@ -102,7 +103,7 @@ export function TodayMobile(p: TodayViewProps) {
         <FocusGoal compact today={p.today} />
       </section>
 
-      <BossCard />
+      {FEATURES.bossSemanal && <BossCard />}
 
       <div className="space-y-3 empty:hidden">
         <TodayInstallInvite compact />

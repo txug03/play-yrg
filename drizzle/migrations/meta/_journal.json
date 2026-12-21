@@ -78,6 +78,13 @@
       "when": 1797792527624,
       "tag": "0010_phase7a_one_off_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797811691151,
+      "tag": "0011_feature_flags_boss_coach",
+      "breakpoints": true
     }
   ]
 }

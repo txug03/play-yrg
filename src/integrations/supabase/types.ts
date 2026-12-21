@@ -450,6 +450,25 @@ export type Database = {
           },
         ]
       }
+      feature_flags: {
+        Row: {
+          enabled: boolean
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       feed_events: {
         Row: {
           criado_em: string
@@ -1358,6 +1377,7 @@ export type Database = {
       }
       equip_cosmetic: { Args: { _slug: string }; Returns: Json }
       equip_item: { Args: { _item: string; _on: boolean }; Returns: Json }
+      feature_on: { Args: { _key: string }; Returns: boolean }
       friend_profile: { Args: { _user: string }; Returns: Json }
       friends_between: { Args: { _a: string; _b: string }; Returns: boolean }
       get_feed: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -1445,6 +1465,7 @@ export type Database = {
         Args: { _delete_history?: boolean; _on: boolean }
         Returns: undefined
       }
+      set_feature_flags: { Args: { _flags: Json }; Returns: undefined }
       set_goal_archived: {
         Args: { _archived: boolean; _goal: string }
         Returns: undefined

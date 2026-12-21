@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -380,7 +381,7 @@ export function CoinHistory() {
       {data.map((tx) => (
         <li key={tx.id} className="flex items-center justify-between gap-3 p-3 text-sm">
           <div className="min-w-0">
-            <p className="font-semibold">{t(`coins.tx.${tx.tipo}`)}</p>
+            <p className="font-semibold">{t(tx.tipo === "boss" && !FEATURES.bossSemanal ? "coins.tx.bonus" : `coins.tx.${tx.tipo}`)}</p>
             <p className="text-xs text-muted-foreground">{fmt.format(new Date(tx.criado_em))}</p>
           </div>
           <span className={cn("font-display font-semibold", tx.quantidade > 0 ? "text-foreground" : "text-muted-foreground")}>

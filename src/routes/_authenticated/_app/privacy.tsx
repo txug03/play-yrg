@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,7 +14,7 @@ import { UsernameForm } from "@/components/social/UsernameForm";
 import { UserAvatar } from "@/components/social/Bits";
 
 export const Route = createFileRoute("/_authenticated/_app/privacy")({
-  head: () => pageHead("meta.privacyTitle", "meta.privacyDescription"),
+  head: () => pageHead("meta.privacyTitle", FEATURES.coachIA ? "meta.privacyDescription" : "meta.privacyDescriptionBasic"),
   component: PrivacyPage,
 });
 
@@ -109,21 +110,23 @@ function PrivacyPage() {
         )}
       </Section>
 
-      <Section title={t("coach.privacyTitle")}>
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="font-semibold">{t("coach.consentLabel")}</p>
-            <p className="text-xs text-muted-foreground">{t("coach.consentHint")}</p>
+      {FEATURES.coachIA && (
+        <Section title={t("coach.privacyTitle")}>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="font-semibold">{t("coach.consentLabel")}</p>
+              <p className="text-xs text-muted-foreground">{t("coach.consentHint")}</p>
+            </div>
+            <Switch checked={profile.ia_consentimento} aria-label={t("coach.consentLabel")} onCheckedChange={(v) => consent(v)} />
           </div>
-          <Switch checked={profile.ia_consentimento} aria-label={t("coach.consentLabel")} onCheckedChange={(v) => consent(v)} />
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button variant="outline" className="text-destructive" onClick={() => window.confirm(t("coach.confirmDelete")) && consent(profile.ia_consentimento, true)}>
-            {t("coach.deleteHistory")}
-          </Button>
-          <Button asChild variant="ghost"><Link to="/coach">{t("nav.coach")}</Link></Button>
-        </div>
-      </Section>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button variant="outline" className="text-destructive" onClick={() => window.confirm(t("coach.confirmDelete")) && consent(profile.ia_consentimento, true)}>
+              {t("coach.deleteHistory")}
+            </Button>
+            <Button asChild variant="ghost"><Link to="/coach">{t("nav.coach")}</Link></Button>
+          </div>
+        </Section>
+      )}
     </div>
   );
 }

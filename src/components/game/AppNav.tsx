@@ -2,10 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { BarChart3, Bot, CalendarDays, Menu, Plus, Settings, ShoppingBag, Sun, Target, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { isPathEnabled } from "@/config/features";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeControls";
 
-const ITEMS = [
+const ALL_ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
   { to: "/agenda", icon: CalendarDays, key: "nav.agenda" },
   { to: "/goals", icon: Target, key: "nav.goals" },
@@ -16,9 +17,10 @@ const ITEMS = [
   { to: "/statistics", icon: BarChart3, key: "nav.statistics" },
   { to: "/settings", icon: Settings, key: "nav.settings" },
 ] as const;
+export const ITEMS = ALL_ITEMS.filter((i) => isPathEnabled(i.to));
 
 // Mobile keeps at most 5 items; Coach, Profile, Shop, Statistics and Settings live under "More".
-const MOBILE_ITEMS = [
+export const MOBILE_ITEMS = [
   { to: "/today", icon: Sun, key: "nav.today" },
   { to: "/agenda", icon: CalendarDays, key: "nav.agenda" },
   { to: "/goals", icon: Target, key: "nav.goals" },

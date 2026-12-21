@@ -1,4 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { FEATURES } from "@/config/features";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -24,6 +25,9 @@ export const Route = createFileRoute("/_authenticated/_app/coach")({
     ...(typeof s["goal"] === "string" ? { goal: (s["goal"] as string).slice(0, 300) } : {}),
     ...(s["plan"] === "comeback" ? { plan: "comeback" as const } : {}),
   }),
+  beforeLoad: () => {
+    if (!FEATURES.coachIA) throw redirect({ to: "/today", replace: true });
+  },
   head: () => pageHead("meta.coachTitle", "meta.coachDescription"),
   component: CoachPage,
 });

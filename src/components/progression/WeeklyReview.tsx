@@ -13,6 +13,7 @@ import {
   type Review,
 } from "@/hooks/use-progression";
 import { addDays, weekStart } from "@/lib/game";
+import { FEATURES } from "@/config/features";
 import { DataStatus } from "./Status";
 export function WeeklyReview({ today, created }: { today: string; created: string }) {
   const { t, i18n } = useTranslation();
@@ -95,11 +96,13 @@ export function WeeklyReview({ today, created }: { today: string; created: strin
           <div className="grid sm:grid-cols-2 gap-5">
             <div className="space-y-2">
               <p>{t("review.streaks", { current: s.streak, record: s.record })}</p>
-              <p>
-                {t("review.boss", {
-                  status: boss ? t(`boss.states.${boss.state}`) : t("insights.noData"),
-                })}
-              </p>
+              {FEATURES.bossSemanal && (
+                <p>
+                  {t("review.boss", {
+                    status: boss ? t(`boss.states.${boss.state}`) : t("insights.noData"),
+                  })}
+                </p>
+              )}
               <p>
                 {t("review.topCategory", { name: s.categories[0]?.name || t("insights.noData") })}
               </p>

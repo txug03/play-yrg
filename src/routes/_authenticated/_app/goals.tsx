@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -468,7 +469,7 @@ function GoalDetail({ goal, milestones, today, onBack }: { goal: Goal; milestone
 
       <div className="flex flex-wrap gap-2 pt-2">
         {active && <Button variant="outline" onClick={() => openEditGoal(goal)}><Pencil /> {t("goals.detail.edit")}</Button>}
-        {active && (
+        {active && FEATURES.coachIA && (
           <Button asChild variant="outline">
             <Link to="/coach" search={{ goal: goal.titulo }}><Sparkles /> {t("coach.suggestCta")}</Link>
           </Button>

@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -99,7 +100,7 @@ export function WeeklySummary({ profile }: { profile: Profile }) {
             <p className="mt-1 font-semibold">{t("social.ranking.reward", { place: reward.lugar, coins: reward.moedas })}</p>
           </div>
         )}
-        {profile.ia_consentimento && (
+        {FEATURES.coachIA && profile.ia_consentimento && (
           <Link to="/coach" onClick={close} className="rounded-lg border border-border bg-surface p-4 text-sm font-semibold hover:bg-surface-raised">
             🧭 {t("coach.reviewLink")}
           </Link>

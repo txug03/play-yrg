@@ -3,8 +3,9 @@ import { ThemeToggle } from "@/components/game/ThemeControls";
 import { useTranslation } from "react-i18next";
 import { BarChart3, Bell, Bot, ChevronRight, Lock, Settings, ShoppingBag, Skull, User } from "lucide-react";
 import { pageHead } from "@/lib/head";
+import { isPathEnabled } from "@/config/features";
 
-const LINKS = [
+const ALL_LINKS = [
   { to: "/coach", icon: Bot, key: "nav.coach" },
   { to: "/profile", icon: User, key: "nav.profile" },
   { to: "/shop", icon: ShoppingBag, key: "nav.shop" },
@@ -14,6 +15,7 @@ const LINKS = [
   { to: "/notifications", icon: Bell, key: "notif.title" },
   { to: "/privacy", icon: Lock, key: "social.privacy.title" },
 ] as const;
+const LINKS = ALL_LINKS.filter((l) => isPathEnabled(l.to));
 
 export const Route = createFileRoute("/_authenticated/_app/more")({
   head: () => pageHead("meta.moreTitle"),

@@ -1,3 +1,4 @@
+import { FEATURES } from "@/config/features";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -165,7 +166,7 @@ function SettingsPage() {
         <span className="grid h-11 w-11 place-items-center rounded-lg bg-surface text-accent"><Lock /></span>
         <span className="flex-1">
           <span className="block font-display text-xl font-semibold">{t("social.privacy.title")}</span>
-          <span className="block text-sm text-muted-foreground">{t("social.privacy.settingsHint")}</span>
+          <span className="block text-sm text-muted-foreground">{t(FEATURES.coachIA ? "social.privacy.settingsHint" : "social.privacy.settingsHintBasic")}</span>
         </span>
         <ChevronRight className="text-muted-foreground" />
       </Link>
