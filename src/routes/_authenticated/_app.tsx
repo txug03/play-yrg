@@ -17,6 +17,7 @@ import { AppBadge } from "@/components/pwa/AppBadge";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { call, PENDING_INVITE_KEY } from "@/hooks/use-social";
+import { useTouchLastAccess } from "@/hooks/use-push";
 import { friendErrorKey } from "@/components/social/errors";
 
 export const Route = createFileRoute("/_authenticated/_app")({
@@ -79,6 +80,7 @@ function Shell() {
     [],
   );
 
+  useTouchLastAccess();
   useEffect(() => {
     if (synced.current) return;
     synced.current = true;

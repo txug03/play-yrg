@@ -120,6 +120,20 @@ function NotificationsPage() {
           <Row label={t("notif.morning")} hint={t("notif.morningHint")}>
             <Switch checked={s.resumo_manha} disabled={!s.ativo} aria-label={t("notif.morning")} onCheckedChange={(v) => set({ resumo_manha: v })} />
           </Row>
+          <Row label={t("notif.streakFreeze")} hint={t("notif.streakFreezeHint")}>
+            <Switch checked={s.streak_congelamentos} disabled={!s.ativo} aria-label={t("notif.streakFreeze")} onCheckedChange={(v) => set({ streak_congelamentos: v })} />
+          </Row>
+          <Row label={t("notif.goals")} hint={t("notif.goalsHint")}>
+            <Switch checked={s.metas_objetivos} disabled={!s.ativo} aria-label={t("notif.goals")} onCheckedChange={(v) => set({ metas_objetivos: v })} />
+          </Row>
+          <Row label={t("notif.comeback")} hint={t("notif.comebackHint")}>
+            <Switch checked={s.regresso} disabled={!s.ativo} aria-label={t("notif.comeback")} onCheckedChange={(v) => set({ regresso: v })} />
+          </Row>
+          {!FEATURES.coachIA && (
+            <Row label={t("notif.weekSummary")} hint={t("notif.weekSummaryHint")}>
+              <Switch checked={s.resumo_semana} disabled={!s.ativo} aria-label={t("notif.weekSummary")} onCheckedChange={(v) => set({ resumo_semana: v })} />
+            </Row>
+          )}
           <Row label={t("notif.friends")} hint={t("notif.friendsHint")}>
             <Switch checked={s.amizades} disabled={!s.ativo} aria-label={t("notif.friends")} onCheckedChange={(v) => set({ amizades: v })} />
           </Row>
@@ -138,7 +152,7 @@ function NotificationsPage() {
           {time("silencio_inicio", t("notif.quietStart"))}
           {time("silencio_fim", t("notif.quietEnd"))}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">{t("notif.tzHint")}</p>
+        <p className="mt-3 text-xs text-muted-foreground">{t("notif.tzHint")} {t("notif.capHint")}</p>
       </Section>
 
       <Section title={t("notif.devices")}>

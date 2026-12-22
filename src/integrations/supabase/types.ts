@@ -738,10 +738,14 @@ export type Database = {
           hora_alerta_noite: string
           hora_resumo_manha: string
           lembrete_tarefas: boolean
+          metas_objetivos: boolean
+          regresso: boolean
           resumo_manha: boolean
+          resumo_semana: boolean
           revisao_semanal: boolean
           silencio_fim: string
           silencio_inicio: string
+          streak_congelamentos: boolean
           user_id: string
         }
         ComputedFields: never
@@ -754,10 +758,14 @@ export type Database = {
           hora_alerta_noite?: string
           hora_resumo_manha?: string
           lembrete_tarefas?: boolean
+          metas_objetivos?: boolean
+          regresso?: boolean
           resumo_manha?: boolean
+          resumo_semana?: boolean
           revisao_semanal?: boolean
           silencio_fim?: string
           silencio_inicio?: string
+          streak_congelamentos?: boolean
           user_id?: string
         }
         Update: {
@@ -769,10 +777,14 @@ export type Database = {
           hora_alerta_noite?: string
           hora_resumo_manha?: string
           lembrete_tarefas?: boolean
+          metas_objetivos?: boolean
+          regresso?: boolean
           resumo_manha?: boolean
+          resumo_semana?: boolean
           revisao_semanal?: boolean
           silencio_fim?: string
           silencio_inicio?: string
+          streak_congelamentos?: boolean
           user_id?: string
         }
         Relationships: []
@@ -856,6 +868,7 @@ export type Database = {
           streak_atual: number
           streak_recorde: number
           ultima_semana_vista: string | null
+          ultimo_acesso: string | null
           ultimo_dia_avaliado: string | null
           ultimo_dia_completo: string | null
           username: string | null
@@ -885,6 +898,7 @@ export type Database = {
           streak_atual?: number
           streak_recorde?: number
           ultima_semana_vista?: string | null
+          ultimo_acesso?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
           username?: string | null
@@ -913,6 +927,7 @@ export type Database = {
           streak_atual?: number
           streak_recorde?: number
           ultima_semana_vista?: string | null
+          ultimo_acesso?: string | null
           ultimo_dia_avaliado?: string | null
           ultimo_dia_completo?: string | null
           username?: string | null
@@ -1495,6 +1510,10 @@ export type Database = {
       }
       toggle_milestone: { Args: { _id: string }; Returns: Json }
       toggle_task: { Args: { _task_id: string }; Returns: Json }
+      touch_last_access: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       unblock_user: { Args: { _user: string }; Returns: undefined }
       unequip_cosmetic: { Args: { _tipo: string }; Returns: Json }
       use_streak_freeze: { Args: Record<PropertyKey, never>; Returns: Json }

@@ -54,3 +54,40 @@ export function chestWidgetState(o: { loaded: boolean; opened: boolean; met: boo
   if (o.met) return "ready";
   return o.done > 0 ? "progress" : "hidden";
 }
+
+// ---------- Engagement notifications (mirror of public.notifications_due, which decides what is sent) ----------
+/** Types that share the daily cap, highest priority first. Task reminders, social and test are outside it. */
+export const ENGAGEMENT_PRIORITY = ["congelamento", "ultima_hora", "noite", "manha", "meta_semana", "objetivo_prazo", "mensal_fecho", "marco_streak", "resumo_semana", "regresso"] as const;
+export const DAILY_CAP = 3;
+export const COMEBACK_MARKS = [2, 7, 14, 30] as const;
+/** From this many days without opening the app, only the comeback invite is sent. */
+export const AWAY_DAYS = 2;
+
+/** Position in the priority order; types outside the cap come first (0). */
+export function engagementRank(tipo: string): number {
+  return (ENGAGEMENT_PRIORITY as readonly string[]).indexOf(tipo) + 1;
+}
+
+/** 7, 14, 30, 60, 100, then every 50 days (150, 200...). */
+export function isStreakMilestone(streak: number): boolean {
+  return [7, 14, 30, 60, 100].includes(streak) || (streak >= 150 && streak % 50 === 0);
+}
+
+export function isComebackMark(daysAway: number): boolean {
+  return (COMEBACK_MARKS as readonly number[]).includes(daysAway);
+}
+
+/**
+ * Which of the types due right now are sent: priority order, at most 3 a day counting what was already sent,
+ * keeping room for higher-priority types that can still come later today, and only the comeback invite when away.
+ */
+export function pickEngagement(o: { due: string[]; sentToday: number; pendingLater?: string[]; daysAway?: number }): string[] {
+  const out: string[] = [];
+  const due = [...o.due].filter((x) => engagementRank(x) > 0).sort((a, b) => engagementRank(a) - engagementRank(b));
+  for (const tipo of due) {
+    if ((o.daysAway ?? 0) >= AWAY_DAYS && tipo !== "regresso") continue;
+    const reserved = (o.pendingLater ?? []).filter((x) => engagementRank(x) > 0 && engagementRank(x) < engagementRank(tipo)).length;
+    if (o.sentToday + out.length + reserved < DAILY_CAP) out.push(tipo);
+  }
+  return out;
+}

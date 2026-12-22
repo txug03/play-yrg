@@ -1476,7 +1476,16 @@
     "nudges": "Partner nudges",
     "nudgesHint": "Nudges and high fives from your partner.",
     "review": "Weekly review ready",
-    "reviewHint": "On Monday morning, when the coach review is available."
+    "reviewHint": "On Monday morning, when the coach review is available.",
+    "streakFreeze": "Streak and freezes",
+    "streakFreezeHint": "A heads-up to use a freeze, a last-hour alert before you lose your streak, and streak milestones.",
+    "goals": "Targets and goals",
+    "goalsHint": "Weekly and monthly targets still open and goals with a deadline coming up.",
+    "comeback": "Comeback",
+    "comebackHint": "A gentle invite when you haven't opened the app for a few days.",
+    "weekSummary": "Weekly summary",
+    "weekSummaryHint": "Sunday evening, if you completed at least one mission that week.",
+    "capHint": "Not counting task reminders and friends, we send at most 3 notifications a day."
   },
   "push": {
     "task": {
@@ -1505,7 +1514,9 @@
       "body2": "{{count}} missions on today's map. Ready?",
       "body3": "New day, {{count}} missions. Play your real game.",
       "body4": "{{count}} missions today. Start with the hardest!",
-      "main": "Highlight: {{task}}."
+      "main": "Highlight: {{task}}.",
+      "overdue_one": "You have {{count}} overdue mission (50% of the XP).",
+      "overdue_other": "You have {{count}} overdue missions (50% of the XP)."
     },
     "test": {
       "title": "✅ Everything works",
@@ -1537,6 +1548,75 @@
       "review2": "Your coach prepared your weekly review.",
       "review3": "New week, new plan. Open your coach review.",
       "review4": "Discover last week's pattern."
+    },
+    "freeze": {
+      "title": "❄️ There's still time",
+      "body1": "Yesterday was missed. You can use a freeze to protect your {{streak}}-day streak.",
+      "body2_one": "Your {{streak}}-day streak is at risk, but you have {{count}} freeze. Open the app to protect it.",
+      "body2_other": "Your {{streak}}-day streak is at risk, but you have {{count}} freezes. Open the app to protect it.",
+      "body3": "Bad days happen. Use a freeze and keep your {{streak}} days. ❄️",
+      "body4_one": "Only today can you protect yesterday. You have {{count}} freeze available.",
+      "body4_other": "Only today can you protect yesterday. You have {{count}} freezes available."
+    },
+    "lastHour": {
+      "title": "⏳ Last hour",
+      "body1_one": "{{count}} mission left to save your {{streak}}-day streak.",
+      "body1_other": "{{count}} missions left to save your {{streak}}-day streak.",
+      "body2_one": "{{streak}} days on the line. {{count}} mission left. You can do it!",
+      "body2_other": "{{streak}} days on the line. {{count}} missions left. You can do it!",
+      "body3_one": "Still time: {{count}} mission and your {{streak}}-day streak stays alive.",
+      "body3_other": "Still time: {{count}} missions and your {{streak}}-day streak stays alive.",
+      "body4_one": "Before bed: {{count}} mission to keep {{streak}} days in a row.",
+      "body4_other": "Before bed: {{count}} missions to keep {{streak}} days in a row."
+    },
+    "weekGoal": {
+      "title": "📅 The week isn't over yet",
+      "body1": "\"{{task}}\": {{done}}/{{goal}} this week. You can still get there.",
+      "body2_one": "{{left}} to go to close \"{{task}}\" this week. Ready?",
+      "body2_other": "{{left}} to go to close \"{{task}}\" this week. Ready?",
+      "body3": "\"{{task}}\" is at {{done}}/{{goal}}. One session today changes everything.",
+      "body4_one": "{{days}} day left for \"{{task}}\" ({{done}}/{{goal}}). You've got this.",
+      "body4_other": "{{days}} days left for \"{{task}}\" ({{done}}/{{goal}}). You've got this.",
+      "many": "You have {{count}} weekly goals to close: {{tasks}}."
+    },
+    "monthEnd": {
+      "title": "🗓️ The month is ending",
+      "body1_one": "{{days}} day left for \"{{task}}\" ({{done}}/{{goal}}).",
+      "body1_other": "{{days}} days left for \"{{task}}\" ({{done}}/{{goal}}).",
+      "body2": "Close the month on a high: \"{{task}}\" is still open.",
+      "body3_one": "Final sprint of the month: {{count}} monthly mission to close.",
+      "body3_other": "Final sprint of the month: {{count}} monthly missions to close.",
+      "body4_one": "The month ends in {{days}} day. \"{{task}}\" is waiting for you.",
+      "body4_other": "The month ends in {{days}} days. \"{{task}}\" is waiting for you."
+    },
+    "goalDeadline": {
+      "title": "🎯 Goal deadline approaching",
+      "body1": "\"{{goal}}\" ends in {{days}} days and is at {{pct}}%.",
+      "body2": "{{days}} days left for \"{{goal}}\" ({{pct}}%). What's the next milestone?",
+      "body3": "The deadline for \"{{goal}}\" is getting close: {{pct}}% done.",
+      "body4": "One last push? \"{{goal}}\" closes in {{days}} days."
+    },
+    "comeback": {
+      "title": "👋 No pressure",
+      "body1": "Easy missions are waiting for you to start again.",
+      "body2": "It's okay to miss. Start again today with one small mission.",
+      "body3": "The best always come back. One mission and you're back.",
+      "body4": "Day 1 again? Start with the easiest one."
+    },
+    "weekSummary": {
+      "title": "📊 Week closed",
+      "body1": "{{done}} of {{total}} missions and +{{xp}} XP this week.",
+      "body2": "You closed the week with {{done}}/{{total}} missions. Nice!",
+      "body3_one": "+{{xp}} XP and {{days}} day met this week. On to the next one?",
+      "body3_other": "+{{xp}} XP and {{days}} days met this week. On to the next one?",
+      "body4": "Week complete: {{days}}/7 days met."
+    },
+    "streakMilestone": {
+      "title": "🔥 {{streak}} days in a row",
+      "body1": "{{streak}} days in a row! Keep it up.",
+      "body2": "A {{streak}}-day streak. This is real discipline now.",
+      "body3": "{{streak}} days without missing. The you from a month ago would love to see this.",
+      "body4": "Milestone unlocked: {{streak}} days! 🔥"
     }
   },
   "social": {

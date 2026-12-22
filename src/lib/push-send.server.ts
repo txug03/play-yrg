@@ -10,6 +10,8 @@ export function compose(lang: string, tipo: string, items: Due[], seed: string) 
   const t = i18n.getFixedT(lang === "en" ? "en" : "pt-PT");
   const v = pickVariant(seed);
   const p = items[0]?.payload ?? {};
+  const num = (k: string) => Number(p[k] ?? 0);
+  const str = (k: string) => String(p[k] ?? "");
   if (tipo === "tarefa") {
     const titles = items.map((x) => String(x.payload["titulo"] ?? ""));
     return items.length === 1
@@ -24,8 +26,28 @@ export function compose(lang: string, tipo: string, items: Due[], seed: string) 
   }
   if (tipo === "manha") {
     const main = p["principal"] ? " " + t("push.morning.main", { task: String(p["principal"]) }) : "";
-    return { title: t("push.morning.title"), body: t(`push.morning.body${v}`, { count: Number(p["total"] ?? 0) }) + main, tag: "yrg-morning", badge: Number(p["badge"] ?? 0) };
+    const overdue = num("atrasadas") > 0 ? " " + t("push.morning.overdue", { count: num("atrasadas") }) : "";
+    return { title: t("push.morning.title"), body: t(`push.morning.body${v}`, { count: Number(p["total"] ?? 0) }) + main + overdue, tag: "yrg-morning", badge: Number(p["badge"] ?? 0) };
   }
+  const streak = num("streak"), days = num("days"), task = str("task"), done = num("done"), goal = num("goal");
+  if (tipo === "congelamento") return { title: t("push.freeze.title"), body: t(`push.freeze.body${v}`, { count: num("congelamentos"), streak }), tag: "yrg-freeze" };
+  if (tipo === "ultima_hora") return { title: t("push.lastHour.title"), body: t(`push.lastHour.body${v}`, { count: Math.max(num("faltam"), 1), streak }), tag: "yrg-last-hour", badge: num("badge") };
+  if (tipo === "meta_semana") {
+    const count = num("count"), left = num("left");
+    const tasks = Array.isArray(p["tasks"]) ? p["tasks"].map(String).join(", ") : task;
+    // Several open goals share one notification; a single one names the task.
+    const body = count > 1 ? t("push.weekGoal.many", { count, tasks }) : t(`push.weekGoal.body${v}`, { count: v === 2 ? left : days, task, done, goal, left, days });
+    return { title: t("push.weekGoal.title"), body, tag: "yrg-week-goal" };
+  }
+  if (tipo === "mensal_fecho") {
+    const count = Math.max(num("count"), 1);
+    const n = count > 1 ? 3 : v; // variant 3 is the grouped text
+    return { title: t("push.monthEnd.title"), body: t(`push.monthEnd.body${n}`, { count: n === 3 ? count : days, task, done, goal, days }), tag: "yrg-month-end" };
+  }
+  if (tipo === "objetivo_prazo") return { title: t("push.goalDeadline.title"), body: t(`push.goalDeadline.body${v}`, { goal: str("goal"), days, pct: num("pct") }), tag: "yrg-goal", url: "/goals" };
+  if (tipo === "regresso") return { title: t("push.comeback.title"), body: t(`push.comeback.body${v}`), tag: "yrg-comeback" };
+  if (tipo === "resumo_semana") return { title: t("push.weekSummary.title"), body: t(`push.weekSummary.body${v}`, { count: days, done, total: num("total"), xp: num("xp"), days }), tag: "yrg-week-summary", url: "/statistics" };
+  if (tipo === "marco_streak") return { title: t("push.streakMilestone.title", { streak }), body: t(`push.streakMilestone.body${v}`, { streak }), tag: "yrg-streak" };
   const from = String(p["from"] ?? "");
   if (tipo === "amizade_pedido") return { title: t("push.social.requestTitle"), body: t(`push.social.request${v}`, { name: from }), tag: "yrg-friends", url: "/friends" };
   if (tipo === "amizade_aceite") return { title: t("push.social.acceptedTitle"), body: t(`push.social.accepted${v}`, { name: from }), tag: "yrg-friends", url: "/friends" };

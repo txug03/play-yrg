@@ -19,11 +19,16 @@ export type NotifSettings = {
   amizades: boolean;
   empurroes: boolean;
   revisao_semanal: boolean;
+  streak_congelamentos: boolean;
+  metas_objetivos: boolean;
+  regresso: boolean;
+  resumo_semana: boolean;
 };
 export const DEFAULT_NOTIF: NotifSettings = {
   ativo: false, lembrete_tarefas: true, alerta_noite: true, hora_alerta_noite: "21:00",
   resumo_manha: true, hora_resumo_manha: "08:00", silencio_inicio: "22:30", silencio_fim: "07:30",
   amizades: true, empurroes: true, revisao_semanal: true,
+  streak_congelamentos: true, metas_objetivos: true, regresso: true, resumo_semana: true,
 };
 export type Device = { id: string; endpoint: string; user_agent: string | null; criado_em: string; ultimo_sucesso: string | null };
 export type PushState = "unsupported" | "ios-install" | "preview" | "denied" | "active" | "inactive";
@@ -148,4 +153,29 @@ export function usePush() {
   }, [getKey, qc, refresh, save, uid]);
 
   return { state, endpoint, ready, refresh, enable, sendTest: () => sendTest() };
+}
+
+const ACCESS_KEY = "yrg-last-access";
+const HOUR = 60 * 60 * 1000;
+
+/** Records that the app was opened (at most once per hour), so comeback invites know how long the user has been away. */
+export function useTouchLastAccess() {
+  const uid = useUserId();
+  useEffect(() => {
+    if (!uid) return;
+    const touch = () => {
+      if (document.visibilityState !== "visible") return;
+      const key = `${ACCESS_KEY}:${uid}`;
+      if (Date.now() - Number(localStorage.getItem(key) ?? 0) < HOUR) return;
+      localStorage.setItem(key, String(Date.now()));
+      void supabase.rpc("touch_last_access").then(({ error }) => {
+        if (error) localStorage.removeItem(key);
+      });
+    };
+    touch();
+    document.addEventListener("visibilitychange", touch);
+    return () => {
+      document.removeEventListener("visibilitychange", touch);
+    };
+  }, [uid]);
 }

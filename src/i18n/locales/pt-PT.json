@@ -1476,7 +1476,16 @@
     "nudges": "Empurrões do parceiro",
     "nudgesHint": "Empurrões e high fives do teu parceiro.",
     "review": "Revisão semanal pronta",
-    "reviewHint": "À segunda de manhã, quando a revisão do coach estiver disponível."
+    "reviewHint": "À segunda de manhã, quando a revisão do coach estiver disponível.",
+    "streakFreeze": "Streak e congelamentos",
+    "streakFreezeHint": "Aviso para usares um congelamento, última hora antes de perderes a streak e marcos da streak.",
+    "goals": "Metas e objetivos",
+    "goalsHint": "Metas semanais e mensais por fechar e objetivos com o prazo a chegar.",
+    "comeback": "Regresso",
+    "comebackHint": "Um convite discreto quando não abres a app há alguns dias.",
+    "weekSummary": "Resumo semanal",
+    "weekSummaryHint": "Ao domingo ao fim do dia, se concluíste pelo menos uma missão na semana.",
+    "capHint": "Sem contar lembretes de tarefa e amigos, enviamos no máximo 3 notificações por dia."
   },
   "push": {
     "task": {
@@ -1505,7 +1514,9 @@
       "body2": "{{count}} missões no teu mapa de hoje. Bora?",
       "body3": "Novo dia, {{count}} missões. Joga o teu jogo real.",
       "body4": "Tens {{count}} missões hoje. Começa pela mais difícil!",
-      "main": "Destaque: {{task}}."
+      "main": "Destaque: {{task}}.",
+      "overdue_one": "Tens {{count}} missão atrasada (50% do XP).",
+      "overdue_other": "Tens {{count}} missões atrasadas (50% do XP)."
     },
     "test": {
       "title": "✅ Está tudo a funcionar",
@@ -1537,6 +1548,75 @@
       "review2": "O teu coach preparou a revisão da semana.",
       "review3": "Nova semana, novo plano. Abre a revisão do coach.",
       "review4": "Descobre o teu padrão da semana passada."
+    },
+    "freeze": {
+      "title": "❄️ Ainda vais a tempo",
+      "body1": "Ontem ficou por cumprir. Podes usar um congelamento para proteger a tua streak de {{streak}} dias.",
+      "body2_one": "A tua streak de {{streak}} dias está em risco, mas tens {{count}} congelamento. Abre a app para a proteger.",
+      "body2_other": "A tua streak de {{streak}} dias está em risco, mas tens {{count}} congelamentos. Abre a app para a proteger.",
+      "body3": "Um dia mau acontece. Usa um congelamento e mantém os teus {{streak}} dias. ❄️",
+      "body4_one": "Só hoje podes proteger ontem. Tens {{count}} congelamento disponível.",
+      "body4_other": "Só hoje podes proteger ontem. Tens {{count}} congelamentos disponíveis."
+    },
+    "lastHour": {
+      "title": "⏳ Última hora",
+      "body1_one": "Falta {{count}} missão para salvares a streak de {{streak}} dias.",
+      "body1_other": "Faltam {{count}} missões para salvares a streak de {{streak}} dias.",
+      "body2_one": "{{streak}} dias em jogo. Falta {{count}} missão. Dá para fazer!",
+      "body2_other": "{{streak}} dias em jogo. Faltam {{count}} missões. Dá para fazer!",
+      "body3_one": "Ainda dá tempo: {{count}} missão e a streak de {{streak}} dias continua viva.",
+      "body3_other": "Ainda dá tempo: {{count}} missões e a streak de {{streak}} dias continua viva.",
+      "body4_one": "Antes de dormir: {{count}} missão para manteres {{streak}} dias seguidos.",
+      "body4_other": "Antes de dormir: {{count}} missões para manteres {{streak}} dias seguidos."
+    },
+    "weekGoal": {
+      "title": "📅 A semana ainda não acabou",
+      "body1": "«{{task}}»: {{done}}/{{goal}} esta semana. Ainda dá para chegar lá.",
+      "body2_one": "Falta {{left}} para fechares «{{task}}» esta semana. Bora?",
+      "body2_other": "Faltam {{left}} para fechares «{{task}}» esta semana. Bora?",
+      "body3": "«{{task}}» está a {{done}}/{{goal}}. Uma sessão hoje muda tudo.",
+      "body4_one": "Resta {{days}} dia para «{{task}}» ({{done}}/{{goal}}). Tu consegues.",
+      "body4_other": "Restam {{days}} dias para «{{task}}» ({{done}}/{{goal}}). Tu consegues.",
+      "many": "Tens {{count}} metas semanais por fechar: {{tasks}}."
+    },
+    "monthEnd": {
+      "title": "🗓️ O mês está a acabar",
+      "body1_one": "Falta {{days}} dia para «{{task}}» ({{done}}/{{goal}}).",
+      "body1_other": "Faltam {{days}} dias para «{{task}}» ({{done}}/{{goal}}).",
+      "body2": "Fecha o mês em grande: «{{task}}» ainda está por cumprir.",
+      "body3_one": "Último sprint do mês: {{count}} missão mensal por fechar.",
+      "body3_other": "Último sprint do mês: {{count}} missões mensais por fechar.",
+      "body4_one": "O mês acaba em {{days}} dia. «{{task}}» está à tua espera.",
+      "body4_other": "O mês acaba em {{days}} dias. «{{task}}» está à tua espera."
+    },
+    "goalDeadline": {
+      "title": "🎯 Objetivo com prazo a chegar",
+      "body1": "«{{goal}}» termina em {{days}} dias e está a {{pct}}%.",
+      "body2": "Faltam {{days}} dias para «{{goal}}» ({{pct}}%). Qual é o próximo marco?",
+      "body3": "O prazo de «{{goal}}» aproxima-se: {{pct}}% feito.",
+      "body4": "Um empurrão final? «{{goal}}» fecha em {{days}} dias."
+    },
+    "comeback": {
+      "title": "👋 Sem pressão",
+      "body1": "Há missões fáceis à tua espera para recomeçares.",
+      "body2": "Não faz mal falhar. Recomeça hoje com uma missão pequena.",
+      "body3": "Os melhores voltam sempre. Uma missão e já estás de volta.",
+      "body4": "Dia 1 outra vez? Começa pela mais fácil."
+    },
+    "weekSummary": {
+      "title": "📊 Semana fechada",
+      "body1": "{{done}} de {{total}} missões e +{{xp}} XP esta semana.",
+      "body2": "Fechaste a semana com {{done}}/{{total}} missões. Boa!",
+      "body3_one": "+{{xp}} XP e {{days}} dia cumprido esta semana. Vamos para a próxima?",
+      "body3_other": "+{{xp}} XP e {{days}} dias cumpridos esta semana. Vamos para a próxima?",
+      "body4": "Semana concluída: {{days}}/7 dias cumpridos."
+    },
+    "streakMilestone": {
+      "title": "🔥 {{streak}} dias seguidos",
+      "body1": "{{streak}} dias seguidos! Continua assim.",
+      "body2": "Streak de {{streak}} dias. Isto já é disciplina a sério.",
+      "body3": "{{streak}} dias sem falhar. O teu eu de há um mês ia gostar de ver isto.",
+      "body4": "Marco desbloqueado: {{streak}} dias! 🔥"
     }
   },
   "social": {
