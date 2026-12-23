@@ -6,8 +6,6 @@
 - [x] AI coach (consent, chat, task suggestions, weekly review, comeback plan, limits).
 - [x] Social push notifications and settings toggles.
 - [x] Phase 5 migration applied and 5-minute notification schedule created.
-- [ ] Save VAPID secrets. Blocker: user must provide them.
-- [ ] End-to-end push test on the published app. Blocker: VAPID secrets.
 
 # Phase 7A — one-off tasks and agenda
 - [x] Database: `unica` type, scheduled date and time, single completion, late = 50% XP and coins.
@@ -18,3 +16,10 @@
 - [x] Agenda page (/agenda): Hoje, Amanhã, Semana, Mês, with "+ Agendar".
 - [x] Navigation: Agenda after Hoje; Coach moved under Mais on phones.
 - [x] Tests for states, XP, daily count and agenda days.
+
+# Notifications — engagement types
+- [x] Database: 4 new switches, last access, new types, 3-a-day cap with priority, comeback-only after 2 days away.
+- [x] Texts (pt-PT/en, 4 variants, plurals), settings switches, last-access tracking on app open.
+- [x] Simulated every type against the database with a test account; rule and text tests.
+- [ ] Save VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT. Blocker: user must enter them in the secure form.
+- [ ] Test "Enviar notificação de teste" on the published app. Blocker: the keys, a publish, and a real device.
